@@ -33,6 +33,12 @@ def test_missing_frontmatter_is_reported(tmp_path: Path) -> None:
 
 
 def test_agent_with_nested_skill_metadata_is_discovered(tmp_path: Path) -> None:
+    skill = tmp_path / "skills" / "engineering" / "code-review" / "SKILL.md"
+    skill.parent.mkdir(parents=True)
+    skill.write_text(
+        "---\nname: code-review\ndescription: Reviews code.\n---\n# Skill\nReview.\n",
+        encoding="utf-8",
+    )
     agent = tmp_path / "agents" / "engineering" / "reviewer.md"
     agent.parent.mkdir(parents=True)
     agent.write_text(
