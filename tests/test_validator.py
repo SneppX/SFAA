@@ -23,10 +23,10 @@ def _skill(root: Path, name: str = "example-skill", body: str = "Do the task car
 def _agent(root: Path, name: str = "example-agent", required: str = "example-skill", optional: str = "") -> Path:
     path = root / "agents" / "engineering" / f"{name}.md"
     path.parent.mkdir(parents=True, exist_ok=True)
-    optional_block = f"    - {optional}\n" if optional else "  optional: []\n"
+    optional_block = f"  optional:\n    - {optional}\n" if optional else "  optional: []\n"
     path.write_text(
         f"---\nid: {name}\nname: Example Agent\ndescription: Reviews an example.\n"
-        f"skills:\n  required:\n    - {required}\n  optional:\n{optional_block}"
+        f"skills:\n  required:\n    - {required}\n{optional_block}"
         f"tools:\n  allow:\n    - repository-read\n  deny:\n    - secret-access\n"
         f"---\n# Role\nReview changes carefully.\n",
         encoding="utf-8",
