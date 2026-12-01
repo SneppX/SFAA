@@ -134,3 +134,40 @@ def test_catalog_generation_is_blocked_by_errors(tmp_path: Path, monkeypatch) ->
     monkeypatch.setattr("sys.argv", ["skills-for-all", "catalog", "--root", str(tmp_path)])
     assert main() == 1
     assert not (tmp_path / "catalog" / "index.json").exists()
+
+
+def test_compatibility_claim_requires_evidence_and_consistent_flags(tmp_path: Path) -> None:
+    compatibility = tmp_path / "integrations" / "compatibility.json"
+    compatibility.parent.mkdir(parents=True)
+    compatibility.write_text(
+        json.dumps({
+            "schema_version": 1,
+            "tested": [{
+                "platform": "Example Host",
+                "version": "1.2",
+                "tested_at": "2026-12-01",
+                "format_compatible": True,
+                "import_tested": False,
+                "behavior_tested": True,
+                "evidence": [],
+            }],
+        }),
+        encoding="utf-8",
+    )
+    result = validate_repository(tmp_path)
+    messages = [issue["message"] for issue in result["issues"]]
+    assert "behavior_tested requires import_tested" in messages
+    assert "evidence must be a non-empty list of references" in messages
+
+
+def test_cli_generates_catalog_for_valid_repository(tmp_path: Path, monkeypatch) -> None:
+    from skills_for_all.cli import main
+
+    _skill(tmp_path)
+    _agent(tmp_path)
+    monkeypatch.setattr("sys.argv", ["skills-for-all", "catalog", "--root", str(tmp_path)])
+    assert main() == 0
+    catalog = json.loads((tmp_path / "catalog" / "index.json").read_text(encoding="utf-8"))
+    assert catalog["schema_version"] == 1
+    assert catalog["skills"][0]["id"] == "example-skill"
+    assert catalog["agents"][0]["id"] == "example-agent"
