@@ -13,7 +13,7 @@ authors = [{ name = "Skills for All AI contributors" }]
 dependencies = ["PyYAML>=6.0"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0"]
+dev = ["pytest>=8.0", "jsonschema>=4.22"]
 
 [project.scripts]
 skills-for-all = "skills_for_all.cli:main"
