@@ -48,5 +48,10 @@
       "automation": 20
     }
   },
-  "policy": "Targets guide coverage and do not justify duplicate or low-quality entries."
+  "policy": "Targets guide coverage and do not justify duplicate or low-quality entries.",
+  "current_milestone": {
+    "skills": 50,
+    "agents": 50,
+    "status": "starter-library-complete"
+  }
 }
