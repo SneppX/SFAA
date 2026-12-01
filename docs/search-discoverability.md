@@ -57,6 +57,10 @@ Recommended repository topics (all are directly relevant; GitHub allows up to 20
 
 Do not set a homepage URL until a real documentation website or maintained project page exists. Do not describe the project as a marketplace or claim that all entries are production-ready.
 
+## Searchable content inventories
+
+The repository maintains complete, human-readable inventories at [AI skills library](../skills/README.md) and [specialist AI agents library](../agents/README.md). Each entry links directly to its source file, grouped by category. Keep these indexes synchronized with the actual repository tree whenever entries are added, renamed, or removed. Prefer useful category and entry names over repeated keyword blocks.
+
 ## README and documentation requirements
 
 - Keep the repository name and README H1 recognizably aligned.

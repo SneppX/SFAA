@@ -18,8 +18,9 @@ The starter library contains **50 skills and 50 specialist agents**. The long-te
 
 ## Browse AI skills and specialist agents
 
-- **[AI skills library](skills/)** — reusable workflows and task knowledge for AI assistants and engineering work.
-- **[Specialist AI agents](agents/)** — role definitions for architecture, coding, systems, security, AI/ML, databases, DevOps, and more.
+- **[AI skills library](skills/)** — browse all 50 reusable workflows by technical category, with direct links to each skill definition.
+- **[Specialist AI agents](agents/)** — browse all 50 role definitions by engineering specialty, with direct links to each agent.
+- **[Skills catalog](skills/README.md)** and **[agents catalog](agents/README.md)** — complete, categorized inventories.
 - **[Catalog and category taxonomy](catalog/)** — machine-readable category definitions and long-term coverage targets.
 - **[Documentation index](docs/index.md)** — getting started, authoring, quality, compatibility, security, licensing, and roadmap guides.
 

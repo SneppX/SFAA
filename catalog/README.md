@@ -7,3 +7,9 @@ The generated index contains stable IDs, display names, descriptions, and reposi
 ## Current milestone
 
 The starter library has reached 50 skills and 50 specialist agents. All entries remain experimental pending task-level evaluation and review.
+
+
+## Human-readable inventories
+
+- [Complete skills inventory](../skills/README.md)
+- [Complete specialist agents inventory](../agents/README.md)

@@ -1,0 +1,119 @@
+# AI Skills Library
+
+Browse 50 reusable AI skills for software development, systems engineering, AI and machine learning, cybersecurity, infrastructure, databases, and related technical work.
+
+Each skill is a focused workflow stored in a `SKILL.md` file. Read the skill before importing it, check the host's supported skill format, and adapt tool instructions to the permissions available in your environment. All current entries are experimental pending task-level evaluation.
+
+## Skill categories
+
+### Artificial Intelligence
+
+- [Ai Agent Orchestration](../skills/artificial-intelligence/ai-agent-orchestration/SKILL.md)
+- [Llm Evaluation](../skills/artificial-intelligence/llm-evaluation/SKILL.md)
+- [Llm Inference](../skills/artificial-intelligence/llm-inference/SKILL.md)
+- [Model Serving](../skills/artificial-intelligence/model-serving/SKILL.md)
+- [Retrieval Augmented Generation](../skills/artificial-intelligence/retrieval-augmented-generation/SKILL.md)
+
+### Cloud Computing
+
+- [Cloud Architecture](../skills/cloud-computing/cloud-architecture/SKILL.md)
+
+### Compiler Engineering
+
+- [Compiler Frontends](../skills/compiler-engineering/compiler-frontends/SKILL.md)
+- [Compiler Optimization](../skills/compiler-engineering/compiler-optimization/SKILL.md)
+- [Garbage Collection](../skills/compiler-engineering/garbage-collection/SKILL.md)
+
+### Cybersecurity
+
+- [Defensive Security Review](../skills/cybersecurity/defensive-security-review/SKILL.md)
+- [Incident Response](../skills/cybersecurity/incident-response/SKILL.md)
+- [Prompt Injection Defense](../skills/cybersecurity/prompt-injection-defense/SKILL.md)
+- [Secure Code Audit](../skills/cybersecurity/secure-code-audit/SKILL.md)
+- [Threat Modeling](../skills/cybersecurity/threat-modeling/SKILL.md)
+- [Web Application Security](../skills/cybersecurity/web-application-security/SKILL.md)
+
+### Data Science
+
+- [Data Pipeline Engineering](../skills/data-science/data-pipeline-engineering/SKILL.md)
+
+### Databases
+
+- [Backup Recovery](../skills/databases/backup-recovery/SKILL.md)
+- [Database Reliability](../skills/databases/database-reliability/SKILL.md)
+- [Schema Migrations](../skills/databases/schema-migrations/SKILL.md)
+- [Sql Query Optimization](../skills/databases/sql-query-optimization/SKILL.md)
+- [Vector Search](../skills/databases/vector-search/SKILL.md)
+
+### Devops
+
+- [Ci Cd Design](../skills/devops/ci-cd-design/SKILL.md)
+- [Container Security](../skills/devops/container-security/SKILL.md)
+- [Release Engineering](../skills/devops/release-engineering/SKILL.md)
+
+### Game Development
+
+- [Game Performance](../skills/game-development/game-performance/SKILL.md)
+
+### Machine Learning
+
+- [Model Training](../skills/machine-learning/model-training/SKILL.md)
+
+### Mathematics
+
+- [Numerical Analysis](../skills/mathematics/numerical-analysis/SKILL.md)
+
+### Mobile Development
+
+- [Mobile Architecture](../skills/mobile-development/mobile-architecture/SKILL.md)
+
+### Networking
+
+- [Network Debugging](../skills/networking/network-debugging/SKILL.md)
+- [Protocol Design](../skills/networking/protocol-design/SKILL.md)
+
+### Operating Systems
+
+- [Linux Filesystems](../skills/operating-systems/linux-filesystems/SKILL.md)
+- [Linux Kernel Triage](../skills/operating-systems/linux-kernel-triage/SKILL.md)
+
+### Programming Languages
+
+- [Language Runtime Design](../skills/programming-languages/language-runtime-design/SKILL.md)
+- [Type System Design](../skills/programming-languages/type-system-design/SKILL.md)
+
+### Research
+
+- [Technical Documentation](../skills/research/technical-documentation/SKILL.md)
+
+### Software Engineering
+
+- [Api Design](../skills/software-engineering/api-design/SKILL.md)
+- [Code Review](../skills/software-engineering/code-review/SKILL.md)
+- [Concurrency Design](../skills/software-engineering/concurrency-design/SKILL.md)
+- [Debugging](../skills/software-engineering/debugging/SKILL.md)
+- [Git Repository Maintenance](../skills/software-engineering/git-repository-maintenance/SKILL.md)
+- [Performance Profiling](../skills/software-engineering/performance-profiling/SKILL.md)
+- [Rest Api Testing](../skills/software-engineering/rest-api-testing/SKILL.md)
+- [Testing Strategy](../skills/software-engineering/testing-strategy/SKILL.md)
+
+### Systems Programming
+
+- [C Memory Safety](../skills/systems-programming/c-memory-safety/SKILL.md)
+- [Cryptographic Integration](../skills/systems-programming/cryptographic-integration/SKILL.md)
+- [Device Driver Development](../skills/systems-programming/device-driver-development/SKILL.md)
+- [Distributed Systems](../skills/systems-programming/distributed-systems/SKILL.md)
+- [Embedded C Development](../skills/systems-programming/embedded-c-development/SKILL.md)
+- [Rust Ownership](../skills/systems-programming/rust-ownership/SKILL.md)
+
+### Web Development
+
+- [Frontend Accessibility](../skills/web-development/frontend-accessibility/SKILL.md)
+
+## Use and contribute
+
+- [Getting started](../docs/getting-started.md)
+- [Skill authoring guide](../docs/skill-authoring.md)
+- [Quality and stability criteria](../docs/quality-standards.md)
+- [Compatibility policy](../docs/compatibility.md)
+- [Contributing](../CONTRIBUTING.md)

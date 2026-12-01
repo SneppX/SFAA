@@ -1,0 +1,119 @@
+# Specialist AI Agents Library
+
+Browse 50 specialist AI agent definitions for architecture, engineering, AI systems, compilers, cybersecurity, databases, DevOps, networking, operating systems, and more.
+
+An agent definition specifies a role, responsibilities, skill dependencies, tool boundaries, and completion expectations. A Markdown definition is not automatically executable in every AI host. All current entries are experimental pending representative task evaluation.
+
+## Agent specialties
+
+### Ai
+
+- [Agent Orchestration Engineer](../agents/ai/agent-orchestration-engineer.md)
+- [Ai Security Engineer](../agents/ai/ai-security-engineer.md)
+- [Llm Evaluation Engineer](../agents/ai/llm-evaluation-engineer.md)
+- [Llm Inference Engineer](../agents/ai/llm-inference-engineer.md)
+- [Model Serving Engineer](../agents/ai/model-serving-engineer.md)
+- [Rag Engineer](../agents/ai/rag-engineer.md)
+
+### Architecture
+
+- [Cloud Solutions Architect](../agents/architecture/cloud-solutions-architect.md)
+- [Distributed Systems Architect](../agents/architecture/distributed-systems-architect.md)
+- [Principal Software Architect](../agents/architecture/principal-software-architect.md)
+
+### Compilers
+
+- [Compiler Front End Engineer](../agents/compilers/compiler-front-end-engineer.md)
+- [Compiler Optimization Engineer](../agents/compilers/compiler-optimization-engineer.md)
+- [Garbage Collection Engineer](../agents/compilers/garbage-collection-engineer.md)
+- [Language Runtime Engineer](../agents/compilers/language-runtime-engineer.md)
+- [Type System Engineer](../agents/compilers/type-system-engineer.md)
+
+### Cybersecurity
+
+- [Application Security Auditor](../agents/cybersecurity/application-security-auditor.md)
+- [Defensive Security Reviewer](../agents/cybersecurity/defensive-security-reviewer.md)
+- [Incident Response Lead](../agents/cybersecurity/incident-response-lead.md)
+- [Threat Modeling Specialist](../agents/cybersecurity/threat-modeling-specialist.md)
+- [Web Application Security Engineer](../agents/cybersecurity/web-application-security-engineer.md)
+
+### Data
+
+- [Data Platform Engineer](../agents/data/data-platform-engineer.md)
+
+### Databases
+
+- [Backup Recovery Engineer](../agents/databases/backup-recovery-engineer.md)
+- [Database Architect](../agents/databases/database-architect.md)
+- [Database Migration Engineer](../agents/databases/database-migration-engineer.md)
+- [Database Reliability Engineer](../agents/databases/database-reliability-engineer.md)
+- [Sql Performance Engineer](../agents/databases/sql-performance-engineer.md)
+- [Vector Search Engineer](../agents/databases/vector-search-engineer.md)
+
+### Devops
+
+- [Ci Cd Platform Engineer](../agents/devops/ci-cd-platform-engineer.md)
+- [Container Security Engineer](../agents/devops/container-security-engineer.md)
+- [Release Manager](../agents/devops/release-manager.md)
+
+### Documentation
+
+- [Technical Writer](../agents/documentation/technical-writer.md)
+
+### Engineering
+
+- [Concurrency Engineer](../agents/engineering/concurrency-engineer.md)
+- [Debugging Specialist](../agents/engineering/debugging-specialist.md)
+- [Performance Engineer](../agents/engineering/performance-engineer.md)
+- [Repository Maintainer](../agents/engineering/repository-maintainer.md)
+- [Senior Code Reviewer](../agents/engineering/senior-code-reviewer.md)
+
+### Game Development
+
+- [Game Performance Engineer](../agents/game-development/game-performance-engineer.md)
+
+### Ml
+
+- [Machine Learning Engineer](../agents/ml/machine-learning-engineer.md)
+
+### Mobile
+
+- [Mobile Platform Architect](../agents/mobile/mobile-platform-architect.md)
+
+### Networking
+
+- [Network Debugging Specialist](../agents/networking/network-debugging-specialist.md)
+- [Network Protocol Engineer](../agents/networking/network-protocol-engineer.md)
+
+### Quality
+
+- [Api Test Engineer](../agents/quality/api-test-engineer.md)
+
+### Research
+
+- [Numerical Computing Specialist](../agents/research/numerical-computing-specialist.md)
+
+### Software
+
+- [Api Architect](../agents/software/api-architect.md)
+
+### Systems
+
+- [Cryptography Integration Engineer](../agents/systems/cryptography-integration-engineer.md)
+- [Device Driver Engineer](../agents/systems/device-driver-engineer.md)
+- [Embedded Systems Engineer](../agents/systems/embedded-systems-engineer.md)
+- [Linux Filesystem Engineer](../agents/systems/linux-filesystem-engineer.md)
+- [Linux Kernel Engineer](../agents/systems/linux-kernel-engineer.md)
+- [Rust Systems Engineer](../agents/systems/rust-systems-engineer.md)
+
+### Web
+
+- [Accessibility Engineer](../agents/web/accessibility-engineer.md)
+
+## Use and contribute
+
+- [Getting started](../docs/getting-started.md)
+- [Agent authoring guide](../docs/agent-authoring.md)
+- [Quality and stability criteria](../docs/quality-standards.md)
+- [Compatibility policy](../docs/compatibility.md)
+- [Contributing](../CONTRIBUTING.md)
