@@ -6,7 +6,7 @@ An open collection of reusable AI skills and specialized agent definitions, desi
 
 ## Project status
 
-This repository is in its foundation stage. The initial priority is to establish interoperable formats, contribution rules, validation, and a useful starter catalog before scaling.
+The repository now has a validated starter library of **50 skills and 50 specialist agents**. All entries are marked experimental until representative task evaluations and human review justify stable status.
 
 - Skills use the open [Agent Skills](https://agentskills.io/) folder convention: one directory per skill, with a `SKILL.md` file and optional supporting resources.
 - Agents are portable role definitions with explicit responsibilities, required skills, tool boundaries, and completion criteria.
@@ -16,7 +16,7 @@ This repository is in its foundation stage. The initial priority is to establish
 
 ## Starter library
 
-The initial starter set contains **16 skills** and **16 specialist agents** across software engineering, systems programming, operating systems, compiler engineering, AI, machine learning, cybersecurity, networking, databases, DevOps, and technical documentation. These entries are experimental starting points; stable status requires representative task evaluation and review.
+The 50 skills and 50 agents cover software engineering, systems programming, operating systems, compiler engineering, programming languages, AI, machine learning, cybersecurity, networking, databases, cloud, DevOps, web, mobile, game development, mathematics, data science, and research.
 
 The long-term category allocations are tracked in [catalog/targets.json](catalog/targets.json). Counts are targets, not quality metrics.
 
@@ -25,12 +25,12 @@ The long-term category allocations are tracked in [catalog/targets.json](catalog
 ```text
 skills/          Reusable task knowledge and workflows
 agents/          Specialized agent role definitions
-schemas/         Machine-readable metadata schemas
-catalog/         Categories and generated indexes
+schemas/         Machine-readable catalog schemas
+catalog/         Categories, targets, and generated indexes
 templates/       Authoring templates
 integrations/    Platform-specific adapters and guidance
-tools/           Local validation and catalog utilities
-tests/           Validator tests and fixtures
+skills_for_all/  Local validator and catalog CLI
+tests/           Validator tests and repository checks
 docs/            Authoring, compatibility, security, and governance
 ```
 
@@ -39,19 +39,20 @@ docs/            Authoring, compatibility, security, and governance
 1. Browse [skills](skills/) and [agents](agents/).
 2. Read [Getting Started](docs/getting-started.md).
 3. Follow the [skill authoring guide](docs/skill-authoring.md) or [agent authoring guide](docs/agent-authoring.md).
-4. Validate a contribution locally:
+4. Validate locally:
 
 ```bash
 python -m pip install -e ".[dev]"
 python -m skills_for_all validate
+python -m pytest
 python -m skills_for_all catalog
 ```
 
-The validator uses the Python standard library at runtime. The optional development dependency is pytest.
+The validator uses PyYAML for safe YAML frontmatter parsing. JSON Schema checks run in the development test suite.
 
 ## Quality over quantity
 
-Every contribution must be useful, specific, technically sound, safe, maintainable, and attributable. A syntactically valid file is not automatically a high-quality skill or agent. See [Quality Standards](docs/quality-standards.md).
+Every contribution must be useful, specific, technically sound, safe, maintainable, and attributable. The validator checks metadata, YAML, IDs, skill dependencies, symlinks, compatibility evidence, and exact normalized body duplicates. It does not replace semantic review or representative task evaluation. See [Quality Standards](docs/quality-standards.md).
 
 ## License
 
