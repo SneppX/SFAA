@@ -73,6 +73,10 @@ The repository maintains complete, human-readable inventories at [AI skills libr
 - Add meaningful alt text to any future screenshots or diagrams.
 - Review external links and third-party attribution periodically.
 
+## AI-oriented repository navigation
+
+A root-level [llms.txt](../llms.txt) provides a concise map of the canonical source files, catalogs, policies, and evaluation guidance. This is an optional navigation convention for AI crawlers and assistants; it is not a formal search-engine sitemap, does not guarantee crawler access, and should not be described as a ranking signal.
+
 ## Social sharing
 
 A custom GitHub social preview should be created and configured in repository settings after the public identity and visual direction are finalized. Recommended canvas: 1280 × 640 pixels. It should identify Skills for All AI, communicate “AI skills and specialist agents,” and remain legible at small preview sizes. Do not use a generic stock image or imply a live marketplace.

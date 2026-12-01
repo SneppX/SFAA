@@ -33,6 +33,10 @@ Find practical documentation for using, authoring, evaluating, and contributing 
 - [Project governance](../GOVERNANCE.md)
 - [Code of Conduct](../CODE_OF_CONDUCT.md)
 
+## Machine-readable discovery
+
+- [llms.txt](../llms.txt) — concise navigation for AI crawlers and assistants.
+
 ## Project direction and discovery
 
 - [Project roadmap](roadmap.md)

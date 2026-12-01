@@ -1,0 +1,46 @@
+# Skills for All AI
+
+> A curated repository of reusable AI skills and specialist agent definitions for coding assistants, LLM workflows, and technical engineering work.
+
+Skills for All AI contains 50 experimental skills and 50 experimental specialist agents. Entries are organized by technical category. Experimental status means that static repository validation has passed, but broad host-level behavioral evaluation has not yet justified stable promotion.
+
+## Primary navigation
+
+- [Project overview and usage](README.md)
+- [Complete skills library](skills/README.md)
+- [Complete specialist agents library](agents/README.md)
+- [Documentation index](docs/index.md)
+- [Machine-readable category taxonomy](catalog/categories.json)
+- [Long-term category targets](catalog/targets.json)
+
+## Authoring and quality
+
+- [Getting started](docs/getting-started.md)
+- [Skill authoring](docs/skill-authoring.md)
+- [Agent authoring](docs/agent-authoring.md)
+- [Quality standards and status levels](docs/quality-standards.md)
+- [Compatibility policy](docs/compatibility.md)
+- [Evaluation cases and process](evaluations/README.md)
+
+## Security, licensing, and governance
+
+- [Security policy](SECURITY.md)
+- [Security guidance](docs/security.md)
+- [Content license: CC BY 4.0](LICENSE-CONTENT)
+- [Software license: Apache-2.0](LICENSE)
+- [Third-party attribution and contribution rules](CONTRIBUTING.md)
+- [Governance](GOVERNANCE.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+
+## Integrations
+
+- [Integration compatibility records](integrations/compatibility.json)
+- [VS Code Copilot integration notes](integrations/vscode-copilot/README.md)
+
+## Important limitations
+
+- Do not assume a Markdown agent definition is executable in every host.
+- Distinguish format compatibility, successful import, and behavior tested on representative tasks.
+- Do not treat experimental entries as production-certified.
+- Skills and agents cannot grant tools or permissions that the host does not provide.
+- The project website is deferred; this repository is the canonical source for now.
