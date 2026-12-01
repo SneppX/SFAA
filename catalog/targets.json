@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "status": "long_term_targets",
+  "skills": {
+    "total": 1000,
+    "by_category": {
+      "software-engineering": 90,
+      "systems-programming": 70,
+      "operating-systems": 50,
+      "compiler-engineering": 50,
+      "programming-languages": 50,
+      "artificial-intelligence": 90,
+      "machine-learning": 60,
+      "cybersecurity": 90,
+      "networking": 40,
+      "databases": 60,
+      "cloud-computing": 40,
+      "devops": 40,
+      "web-development": 50,
+      "mobile-development": 30,
+      "game-development": 25,
+      "mathematics": 30,
+      "data-science": 35,
+      "research": 30,
+      "business": 40,
+      "productivity": 30
+    }
+  },
+  "agents": {
+    "total": 1020,
+    "by_family": {
+      "software-engineering": 120,
+      "systems-and-kernel": 80,
+      "compiler-and-language": 70,
+      "ai-and-ml": 100,
+      "cybersecurity": 120,
+      "database": 60,
+      "cloud-and-infrastructure": 70,
+      "devops": 60,
+      "web": 60,
+      "mobile": 35,
+      "game": 35,
+      "architecture-and-technical-leadership": 50,
+      "qa-and-testing": 45,
+      "research": 35,
+      "business": 40,
+      "documentation": 20,
+      "automation": 20
+    }
+  },
+  "policy": "Targets guide coverage and do not justify duplicate or low-quality entries.",
+  "current_milestone": {
+    "skills": 50,
+    "agents": 50,
+    "status": "starter-library-complete"
+  }
+}
