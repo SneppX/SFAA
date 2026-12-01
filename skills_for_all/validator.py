@@ -1,145 +1,167 @@
-"""Dependency-free structural validation for repository entries."""
+"""Repository validation for portable AI skills and agent definitions."""
 
 from __future__ import annotations
 
+import hashlib
+import os
 import re
 from pathlib import Path
+from typing import Any
+
+import yaml
 
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 
-def _frontmatter(path: Path) -> tuple[dict[str, str], str]:
+def _read_entry(path: Path) -> tuple[dict[str, Any], str]:
     text = path.read_text(encoding="utf-8")
     if not text.startswith("---\n"):
         raise ValueError("missing YAML frontmatter")
     parts = text.split("---", 2)
     if len(parts) != 3:
         raise ValueError("unterminated YAML frontmatter")
-
-    metadata: dict[str, str] = {}
-    for line in parts[1].splitlines():
-        if not line.strip() or line.lstrip().startswith("#"):
-            continue
-        # This lightweight parser intentionally reads scalar top-level fields only.
-        # Nested YAML is allowed and ignored; no YAML package is needed at runtime.
-        if line[0].isspace():
-            continue
-        if ":" not in line:
-            raise ValueError(f"invalid frontmatter line: {line}")
-        key, value = line.split(":", 1)
-        metadata[key.strip()] = value.strip().strip('"').strip("'")
+    try:
+        metadata = yaml.safe_load(parts[1])
+    except yaml.YAMLError as exc:
+        raise ValueError(f"invalid YAML frontmatter: {exc}") from exc
+    if not isinstance(metadata, dict):
+        raise ValueError("frontmatter must be a YAML mapping")
     return metadata, parts[2]
 
 
-def _entry(path: Path, kind: str) -> dict[str, str]:
-    metadata, body = _frontmatter(path)
-    required = ("name", "description") if kind == "skill" else ("name", "description", "id")
-    missing = [key for key in required if not metadata.get(key)]
+def _validate_entry(path: Path, kind: str) -> dict[str, Any]:
+    metadata, body = _read_entry(path)
+    required = ("name", "description") if kind == "skill" else ("id", "name", "description")
+    missing = [key for key in required if not isinstance(metadata.get(key), str) or not metadata[key].strip()]
     if missing:
-        raise ValueError("missing required metadata: " + ", ".join(missing))
+        raise ValueError("missing or invalid required metadata: " + ", ".join(missing))
 
-    stable_id = metadata.get("id", metadata["name"])
-    if not NAME_RE.fullmatch(stable_id):
-        raise ValueError("id must use lowercase kebab-case")
     if kind == "skill":
-        if len(metadata["name"]) > 64 or not NAME_RE.fullmatch(metadata["name"]):
-            raise ValueError("skill name must be kebab-case and at most 64 characters")
+        name = metadata["name"]
+        if len(name) > 64 or not NAME_RE.fullmatch(name):
+            raise ValueError("skill name must be lowercase kebab-case and at most 64 characters")
         if len(metadata["description"]) > 1024:
             raise ValueError("skill description exceeds 1024 characters")
+        stable_id = metadata.get("metadata", {}).get("id", name)
+        if not isinstance(stable_id, str):
+            raise ValueError("metadata.id must be a string")
+        if path.parent.name != name:
+            raise ValueError(f"directory name must match skill name: {name}")
+    else:
+        stable_id = metadata["id"]
+        if not NAME_RE.fullmatch(stable_id):
+            raise ValueError("agent id must use lowercase kebab-case")
+        skill_config = metadata.get("skills", {})
+        if skill_config is not None and not isinstance(skill_config, dict):
+            raise ValueError("skills must be a mapping")
+        for group in ("required", "optional"):
+            values = (skill_config or {}).get(group, [])
+            if not isinstance(values, list) or any(not isinstance(value, str) or not NAME_RE.fullmatch(value) for value in values):
+                raise ValueError(f"skills.{group} must be a list of kebab-case skill IDs")
+        tools = metadata.get("tools", {})
+        if tools is not None and not isinstance(tools, dict):
+            raise ValueError("tools must be a mapping")
+        for group in ("allow", "deny"):
+            values = (tools or {}).get(group, [])
+            if not isinstance(values, list) or any(not isinstance(value, str) for value in values):
+                raise ValueError(f"tools.{group} must be a list of strings")
+
+    if not isinstance(stable_id, str) or not NAME_RE.fullmatch(stable_id):
+        raise ValueError("id must use lowercase kebab-case")
     if not body.strip():
         raise ValueError("entry body is empty")
-    metadata["id"] = stable_id
-    return metadata
+    return {
+        "id": stable_id,
+        "name": metadata["name"],
+        "description": metadata["description"],
+        "path": path.as_posix(),
+        "metadata": metadata,
+        "body": body.strip(),
+    }
 
 
-def _required_skills(path: Path) -> list[str]:
-    """Read required skill IDs from the agent's optional nested YAML list."""
-    text = path.read_text(encoding="utf-8")
-    parts = text.split("---", 2)
-    if len(parts) != 3:
-        return []
-    in_skills = False
-    in_required = False
-    required: list[str] = []
-    for line in parts[1].splitlines():
-        if line and not line[0].isspace():
-            in_skills = line.strip() == "skills:"
-            in_required = False
-            continue
-        stripped = line.strip()
-        if not in_skills:
-            continue
-        if stripped == "required:":
-            in_required = True
-        elif stripped == "optional:":
-            in_required = False
-        elif in_required and stripped.startswith("- "):
-            required.append(stripped[2:].strip().strip('"').strip("'"))
-    return required
+def _markdown_files(base: Path, pattern: str) -> tuple[list[Path], list[dict[str, str]]]:
+    paths: list[Path] = []
+    issues: list[dict[str, str]] = []
+    if not base.exists():
+        return paths, issues
+    for current, dirs, files in os.walk(base, followlinks=False):
+        current_path = Path(current)
+        for directory in list(dirs):
+            candidate = current_path / directory
+            if candidate.is_symlink():
+                dirs.remove(directory)
+                issues.append({"severity": "error", "path": candidate.as_posix(), "message": "symlinked directories are not allowed"})
+        for filename in files:
+            if pattern == filename or (pattern == "*.md" and filename.endswith(".md")):
+                candidate = current_path / filename
+                if candidate.is_symlink():
+                    issues.append({"severity": "error", "path": candidate.as_posix(), "message": "symlinked entry files are not allowed"})
+                else:
+                    paths.append(candidate)
+    return sorted(paths), issues
 
 
-def validate_repository(root: Path) -> dict:
+def validate_repository(root: Path) -> dict[str, Any]:
     root = root.resolve()
     issues: list[dict[str, str]] = []
-    skill_entries: list[dict[str, str]] = []
-    agent_entries: list[dict[str, str]] = []
+    entries: dict[str, list[dict[str, Any]]] = {"skills": [], "agents": []}
 
-    for kind, base, pattern, output in (
-        ("skill", root / "skills", "SKILL.md", skill_entries),
-        ("agent", root / "agents", "*.md", agent_entries),
+    for kind, directory, pattern, key in (
+        ("skill", "skills", "SKILL.md", "skills"),
+        ("agent", "agents", "*.md", "agents"),
     ):
-        paths = sorted(base.rglob(pattern)) if base.exists() else []
+        paths, scan_issues = _markdown_files(root / directory, pattern)
+        issues.extend(
+            {**issue, "path": str(Path(issue["path"]).relative_to(root))}
+            for issue in scan_issues
+        )
         for path in paths:
             try:
-                metadata = _entry(path, kind)
-                output.append(
-                    {
-                        "id": metadata["id"],
-                        "name": metadata["name"],
-                        "description": metadata["description"],
-                        "path": path.relative_to(root).as_posix(),
-                    }
-                )
-            except (OSError, UnicodeError, ValueError) as exc:
-                issues.append(
-                    {
-                        "severity": "error",
-                        "path": path.relative_to(root).as_posix(),
-                        "message": str(exc),
-                    }
-                )
+                entry = _validate_entry(path, kind)
+                entry["path"] = path.relative_to(root).as_posix()
+                entries[key].append(entry)
+            except (OSError, UnicodeError, ValueError, TypeError, AttributeError) as exc:
+                issues.append({"severity": "error", "path": path.relative_to(root).as_posix(), "message": str(exc)})
 
-    for entries, kind in ((skill_entries, "skill"), (agent_entries, "agent")):
+    for key in ("skills", "agents"):
         seen: set[str] = set()
-        for entry in entries:
-            key = entry["id"]
-            if key in seen:
-                issues.append(
-                    {
-                        "severity": "error",
-                        "path": entry["path"],
-                        "message": f"duplicate {kind} id: {key}",
-                    }
-                )
-            seen.add(key)
+        for entry in entries[key]:
+            if entry["id"] in seen:
+                issues.append({"severity": "error", "path": entry["path"], "message": f"duplicate {key[:-1]} id: {entry['id']}"})
+            seen.add(entry["id"])
 
-    known_skill_ids = {entry["id"] for entry in skill_entries}
-    for agent in agent_entries:
-        agent_path = root / agent["path"]
-        for dependency in _required_skills(agent_path):
-            if dependency not in known_skill_ids:
-                issues.append(
-                    {
+    known_skill_ids = {entry["id"] for entry in entries["skills"]}
+    for agent in entries["agents"]:
+        skill_config = agent["metadata"].get("skills", {}) or {}
+        for group in ("required", "optional"):
+            for dependency in skill_config.get(group, []):
+                if dependency not in known_skill_ids:
+                    issues.append({
                         "severity": "error",
                         "path": agent["path"],
-                        "message": f"unknown required skill id: {dependency}",
-                    }
-                )
+                        "message": f"unknown {group} skill id: {dependency}",
+                    })
+
+    content_hashes: dict[str, str] = {}
+    for kind in ("skills", "agents"):
+        for entry in entries[kind]:
+            normalized = re.sub(r"\s+", " ", entry["body"]).strip().casefold()
+            digest = hashlib.sha256(normalized.encode("utf-8")).hexdigest()
+            previous = content_hashes.get(digest)
+            if previous:
+                issues.append({
+                    "severity": "warning",
+                    "path": entry["path"],
+                    "message": f"body is identical after whitespace/case normalization to {previous}",
+                })
+            else:
+                content_hashes[digest] = entry["path"]
 
     return {
-        "skills": len(skill_entries),
-        "agents": len(agent_entries),
-        "skill_entries": skill_entries,
-        "agent_entries": agent_entries,
+        "skills": len(entries["skills"]),
+        "agents": len(entries["agents"]),
+        "skill_entries": [{k: v for k, v in item.items() if k not in ("metadata", "body")} for item in entries["skills"]],
+        "agent_entries": [{k: v for k, v in item.items() if k not in ("metadata", "body")} for item in entries["agents"]],
         "issues": issues,
     }
