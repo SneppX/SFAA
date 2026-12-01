@@ -52,6 +52,32 @@ def _entry(path: Path, kind: str) -> dict[str, str]:
     return metadata
 
 
+def _required_skills(path: Path) -> list[str]:
+    """Read required skill IDs from the agent's optional nested YAML list."""
+    text = path.read_text(encoding="utf-8")
+    parts = text.split("---", 2)
+    if len(parts) != 3:
+        return []
+    in_skills = False
+    in_required = False
+    required: list[str] = []
+    for line in parts[1].splitlines():
+        if line and not line[0].isspace():
+            in_skills = line.strip() == "skills:"
+            in_required = False
+            continue
+        stripped = line.strip()
+        if not in_skills:
+            continue
+        if stripped == "required:":
+            in_required = True
+        elif stripped == "optional:":
+            in_required = False
+        elif in_required and stripped.startswith("- "):
+            required.append(stripped[2:].strip().strip('"').strip("'"))
+    return required
+
+
 def validate_repository(root: Path) -> dict:
     root = root.resolve()
     issues: list[dict[str, str]] = []
@@ -83,7 +109,6 @@ def validate_repository(root: Path) -> dict:
                     }
                 )
 
-    skill_ids = {entry["id"] for entry in skill_entries}
     for entries, kind in ((skill_entries, "skill"), (agent_entries, "agent")):
         seen: set[str] = set()
         for entry in entries:
@@ -97,6 +122,19 @@ def validate_repository(root: Path) -> dict:
                     }
                 )
             seen.add(key)
+
+    known_skill_ids = {entry["id"] for entry in skill_entries}
+    for agent in agent_entries:
+        agent_path = root / agent["path"]
+        for dependency in _required_skills(agent_path):
+            if dependency not in known_skill_ids:
+                issues.append(
+                    {
+                        "severity": "error",
+                        "path": agent["path"],
+                        "message": f"unknown required skill id: {dependency}",
+                    }
+                )
 
     return {
         "skills": len(skill_entries),
