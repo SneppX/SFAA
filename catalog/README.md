@@ -12,4 +12,4 @@ The starter library has reached 50 skills and 50 specialist agents. All entries 
 ## Human-readable inventories
 
 - [Complete skills inventory](../skills/README.md)
-- [Complete specialist agents inventory](../agents/README.md)
+- [Complete specialist agents inventory](../docs/agents-catalog.md)

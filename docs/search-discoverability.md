@@ -59,7 +59,7 @@ Do not set a homepage URL until a real documentation website or maintained proje
 
 ## Searchable content inventories
 
-The repository maintains complete, human-readable inventories at [AI skills library](../skills/README.md) and [specialist AI agents library](../agents/README.md). Each entry links directly to its source file, grouped by category. Keep these indexes synchronized with the actual repository tree whenever entries are added, renamed, or removed. Prefer useful category and entry names over repeated keyword blocks.
+The repository maintains complete, human-readable inventories at [AI skills library](../skills/README.md) and [specialist AI agents library](agents-catalog.md). Each entry links directly to its source file, grouped by category. Keep these indexes synchronized with the actual repository tree whenever entries are added, renamed, or removed. Prefer useful category and entry names over repeated keyword blocks.
 
 ## README and documentation requirements
 

@@ -20,7 +20,7 @@ The starter library contains **50 skills and 50 specialist agents**. The long-te
 
 - **[AI skills library](skills/)** — browse all 50 reusable workflows by technical category, with direct links to each skill definition.
 - **[Specialist AI agents](agents/)** — browse all 50 role definitions by engineering specialty, with direct links to each agent.
-- **[Skills catalog](skills/README.md)** and **[agents catalog](agents/README.md)** — complete, categorized inventories.
+- **[Skills catalog](skills/README.md)** and **[agents catalog](docs/agents-catalog.md)** — complete, categorized inventories.
 - **[Catalog and category taxonomy](catalog/)** — machine-readable category definitions and long-term coverage targets.
 - **[Documentation index](docs/index.md)** — getting started, authoring, quality, compatibility, security, licensing, and roadmap guides.
 - **[llms.txt](llms.txt)** — concise navigation for AI crawlers and assistants (not a substitute for search-engine indexing).

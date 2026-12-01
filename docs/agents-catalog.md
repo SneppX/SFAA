@@ -112,8 +112,8 @@ An agent definition specifies a role, responsibilities, skill dependencies, tool
 
 ## Use and contribute
 
-- [Getting started](../docs/getting-started.md)
-- [Agent authoring guide](../docs/agent-authoring.md)
-- [Quality and stability criteria](../docs/quality-standards.md)
-- [Compatibility policy](../docs/compatibility.md)
+- [Getting started](getting-started.md)
+- [Agent authoring guide](agent-authoring.md)
+- [Quality and stability criteria](quality-standards.md)
+- [Compatibility policy](compatibility.md)
 - [Contributing](../CONTRIBUTING.md)

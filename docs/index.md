@@ -5,7 +5,7 @@ Find practical documentation for using, authoring, evaluating, and contributing 
 ## Start here
 
 - [Complete AI skills catalog](../skills/README.md)
-- [Complete specialist agents catalog](../agents/README.md)
+- [Complete specialist agents catalog](agents-catalog.md)
 
 - [Getting started with AI skills and agents](getting-started.md)
 - [Browse the skill library](../skills/)
