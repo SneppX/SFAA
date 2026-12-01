@@ -171,3 +171,26 @@ def test_cli_generates_catalog_for_valid_repository(tmp_path: Path, monkeypatch)
     assert catalog["schema_version"] == 1
     assert catalog["skills"][0]["id"] == "example-skill"
     assert catalog["agents"][0]["id"] == "example-agent"
+
+
+def test_repository_inventory_and_all_entries_validate() -> None:
+    root = Path(__file__).resolve().parents[1]
+    result = validate_repository(root)
+    assert result["skills"] >= 50
+    assert result["agents"] >= 50
+    errors = [issue for issue in result["issues"] if issue["severity"] == "error"]
+    assert errors == []
+    for schema_name, entries in (
+        ("skill.schema.json", result["skill_entries"]),
+        ("agent.schema.json", result["agent_entries"]),
+    ):
+        schema = json.loads((root / "schemas" / schema_name).read_text(encoding="utf-8"))
+        validator = Draft202012Validator(schema)
+        assert all(validator.is_valid(entry) for entry in entries)
+
+
+def test_long_term_targets_sum_to_declared_totals() -> None:
+    root = Path(__file__).resolve().parents[1]
+    targets = json.loads((root / "catalog" / "targets.json").read_text(encoding="utf-8"))
+    assert sum(targets["skills"]["by_category"].values()) == targets["skills"]["total"] == 1000
+    assert sum(targets["agents"]["by_family"].values()) == targets["agents"]["total"] == 1020
