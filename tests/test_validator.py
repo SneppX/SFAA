@@ -12,9 +12,9 @@ def _skill(root: Path, name: str = "example-skill", body: str = "Do the task car
     path = root / "skills" / "engineering" / name / "SKILL.md"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
-        f"---\\nname: {name}\\ndescription: A focused example.\\n"
-        f"license: CC-BY-4.0\\nmetadata:\\n  id: {name}\\n  version: '1.0.0'\\n"
-        f"---\\n# Example\\n\\n{body}\\n",
+        f"---\nname: {name}\ndescription: A focused example.\n"
+        f"license: CC-BY-4.0\nmetadata:\n  id: {name}\n  version: '1.0.0'\n"
+        f"---\n# Example\n\n{body}\n",
         encoding="utf-8",
     )
     return path
@@ -23,12 +23,12 @@ def _skill(root: Path, name: str = "example-skill", body: str = "Do the task car
 def _agent(root: Path, name: str = "example-agent", required: str = "example-skill", optional: str = "") -> Path:
     path = root / "agents" / "engineering" / f"{name}.md"
     path.parent.mkdir(parents=True, exist_ok=True)
-    optional_block = f"    - {optional}\\n" if optional else "  optional: []\\n"
+    optional_block = f"    - {optional}\n" if optional else "  optional: []\n"
     path.write_text(
-        f"---\\nid: {name}\\nname: Example Agent\\ndescription: Reviews an example.\\n"
-        f"skills:\\n  required:\\n    - {required}\\n  optional:\\n{optional_block}"
-        f"tools:\\n  allow:\\n    - repository-read\\n  deny:\\n    - secret-access\\n"
-        f"---\\n# Role\\nReview changes carefully.\\n",
+        f"---\nid: {name}\nname: Example Agent\ndescription: Reviews an example.\n"
+        f"skills:\n  required:\n    - {required}\n  optional:\n{optional_block}"
+        f"tools:\n  allow:\n    - repository-read\n  deny:\n    - secret-access\n"
+        f"---\n# Role\nReview changes carefully.\n",
         encoding="utf-8",
     )
     return path
@@ -53,7 +53,7 @@ def test_valid_skill_and_agent_are_discovered(tmp_path: Path) -> None:
 def test_missing_frontmatter_is_reported(tmp_path: Path) -> None:
     path = tmp_path / "skills" / "engineering" / "broken" / "SKILL.md"
     path.parent.mkdir(parents=True)
-    path.write_text("# No metadata\\n", encoding="utf-8")
+    path.write_text("# No metadata\n", encoding="utf-8")
     result = validate_repository(tmp_path)
     assert result["skills"] == 0
     assert result["issues"][0]["severity"] == "error"
@@ -61,7 +61,7 @@ def test_missing_frontmatter_is_reported(tmp_path: Path) -> None:
 
 def test_invalid_yaml_is_reported(tmp_path: Path) -> None:
     path = _skill(tmp_path)
-    path.write_text("---\\nname: [broken\\ndescription: invalid\\n---\\nbody\\n", encoding="utf-8")
+    path.write_text("---\nname: [broken\ndescription: invalid\n---\nbody\n", encoding="utf-8")
     result = validate_repository(tmp_path)
     assert any("invalid YAML frontmatter" in issue["message"] for issue in result["issues"])
 
@@ -102,7 +102,7 @@ def test_identical_skill_bodies_generate_warning(tmp_path: Path) -> None:
 
 def test_symlinked_entry_is_rejected(tmp_path: Path) -> None:
     target = tmp_path / "outside.md"
-    target.write_text("---\\nname: external-skill\\ndescription: Outside.\\n---\\nBody.\\n", encoding="utf-8")
+    target.write_text("---\nname: external-skill\ndescription: Outside.\n---\nBody.\n", encoding="utf-8")
     link = tmp_path / "skills" / "engineering" / "external-skill" / "SKILL.md"
     link.parent.mkdir(parents=True)
     try:
