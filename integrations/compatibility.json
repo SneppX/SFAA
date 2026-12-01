@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "tested": [],
+  "policy": "Only list integrations after import or behavioral tests have been performed and evidence has been recorded."
+}
