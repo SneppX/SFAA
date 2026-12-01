@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import re
 from pathlib import Path
@@ -102,9 +103,54 @@ def _markdown_files(base: Path, pattern: str) -> tuple[list[Path], list[dict[str
     return sorted(paths), issues
 
 
+def _validate_compatibility(root: Path) -> list[dict[str, str]]:
+    path = root / "integrations" / "compatibility.json"
+    if not path.exists():
+        return []
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        return [{"severity": "error", "path": "integrations/compatibility.json", "message": f"invalid compatibility JSON: {exc}"}]
+    if not isinstance(data, dict) or data.get("schema_version") != 1 or not isinstance(data.get("tested"), list):
+        return [{"severity": "error", "path": "integrations/compatibility.json", "message": "expected schema_version 1 and a tested list"}]
+
+    issues: list[dict[str, str]] = []
+    seen: set[tuple[str, str]] = set()
+    for index, record in enumerate(data["tested"]):
+        prefix = f"integrations/compatibility.json:tested[{index}]"
+        if not isinstance(record, dict):
+            issues.append({"severity": "error", "path": prefix, "message": "compatibility record must be an object"})
+            continue
+        required = ("platform", "version", "tested_at", "format_compatible", "import_tested", "behavior_tested", "evidence")
+        missing = [key for key in required if key not in record]
+        if missing:
+            issues.append({"severity": "error", "path": prefix, "message": "missing fields: " + ", ".join(missing)})
+            continue
+        if not all(isinstance(record[key], str) and record[key].strip() for key in ("platform", "version", "tested_at")):
+            issues.append({"severity": "error", "path": prefix, "message": "platform, version, and tested_at must be non-empty strings"})
+        else:
+            try:
+                from datetime import date
+                date.fromisoformat(record["tested_at"])
+            except ValueError:
+                issues.append({"severity": "error", "path": prefix, "message": "tested_at must use YYYY-MM-DD"})
+        flags = ("format_compatible", "import_tested", "behavior_tested")
+        if not all(isinstance(record[key], bool) for key in flags):
+            issues.append({"severity": "error", "path": prefix, "message": "compatibility flags must be booleans"})
+        elif record["behavior_tested"] and not record["import_tested"]:
+            issues.append({"severity": "error", "path": prefix, "message": "behavior_tested requires import_tested"})
+        if not isinstance(record["evidence"], list) or not record["evidence"] or not all(isinstance(item, str) and item.strip() for item in record["evidence"]):
+            issues.append({"severity": "error", "path": prefix, "message": "evidence must be a non-empty list of references"})
+        key = (str(record.get("platform", "")).casefold(), str(record.get("version", "")).casefold())
+        if key in seen:
+            issues.append({"severity": "error", "path": prefix, "message": "duplicate platform/version compatibility record"})
+        seen.add(key)
+    return issues
+
+
 def validate_repository(root: Path) -> dict[str, Any]:
     root = root.resolve()
-    issues: list[dict[str, str]] = []
+    issues: list[dict[str, str]] = _validate_compatibility(root)
     entries: dict[str, list[dict[str, Any]]] = {"skills": [], "agents": []}
 
     for kind, directory, pattern, key in (
