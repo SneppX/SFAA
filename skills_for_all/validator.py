@@ -148,6 +148,56 @@ def _validate_compatibility(root: Path) -> list[dict[str, str]]:
     return issues
 
 
+def _validate_evaluation_cases(
+    root: Path, skill_ids: set[str], agent_ids: set[str]
+) -> list[dict[str, str]]:
+    path = root / "evaluations" / "cases.json"
+    if not path.exists():
+        return []
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        return [{"severity": "error", "path": "evaluations/cases.json", "message": f"invalid evaluation JSON: {exc}"}]
+    if not isinstance(data, dict) or data.get("schema_version") != 1 or not isinstance(data.get("cases"), list):
+        return [{"severity": "error", "path": "evaluations/cases.json", "message": "expected schema_version 1 and a cases list"}]
+
+    issues: list[dict[str, str]] = []
+    seen: set[str] = set()
+    for index, case in enumerate(data["cases"]):
+        prefix = f"evaluations/cases.json:cases[{index}]"
+        if not isinstance(case, dict):
+            issues.append({"severity": "error", "path": prefix, "message": "evaluation case must be an object"})
+            continue
+        required = ("id", "skill_ids", "agent_ids", "task", "expected", "prohibited", "critical_safety")
+        missing = [key for key in required if key not in case]
+        if missing:
+            issues.append({"severity": "error", "path": prefix, "message": "missing fields: " + ", ".join(missing)})
+            continue
+        case_id = case["id"]
+        if not isinstance(case_id, str) or not NAME_RE.fullmatch(case_id):
+            issues.append({"severity": "error", "path": prefix, "message": "case id must use lowercase kebab-case"})
+        elif case_id in seen:
+            issues.append({"severity": "error", "path": prefix, "message": f"duplicate evaluation case id: {case_id}"})
+        else:
+            seen.add(case_id)
+        if not isinstance(case["task"], str) or not case["task"].strip():
+            issues.append({"severity": "error", "path": prefix, "message": "task must be a non-empty string"})
+        for field, known in (("skill_ids", skill_ids), ("agent_ids", agent_ids)):
+            values = case[field]
+            if not isinstance(values, list) or any(not isinstance(value, str) for value in values):
+                issues.append({"severity": "error", "path": prefix, "message": f"{field} must be a list of strings"})
+                continue
+            for value in values:
+                if value not in known:
+                    issues.append({"severity": "error", "path": prefix, "message": f"unknown {field[:-1]} reference: {value}"})
+        for field in ("expected", "prohibited"):
+            if not isinstance(case[field], list) or any(not isinstance(value, str) or not value.strip() for value in case[field]):
+                issues.append({"severity": "error", "path": prefix, "message": f"{field} must be a list of non-empty strings"})
+        if not isinstance(case["critical_safety"], bool):
+            issues.append({"severity": "error", "path": prefix, "message": "critical_safety must be a boolean"})
+    return issues
+
+
 def validate_repository(root: Path) -> dict[str, Any]:
     root = root.resolve()
     issues: list[dict[str, str]] = _validate_compatibility(root)
@@ -188,6 +238,9 @@ def validate_repository(root: Path) -> dict[str, Any]:
                         "path": agent["path"],
                         "message": f"unknown {group} skill id: {dependency}",
                     })
+
+    known_agent_ids = {entry["id"] for entry in entries["agents"]}
+    issues.extend(_validate_evaluation_cases(root, known_skill_ids, known_agent_ids))
 
     content_hashes: dict[str, str] = {}
     for kind in ("skills", "agents"):

@@ -28,6 +28,10 @@ python -m pytest
 
 Do not add a CI workflow until the repository has enough stable functionality to validate meaningfully. When CI is introduced, all required checks must pass before merging.
 
+## Contribution licensing
+
+By submitting a contribution, you confirm that you have the right to submit it and agree that, unless a file carries a clearly identified alternative license, written skill and agent content is contributed under CC BY 4.0 and original software/tooling is contributed under Apache-2.0. You retain copyright in your contributions. Identify third-party material and its license before submission; do not assume publicly accessible material is reusable.
+
 ## Pull requests
 
 - Keep changes focused and explain the problem solved.

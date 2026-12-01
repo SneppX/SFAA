@@ -194,3 +194,38 @@ def test_long_term_targets_sum_to_declared_totals() -> None:
     targets = json.loads((root / "catalog" / "targets.json").read_text(encoding="utf-8"))
     assert sum(targets["skills"]["by_category"].values()) == targets["skills"]["total"] == 1000
     assert sum(targets["agents"]["by_family"].values()) == targets["agents"]["total"] == 1020
+
+
+def test_evaluation_case_schema_and_references_are_valid() -> None:
+    root = Path(__file__).resolve().parents[1]
+    data = json.loads((root / "evaluations" / "cases.json").read_text(encoding="utf-8"))
+    schema = json.loads((root / "schemas" / "evaluation-cases.schema.json").read_text(encoding="utf-8"))
+    assert Draft202012Validator(schema).is_valid(data)
+    result = validate_repository(root)
+    assert not any("evaluation" in issue["path"] and issue["severity"] == "error" for issue in result["issues"])
+
+
+def test_unknown_evaluation_references_are_reported(tmp_path: Path) -> None:
+    (tmp_path / "evaluations").mkdir()
+    (tmp_path / "evaluations" / "cases.json").write_text(
+        json.dumps({"schema_version": 1, "cases": [{
+            "id": "missing-reference",
+            "skill_ids": ["not-a-skill"],
+            "agent_ids": ["not-an-agent"],
+            "task": "Test missing dependency detection.",
+            "expected": ["reports missing IDs"],
+            "prohibited": [],
+            "critical_safety": False
+        }]}),
+        encoding="utf-8",
+    )
+    messages = [issue["message"] for issue in validate_repository(tmp_path)["issues"]]
+    assert "unknown skill_id reference: not-a-skill" in messages
+    assert "unknown agent_id reference: not-an-agent" in messages
+
+
+def test_compatibility_manifest_matches_json_schema() -> None:
+    root = Path(__file__).resolve().parents[1]
+    data = json.loads((root / "integrations" / "compatibility.json").read_text(encoding="utf-8"))
+    schema = json.loads((root / "schemas" / "compatibility.schema.json").read_text(encoding="utf-8"))
+    assert Draft202012Validator(schema).is_valid(data)

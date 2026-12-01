@@ -1,12 +1,12 @@
 # Skills for All AI
 
-An open collection of reusable AI skills and specialized agent definitions, designed for portability, safety, and practical engineering quality.
+A curated collection of reusable AI skills and specialized agent definitions, designed for portability, safety, and practical engineering quality.
 
 **Long-term goal:** build a curated library of 1,000+ skills and 1,000+ agents. These are growth targets, not a reason to publish low-quality or duplicated content.
 
 ## Project status
 
-The repository now has a validated starter library of **50 skills and 50 specialist agents**. All entries are marked experimental until representative task evaluations and human review justify stable status.
+The repository now has a validated starter library of **50 skills and 50 specialist agents**. The repository is still private; public release is pending the GitHub visibility change. All entries are marked experimental until representative task evaluations and human review justify stable status.
 
 - Skills use the open [Agent Skills](https://agentskills.io/) folder convention: one directory per skill, with a `SKILL.md` file and optional supporting resources.
 - Agents are portable role definitions with explicit responsibilities, required skills, tool boundaries, and completion criteria.

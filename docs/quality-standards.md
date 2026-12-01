@@ -31,3 +31,8 @@ Status must be explicit in agent metadata. Skills may use a documented status fi
 5. Are failure and escalation paths clear?
 6. Are licenses and attributions correct?
 7. Does local validation pass?
+
+
+## Evaluation gate
+
+All initial entries are experimental. A stable promotion requires a reviewed, representative task evaluation with the host, model/version, tool configuration, rubric, evidence, and limitations recorded under `evaluations/results/`. Static metadata validation alone is not sufficient. Any critical safety failure blocks promotion.
