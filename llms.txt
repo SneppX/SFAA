@@ -13,6 +13,8 @@ Skills for All AI contains 50 experimental skills and 50 experimental specialist
 - [Machine-readable category taxonomy](catalog/categories.json)
 - [Long-term category targets](catalog/targets.json)
 
+- [Frequently asked questions](docs/faq.md)
+
 ## Authoring and quality
 
 - [Getting started](docs/getting-started.md)

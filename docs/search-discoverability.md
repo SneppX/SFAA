@@ -57,6 +57,10 @@ Recommended repository topics (all are directly relevant; GitHub allows up to 20
 
 Do not set a homepage URL until a real documentation website or maintained project page exists. Do not describe the project as a marketplace or claim that all entries are production-ready.
 
+## Frequently asked questions
+
+The [FAQ](faq.md) answers common questions about AI skills, specialist agents, host compatibility, safety, licensing, evaluation status, and contribution. Keep answers concise, accurate, and linked to the canonical policy or implementation pages. Add questions only when they represent real user intent; avoid keyword stuffing.
+
 ## Searchable content inventories
 
 The repository maintains complete, human-readable inventories at [AI skills library](../skills/README.md) and [specialist AI agents library](agents-catalog.md). Each entry links directly to its source file, grouped by category. Keep these indexes synchronized with the actual repository tree whenever entries are added, renamed, or removed. Prefer useful category and entry names over repeated keyword blocks.
