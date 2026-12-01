@@ -27,6 +27,10 @@ def main() -> int:
         )
         return 1 if any(i["severity"] == "error" for i in report["issues"]) else 0
 
+    if any(issue["severity"] == "error" for issue in report["issues"]):
+        print("Catalog generation blocked: fix validation errors first.")
+        return 1
+
     catalog = {
         "schema_version": 1,
         "skills": report["skill_entries"],
