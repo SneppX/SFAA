@@ -6,7 +6,6 @@ import re
 from pathlib import Path
 
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-REQUIRED_SKILL_FIELDS = ("name", "description")
 
 
 def _frontmatter(path: Path) -> tuple[dict[str, str], str]:
@@ -16,9 +15,14 @@ def _frontmatter(path: Path) -> tuple[dict[str, str], str]:
     parts = text.split("---", 2)
     if len(parts) != 3:
         raise ValueError("unterminated YAML frontmatter")
+
     metadata: dict[str, str] = {}
     for line in parts[1].splitlines():
         if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        # This lightweight parser intentionally reads scalar top-level fields only.
+        # Nested YAML is allowed and ignored; no YAML package is needed at runtime.
+        if line[0].isspace():
             continue
         if ":" not in line:
             raise ValueError(f"invalid frontmatter line: {line}")
@@ -29,18 +33,22 @@ def _frontmatter(path: Path) -> tuple[dict[str, str], str]:
 
 def _entry(path: Path, kind: str) -> dict[str, str]:
     metadata, body = _frontmatter(path)
-    required = REQUIRED_SKILL_FIELDS if kind == "skill" else ("name", "description", "id")
+    required = ("name", "description") if kind == "skill" else ("name", "description", "id")
     missing = [key for key in required if not metadata.get(key)]
     if missing:
         raise ValueError("missing required metadata: " + ", ".join(missing))
+
+    stable_id = metadata.get("id", metadata["name"])
+    if not NAME_RE.fullmatch(stable_id):
+        raise ValueError("id must use lowercase kebab-case")
     if kind == "skill":
-        name = metadata["name"]
-        if len(name) > 64 or not NAME_RE.fullmatch(name):
+        if len(metadata["name"]) > 64 or not NAME_RE.fullmatch(metadata["name"]):
             raise ValueError("skill name must be kebab-case and at most 64 characters")
         if len(metadata["description"]) > 1024:
             raise ValueError("skill description exceeds 1024 characters")
     if not body.strip():
         raise ValueError("entry body is empty")
+    metadata["id"] = stable_id
     return metadata
 
 
@@ -60,7 +68,7 @@ def validate_repository(root: Path) -> dict:
                 metadata = _entry(path, kind)
                 output.append(
                     {
-                        "id": metadata.get("id", metadata.get("name", "")),
+                        "id": metadata["id"],
                         "name": metadata["name"],
                         "description": metadata["description"],
                         "path": path.relative_to(root).as_posix(),
@@ -75,6 +83,7 @@ def validate_repository(root: Path) -> dict:
                     }
                 )
 
+    skill_ids = {entry["id"] for entry in skill_entries}
     for entries, kind in ((skill_entries, "skill"), (agent_entries, "agent")):
         seen: set[str] = set()
         for entry in entries:
