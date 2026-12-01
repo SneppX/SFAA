@@ -14,6 +14,12 @@ This repository is in its foundation stage. The initial priority is to establish
 - Platform-specific exports live in adapters. Compatibility is declared only when tested.
 - A dedicated website is intentionally deferred until the repository and catalog are established.
 
+## Starter library
+
+The initial starter set contains **16 skills** and **16 specialist agents** across software engineering, systems programming, operating systems, compiler engineering, AI, machine learning, cybersecurity, networking, databases, DevOps, and technical documentation. These entries are experimental starting points; stable status requires representative task evaluation and review.
+
+The long-term category allocations are tracked in [catalog/targets.json](catalog/targets.json). Counts are targets, not quality metrics.
+
 ## Repository layout
 
 ```text
