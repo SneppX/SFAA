@@ -30,3 +30,16 @@ def test_missing_frontmatter_is_reported(tmp_path: Path) -> None:
     result = validate_repository(tmp_path)
     assert result["skills"] == 0
     assert result["issues"][0]["severity"] == "error"
+
+
+def test_agent_with_nested_skill_metadata_is_discovered(tmp_path: Path) -> None:
+    agent = tmp_path / "agents" / "engineering" / "reviewer.md"
+    agent.parent.mkdir(parents=True)
+    agent.write_text(
+        "---\nid: reviewer\nname: Reviewer\ndescription: Reviews code.\n"
+        "skills:\n  required:\n    - code-review\n---\n# Role\nReview changes.\n",
+        encoding="utf-8",
+    )
+    result = validate_repository(tmp_path)
+    assert result["agents"] == 1
+    assert result["issues"] == []
