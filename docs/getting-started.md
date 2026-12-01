@@ -2,21 +2,28 @@
 
 ## Use a skill
 
-A skill is a focused package of reusable instructions. Read its `SKILL.md` and any referenced files. A host agent must support the Agent Skills convention to load it automatically; otherwise, follow the host's documented manual import process.
+A skill is a focused package of reusable instructions. Read its `SKILL.md` and referenced files. Automatic loading requires host support for the Agent Skills convention; otherwise use the host's documented import process.
 
 ## Use an agent
 
-An agent definition describes a specialist role. Copy or adapt it into the format supported by your host. Check the host's current documentation for supported frontmatter, tools, and invocation behavior.
+An agent definition describes a specialist role. Adapt it to the format supported by your host. Check current official documentation for supported metadata, tools, and invocation behavior.
 
 ## Compatibility
 
-A Markdown file is not automatically executable by every AI product. This project distinguishes:
-- **Format-compatible:** structure follows a documented format.
-- **Import-tested:** successfully loaded by a named host/version.
+- **Format-compatible:** follows a documented format.
+- **Import-tested:** successfully loaded by a named host and version.
 - **Behavior-tested:** evaluated on representative tasks in that host.
 
-Never assume that a platform supports tools, subagents, or permissions merely because an agent file names them.
+A Markdown file is not automatically executable by every AI product. See [compatibility policy](compatibility.md).
 
 ## Local validation
 
-Install Python 3.10 or newer, then run the commands in the root README. No network access is required for validation.
+Install Python 3.10 or newer and run:
+
+```bash
+python -m pip install -e ".[dev]"
+python -m skills_for_all validate
+python -m pytest
+```
+
+The validator parses frontmatter using PyYAML's safe loader. The development extra installs pytest and jsonschema for automated tests.
