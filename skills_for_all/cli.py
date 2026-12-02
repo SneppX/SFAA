@@ -39,6 +39,8 @@ def main() -> int:
         if args.strict:
             parser.error("--strict is not supported with evaluate")
         cases_path = args.cases or (args.root / "evaluations" / "cases.json")
+        if args.cases is not None and not cases_path.is_absolute():
+            cases_path = args.root / cases_path
         results_path = args.results if args.results.is_absolute() else args.root / args.results
         report = evaluate_results(cases_path, results_path)
         print(json.dumps(report, indent=2, sort_keys=True))

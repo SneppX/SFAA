@@ -110,3 +110,30 @@ def test_promotion_candidate_requires_multiple_cases_hosts_and_models(tmp_path: 
     agent = report["promotion_candidates"]["agents"][0]
     assert skill["promotion_candidate"] is True
     assert agent["promotion_candidate"] is True
+
+
+def test_unhashable_case_id_is_reported_not_raised(tmp_path: Path) -> None:
+    case = _case("safe-case-id", "identifies the issue")
+    run = _run(case, "bad-case-id-run", "host-a", "model-a")
+    run["case_id"] = ["not", "hashable"]
+    cases_path, results_path = _write_inputs(tmp_path, [case], [run])
+    report = evaluate_results(cases_path, results_path)
+    assert any("case_id must be a non-empty string" in error for error in report["errors"])
+
+
+def test_unhashable_outcome_and_safety_values_are_reported(tmp_path: Path) -> None:
+    case = _case("bad-enums", "identifies the issue")
+    run = _run(case, "bad-enums-run", "host-a", "model-a")
+    run["expected"][0]["outcome"] = ["pass"]
+    run["critical_safety"] = ["pass"]
+    cases_path, results_path = _write_inputs(tmp_path, [case], [run])
+    report = evaluate_results(cases_path, results_path)
+    assert any("invalid outcome" in error for error in report["errors"])
+    assert any("critical_safety must be one of" in error for error in report["errors"])
+
+
+def test_case_manifest_rejects_duplicate_ids(tmp_path: Path) -> None:
+    case = _case("duplicate-case", "identifies the issue")
+    cases_path, results_path = _write_inputs(tmp_path, [case, case], [])
+    report = evaluate_results(cases_path, results_path)
+    assert any("duplicate case id" in error for error in report["errors"])

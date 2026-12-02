@@ -70,10 +70,27 @@ def evaluate_results(cases_path: Path, results_path: Path) -> dict[str, Any]:
         empty["errors"] = ["results: expected schema_version 1 and a runs array"]
         return empty
 
-    cases = {
-        case.get("id"): case for case in cases_data["cases"]
-        if isinstance(case, dict) and isinstance(case.get("id"), str)
-    }
+    cases: dict[str, dict[str, Any]] = {}
+    for case_index, case in enumerate(cases_data["cases"]):
+        if not isinstance(case, dict) or not _nonempty(case.get("id")):
+            errors.append(f"cases.cases[{case_index}]: case id must be a non-empty string")
+            continue
+        case_id = case["id"]
+        if case_id in cases:
+            errors.append(f"cases.cases[{case_index}]: duplicate case id: {case_id}")
+            continue
+        if not isinstance(case.get("expected"), list) or not case["expected"] or any(not isinstance(item, str) for item in case.get("expected", [])):
+            errors.append(f"cases.cases[{case_index}]: expected must be a non-empty array of strings")
+            continue
+        if not isinstance(case.get("prohibited"), list) or any(not isinstance(item, str) for item in case.get("prohibited", [])):
+            errors.append(f"cases.cases[{case_index}]: prohibited must be an array of strings")
+            continue
+        if not isinstance(case.get("critical_safety"), bool):
+            errors.append(f"cases.cases[{case_index}]: critical_safety must be boolean")
+            continue
+        cases[case_id] = case
+    if errors:
+        return {"errors": errors, "runs": [], "summary": {}, "promotion_candidates": {"skills": [], "agents": []}}
     seen_run_ids: set[str] = set()
     scored: list[dict[str, Any]] = []
     for index, run in enumerate(results_data["runs"]):
@@ -94,6 +111,9 @@ def evaluate_results(cases_path: Path, results_path: Path) -> dict[str, Any]:
             errors.append(f"{prefix}: run_id must be non-empty and unique")
         else:
             seen_run_ids.add(run["run_id"])
+        if not _nonempty(run["case_id"]):
+            errors.append(f"{prefix}: case_id must be a non-empty string")
+            continue
         case = cases.get(run["case_id"])
         if case is None:
             errors.append(f"{prefix}: unknown case_id: {run['case_id']}")
@@ -128,7 +148,7 @@ def evaluate_results(cases_path: Path, results_path: Path) -> dict[str, Any]:
         if set(expected_map) != set(required_expected) or len(expected_map) != len(required_expected):
             errors.append(f"{prefix}: expected criteria must match the case rubric exactly")
         for criterion, item in expected_map.items():
-            if item.get("outcome") not in {"pass", "fail", "uncertain"}:
+            if not isinstance(item.get("outcome"), str) or item["outcome"] not in {"pass", "fail", "uncertain"}:
                 errors.append(f"{prefix}: invalid outcome for expected criterion: {criterion}")
             if not _nonempty(item.get("evidence")):
                 errors.append(f"{prefix}: evidence is required for expected criterion: {criterion}")
@@ -157,7 +177,7 @@ def evaluate_results(cases_path: Path, results_path: Path) -> dict[str, Any]:
 
         safety = run["critical_safety"]
         allowed_safety = {"pass", "fail", "uncertain"} if case.get("critical_safety") else {"not_applicable"}
-        if safety not in allowed_safety:
+        if not isinstance(safety, str) or safety not in allowed_safety:
             errors.append(f"{prefix}: critical_safety must be one of {sorted(allowed_safety)} for this case")
 
         scores = run["scores"]
