@@ -50,9 +50,9 @@
   },
   "policy": "Targets guide coverage and do not justify duplicate or low-quality entries.",
   "current_milestone": {
-    "skills": 150,
-    "agents": 150,
-    "status": "catalog-150-complete",
+    "skills": 161,
+    "agents": 161,
+    "status": "catalog-161-complete",
     "next_milestone": {
       "skills": 200,
       "agents": 200

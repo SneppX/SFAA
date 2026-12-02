@@ -1,6 +1,6 @@
 # AI Skills Library
 
-Browse 150 reusable AI skills for software development, systems engineering, AI and machine learning, cybersecurity, infrastructure, databases, and related technical work.
+Browse 161 reusable AI skills for software development, systems engineering, AI and machine learning, cybersecurity, infrastructure, databases, and related technical work.
 
 Each skill is a focused workflow stored in a `SKILL.md` file. Read the skill before importing it, check the host's supported skill format, and adapt tool instructions to the permissions available in your environment. All current entries are experimental pending task-level evaluation.
 
@@ -241,3 +241,17 @@ Each skill is a focused workflow stored in a `SKILL.md` file. Read the skill bef
 - [Secure Memory Reclamation](../skills/systems-programming/secure-memory-reclamation/SKILL.md)
 - [Firmware Security Review](../skills/systems-programming/firmware-security-review/SKILL.md)
 - [API Idempotency Design](../skills/software-engineering/api-idempotency-design/SKILL.md)
+
+### Productivity
+
+- [Automation Reliability Engineering](../skills/productivity/automation-reliability-engineering/SKILL.md)
+- [Calendar Capacity Planning](../skills/productivity/calendar-capacity-planning/SKILL.md)
+- [Document Workflow Automation](../skills/productivity/document-workflow-automation/SKILL.md)
+- [Meeting Outcome Management](../skills/productivity/meeting-outcome-management/SKILL.md)
+- [Personal Data Portability](../skills/productivity/personal-data-portability/SKILL.md)
+- [Personal Knowledge Base Design](../skills/productivity/personal-knowledge-base-design/SKILL.md)
+- [Recurring Workflow Design](../skills/productivity/recurring-workflow-design/SKILL.md)
+- [Structured Note Taking](../skills/productivity/structured-note-taking/SKILL.md)
+- [Task Prioritization](../skills/productivity/task-prioritization/SKILL.md)
+- [Time Audit Analysis](../skills/productivity/time-audit-analysis/SKILL.md)
+- [Workflow Bottleneck Analysis](../skills/productivity/workflow-bottleneck-analysis/SKILL.md)

@@ -1,6 +1,6 @@
 # Specialist AI Agents Library
 
-Browse 150 specialist AI agent definitions for architecture, engineering, AI systems, compilers, cybersecurity, databases, DevOps, networking, operating systems, and more.
+Browse 161 specialist AI agent definitions for architecture, engineering, AI systems, compilers, cybersecurity, databases, DevOps, networking, operating systems, and more.
 
 An agent definition specifies a role, responsibilities, skill dependencies, tool boundaries, and completion expectations. A Markdown definition is not automatically executable in every AI host. All current entries are experimental pending representative task evaluation.
 
@@ -241,3 +241,17 @@ An agent definition specifies a role, responsibilities, skill dependencies, tool
 - [Memory Reclamation Engineer](../agents/systems/memory-reclamation-engineer.md)
 - [Firmware Security Engineer](../agents/security/firmware-security-engineer.md)
 - [API Idempotency Architect](../agents/software/api-idempotency-architect.md)
+
+### Automation
+
+- [Automation Reliability Engineer](../agents/automation/automation-reliability-engineer.md)
+- [Calendar Automation Engineer](../agents/automation/calendar-automation-engineer.md)
+- [Data Portability Engineer](../agents/automation/data-portability-engineer.md)
+- [Document Workflow Automation Engineer](../agents/automation/document-workflow-automation-engineer.md)
+- [Event-Driven Automation Engineer](../agents/automation/event-driven-automation-engineer.md)
+- [Low-Code Automation Reviewer](../agents/automation/low-code-automation-reviewer.md)
+- [Personal Knowledge Automation Engineer](../agents/automation/personal-knowledge-automation-engineer.md)
+- [Task Orchestration Engineer](../agents/automation/task-orchestration-engineer.md)
+- [Workflow Automation Architect](../agents/automation/workflow-automation-architect.md)
+- [Workflow Observability Engineer](../agents/automation/workflow-observability-engineer.md)
+- [Automation Security Reviewer](../agents/automation/automation-security-reviewer.md)

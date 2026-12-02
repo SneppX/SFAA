@@ -1,12 +1,12 @@
 # Catalog Coverage Snapshot
 
-Snapshot date: 2026-12-02. The repository contains 150 skills and 150 agents. Percentages measure inventory against long-term allocation targets; they do not measure quality, behavioral capability, compatibility, or stability.
+Snapshot date: 2026-12-02. The repository contains 161 skills and 161 agents. Percentages measure inventory against long-term allocation targets; they do not measure quality, behavioral capability, compatibility, or stability.
 
 ## Skills by category
 
 | Category | Current | Target | Coverage |
 |---|---:|---:|---:|
-| Productivity | 0 | 30 | 0.0% |
+| Productivity | 11 | 30 | 36.7% |
 | Programming languages | 4 | 50 | 8.0% |
 | Machine learning | 6 | 60 | 10.0% |
 | Mathematics | 3 | 30 | 10.0% |
@@ -31,7 +31,7 @@ Snapshot date: 2026-12-02. The repository contains 150 skills and 150 agents. Pe
 
 | Family | Current | Target | Coverage |
 |---|---:|---:|---:|
-| Automation | 0 | 20 | 0.0% |
+| Automation | 11 | 20 | 55.0% |
 | QA and testing | 2 | 45 | 4.4% |
 | Documentation | 1 | 20 | 5.0% |
 | Cybersecurity | 12 | 120 | 10.0% |
