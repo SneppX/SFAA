@@ -63,6 +63,8 @@ def _validate_entry(path: Path, kind: str) -> dict[str, Any]:
             values = (skill_config or {}).get(group, [])
             if not isinstance(values, list) or any(not isinstance(value, str) or not NAME_RE.fullmatch(value) for value in values):
                 raise ValueError(f"skills.{group} must be a list of kebab-case skill IDs")
+            if group == "required" and not values:
+                raise ValueError("skills.required must contain at least one skill ID")
             if len(values) != len(set(values)):
                 raise ValueError(f"skills.{group} must not contain duplicate IDs")
             skill_groups[group] = values
@@ -260,9 +262,9 @@ def validate_repository(root: Path) -> dict[str, Any]:
         missing_denials = {"secret-access", "production-write"} - denied
         if missing_denials:
             issues.append({
-                "severity": "warning",
+                "severity": "error",
                 "path": agent["path"],
-                "message": "agent tools.deny should include: " + ", ".join(sorted(missing_denials)),
+                "message": "agent tools.deny must include: " + ", ".join(sorted(missing_denials)),
             })
         skill_config = agent["metadata"].get("skills", {}) or {}
         for group in ("required", "optional"):

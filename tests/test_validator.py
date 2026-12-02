@@ -243,7 +243,7 @@ def test_agent_must_deny_secrets_and_production_writes(tmp_path: Path) -> None:
     path = _agent(tmp_path)
     path.write_text(path.read_text(encoding="utf-8").replace("    - production-write\n", ""), encoding="utf-8")
     result = validate_repository(tmp_path)
-    assert any(issue["severity"] == "warning" and "tools.deny should include: production-write" in issue["message"] for issue in result["issues"])
+    assert any(issue["severity"] == "error" and "tools.deny must include: production-write" in issue["message"] for issue in result["issues"])
 
 
 def test_agent_cannot_allow_and_deny_same_tool(tmp_path: Path) -> None:
@@ -327,3 +327,27 @@ def test_skill_metadata_must_be_a_mapping(tmp_path: Path) -> None:
     ), encoding="utf-8")
     messages = [issue["message"] for issue in validate_repository(tmp_path)["issues"]]
     assert "metadata must be a mapping" in messages
+
+
+def test_agent_requires_at_least_one_required_skill(tmp_path: Path) -> None:
+    path = _agent(tmp_path)
+    path.write_text(path.read_text(encoding="utf-8").replace(
+        "  required:\n    - example-skill\n",
+        "  required: []\n",
+    ), encoding="utf-8")
+    messages = [issue["message"] for issue in validate_repository(tmp_path)["issues"]]
+    assert "skills.required must contain at least one skill ID" in messages
+
+
+def test_missing_secret_or_production_write_denial_is_blocking(tmp_path: Path) -> None:
+    path = _agent(tmp_path)
+    path.write_text(path.read_text(encoding="utf-8").replace(
+        "    - secret-access\n",
+        "",
+    ), encoding="utf-8")
+    issues = validate_repository(tmp_path)["issues"]
+    assert any(
+        issue["severity"] == "error"
+        and "agent tools.deny must include: secret-access" in issue["message"]
+        for issue in issues
+    )
