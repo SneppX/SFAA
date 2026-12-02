@@ -281,3 +281,49 @@ def test_validator_rejects_malformed_generated_agent_responsibilities(tmp_path: 
         and "malformed generated instruction text" in issue["message"]
         for issue in result["issues"]
     )
+
+
+def test_agent_rejects_duplicate_skill_dependencies(tmp_path: Path) -> None:
+    path = _agent(tmp_path)
+    content = path.read_text(encoding="utf-8").replace(
+        "  required:\n    - example-skill\n",
+        "  required:\n    - example-skill\n    - example-skill\n",
+    )
+    path.write_text(content, encoding="utf-8")
+    messages = [issue["message"] for issue in validate_repository(tmp_path)["issues"]]
+    assert "skills.required must not contain duplicate IDs" in messages
+
+
+def test_agent_rejects_required_optional_overlap(tmp_path: Path) -> None:
+    path = _agent(tmp_path, optional="example-skill")
+    messages = [issue["message"] for issue in validate_repository(tmp_path)["issues"]]
+    assert "skills cannot be both required and optional: example-skill" in messages
+
+
+def test_evaluation_case_rejects_duplicate_references(tmp_path: Path) -> None:
+    (tmp_path / "evaluations").mkdir()
+    case = {
+        "id": "duplicate-evaluation-reference",
+        "skill_ids": ["example-skill", "example-skill"],
+        "agent_ids": ["example-agent", "example-agent"],
+        "task": "Check duplicate references.",
+        "expected": ["reports duplicate references"],
+        "prohibited": [],
+        "critical_safety": False,
+    }
+    (tmp_path / "evaluations" / "cases.json").write_text(
+        json.dumps({"schema_version": 1, "cases": [case]}), encoding="utf-8"
+    )
+    messages = [issue["message"] for issue in validate_repository(tmp_path)["issues"]]
+    assert "skill_ids must not contain duplicate references" in messages
+    assert "agent_ids must not contain duplicate references" in messages
+
+
+def test_skill_metadata_must_be_a_mapping(tmp_path: Path) -> None:
+    path = _skill(tmp_path)
+    path.write_text(path.read_text(encoding="utf-8").replace(
+        "metadata:\n  id: example-skill\n  version: '1.0.0'",
+        "metadata: invalid",
+    ), encoding="utf-8")
+    messages = [issue["message"] for issue in validate_repository(tmp_path)["issues"]]
+    assert "metadata must be a mapping" in messages

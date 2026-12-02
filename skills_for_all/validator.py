@@ -43,7 +43,10 @@ def _validate_entry(path: Path, kind: str) -> dict[str, Any]:
             raise ValueError("skill name must be lowercase kebab-case and at most 64 characters")
         if len(metadata["description"]) > 1024:
             raise ValueError("skill description exceeds 1024 characters")
-        stable_id = metadata.get("metadata", {}).get("id", name)
+        skill_metadata = metadata.get("metadata", {})
+        if not isinstance(skill_metadata, dict):
+            raise ValueError("metadata must be a mapping")
+        stable_id = skill_metadata.get("id", name)
         if not isinstance(stable_id, str):
             raise ValueError("metadata.id must be a string")
         if path.parent.name != name:
@@ -55,10 +58,17 @@ def _validate_entry(path: Path, kind: str) -> dict[str, Any]:
         skill_config = metadata.get("skills", {})
         if skill_config is not None and not isinstance(skill_config, dict):
             raise ValueError("skills must be a mapping")
+        skill_groups: dict[str, list[str]] = {}
         for group in ("required", "optional"):
             values = (skill_config or {}).get(group, [])
             if not isinstance(values, list) or any(not isinstance(value, str) or not NAME_RE.fullmatch(value) for value in values):
                 raise ValueError(f"skills.{group} must be a list of kebab-case skill IDs")
+            if len(values) != len(set(values)):
+                raise ValueError(f"skills.{group} must not contain duplicate IDs")
+            skill_groups[group] = values
+        overlap = set(skill_groups["required"]) & set(skill_groups["optional"])
+        if overlap:
+            raise ValueError("skills cannot be both required and optional: " + ", ".join(sorted(overlap)))
         tools = metadata.get("tools", {})
         if tools is not None and not isinstance(tools, dict):
             raise ValueError("tools must be a mapping")
@@ -192,11 +202,17 @@ def _validate_evaluation_cases(
             seen.add(case_id)
         if not isinstance(case["task"], str) or not case["task"].strip():
             issues.append({"severity": "error", "path": prefix, "message": "task must be a non-empty string"})
+        if len(case["task"]) > 4000:
+            issues.append({"severity": "error", "path": prefix, "message": "task exceeds 4000 characters"})
         for field, known in (("skill_ids", skill_ids), ("agent_ids", agent_ids)):
             values = case[field]
-            if not isinstance(values, list) or any(not isinstance(value, str) for value in values):
-                issues.append({"severity": "error", "path": prefix, "message": f"{field} must be a list of strings"})
+            if not isinstance(values, list) or any(not isinstance(value, str) or not NAME_RE.fullmatch(value) for value in values):
+                issues.append({"severity": "error", "path": prefix, "message": f"{field} must be a list of kebab-case IDs"})
                 continue
+            if not values:
+                issues.append({"severity": "error", "path": prefix, "message": f"{field} must contain at least one reference"})
+            if len(values) != len(set(values)):
+                issues.append({"severity": "error", "path": prefix, "message": f"{field} must not contain duplicate references"})
             for value in values:
                 if value not in known:
                     issues.append({"severity": "error", "path": prefix, "message": f"unknown {field[:-1]} reference: {value}"})
