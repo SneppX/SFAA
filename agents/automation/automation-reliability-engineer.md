@@ -6,7 +6,7 @@ version: "1.0.0"
 status: experimental
 skills:
   required:
-    - workflow-bottleneck-analysis
+    - automation-reliability-engineering
   optional: []
 tools:
   allow:
