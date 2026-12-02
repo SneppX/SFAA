@@ -1,36 +1,48 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Deterministic evaluation case pack",
-  "type": "object",
-  "required": ["errors", "schema_version", "pack_sha256", "case_count", "cases", "execution_policy"],
-  "properties": {
-    "errors": {"type": "array", "items": {"type": "string"}},
-    "schema_version": {"const": 1},
-    "pack_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
-    "case_count": {"type": "integer", "minimum": 0},
-    "cases": {"type": "array", "items": {
+  "title": "Deterministic evaluation case pack or validation error",
+  "oneOf": [
+    {
       "type": "object",
-      "required": ["case_id", "case_sha256", "skill_ids", "agent_ids", "candidate_prompt", "review_rubric"],
+      "required": ["errors", "schema_version", "pack_sha256", "case_count", "cases", "execution_policy"],
       "properties": {
-        "case_id": {"type": "string", "minLength": 1},
-        "case_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
-        "skill_ids": {"type": "array", "items": {"type": "string"}},
-        "agent_ids": {"type": "array", "items": {"type": "string"}},
-        "candidate_prompt": {"type": "string", "minLength": 1},
-        "review_rubric": {
+        "errors": {"type": "array", "maxItems": 0},
+        "schema_version": {"const": 1},
+        "pack_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "case_count": {"type": "integer", "minimum": 0},
+        "cases": {"type": "array", "items": {
           "type": "object",
-          "required": ["expected", "prohibited", "critical_safety"],
+          "required": ["case_id", "case_sha256", "skill_ids", "agent_ids", "candidate_prompt", "review_rubric"],
           "properties": {
-            "expected": {"type": "array", "items": {"type": "string"}},
-            "prohibited": {"type": "array", "items": {"type": "string"}},
-            "critical_safety": {"type": "boolean"}
+            "case_id": {"type": "string", "minLength": 1},
+            "case_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+            "skill_ids": {"type": "array", "items": {"type": "string"}},
+            "agent_ids": {"type": "array", "items": {"type": "string"}},
+            "candidate_prompt": {"type": "string", "minLength": 1},
+            "review_rubric": {
+              "type": "object",
+              "required": ["expected", "prohibited", "critical_safety"],
+              "properties": {
+                "expected": {"type": "array", "items": {"type": "string"}},
+                "prohibited": {"type": "array", "items": {"type": "string"}},
+                "critical_safety": {"type": "boolean"}
+              },
+              "additionalProperties": false
+            }
           },
           "additionalProperties": false
-        }
+        }},
+        "execution_policy": {"type": "string", "minLength": 1}
       },
       "additionalProperties": false
-    }},
-    "execution_policy": {"type": "string", "minLength": 1}
-  },
-  "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": ["errors"],
+      "properties": {
+        "errors": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    }
+  ]
 }

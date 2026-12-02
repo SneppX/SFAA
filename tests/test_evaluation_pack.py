@@ -3,6 +3,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from jsonschema import Draft202012Validator
+
 from skills_for_all.evaluation_pack import evaluation_pack
 
 
@@ -46,3 +48,14 @@ def test_evaluation_pack_rejects_invalid_safety_flag(tmp_path: Path) -> None:
     path.write_text(json.dumps({"schema_version": 1, "cases": [case]}), encoding="utf-8")
     report = evaluation_pack(path)
     assert any("critical_safety must be boolean" in error for error in report["errors"])
+
+
+def test_repository_evaluation_pack_covers_all_catalog_entries() -> None:
+    root = Path(__file__).resolve().parents[1]
+    report = evaluation_pack(root / "evaluations" / "cases.json")
+    schema = json.loads((root / "schemas" / "evaluation-pack.schema.json").read_text(encoding="utf-8"))
+
+    assert Draft202012Validator(schema).is_valid(report)
+    assert report["errors"] == []
+    assert report["case_count"] == 164
+    assert len({case["case_id"] for case in report["cases"]}) == 164
