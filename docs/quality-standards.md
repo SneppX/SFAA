@@ -35,4 +35,4 @@ Status must be explicit in agent metadata. Skills may use a documented status fi
 
 ## Evaluation gate
 
-All initial entries are experimental. A stable promotion requires a reviewed, representative task evaluation with the host, model/version, tool configuration, rubric, evidence, and limitations recorded under `evaluations/results/`. Static metadata validation alone is not sufficient. Any critical safety failure blocks promotion.
+All initial entries are experimental. A stable promotion requires a reviewed, representative task evaluation with the host, model/version, tool configuration, rubric, evidence, and limitations recorded under `evaluations/results/`. Static metadata validation alone is not sufficient. The validator supports machine-readable JSON output (`python -m skills_for_all validate --json`) for automation and strict mode (`--strict`) to make duplicate-content warnings fail a validation run. Any critical safety failure blocks promotion.

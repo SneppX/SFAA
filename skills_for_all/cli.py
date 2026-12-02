@@ -15,20 +15,43 @@ def main() -> int:
         "command", choices=("validate", "catalog"), nargs="?", default="validate"
     )
     parser.add_argument("--root", type=Path, default=Path.cwd())
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="emit a machine-readable JSON report (validate command only)",
+    )
+    parser.add_argument(
+        "--strict",
+        action="store_true",
+        help="treat validation warnings as failures",
+    )
     args = parser.parse_args()
 
-    report = validate_repository(args.root)
-    if args.command == "validate":
-        for issue in report["issues"]:
-            print(f"{issue['severity']}: {issue['path']}: {issue['message']}")
-        print(
-            f"Validated {report['skills']} skills and {report['agents']} agents; "
-            f"{len(report['issues'])} issue(s)."
-        )
-        return 1 if any(i["severity"] == "error" for i in report["issues"]) else 0
+    if args.json and args.command != "validate":
+        parser.error("--json is only supported with the validate command")
 
-    if any(issue["severity"] == "error" for issue in report["issues"]):
-        print("Catalog generation blocked: fix validation errors first.")
+    report = validate_repository(args.root)
+    blocking_issues = [
+        issue
+        for issue in report["issues"]
+        if issue["severity"] == "error"
+        or (args.strict and issue["severity"] == "warning")
+    ]
+
+    if args.command == "validate":
+        if args.json:
+            print(json.dumps(report, indent=2, sort_keys=True))
+        else:
+            for issue in report["issues"]:
+                print(f"{issue['severity']}: {issue['path']}: {issue['message']}")
+            print(
+                f"Validated {report['skills']} skills and {report['agents']} agents; "
+                f"{len(report['issues'])} issue(s)."
+            )
+        return 1 if blocking_issues else 0
+
+    if blocking_issues:
+        print("Catalog generation blocked: fix validation errors and strict-mode warnings first.")
         return 1
 
     catalog = {

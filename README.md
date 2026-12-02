@@ -75,6 +75,8 @@ evaluations/     Representative task cases and evaluation records
 ```bash
 python -m pip install -e ".[dev]"
 python -m skills_for_all validate
+python -m skills_for_all validate --json
+python -m skills_for_all validate --strict
 python -m pytest
 python -m skills_for_all catalog
 ```
