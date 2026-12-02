@@ -31,6 +31,7 @@ def main() -> int:
         "schema_version": 1,
         "skills": sum(item["kind"] == "skill" for item in records),
         "agents": sum(item["kind"] == "agent" for item in records),
+        "categories": len(sdk.categories()),
         "entries": records,
     }
     output = args.output if args.output.is_absolute() else args.root / args.output
