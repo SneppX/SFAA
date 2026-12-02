@@ -121,7 +121,7 @@ class SFAA:
     def get(self, entry_id: str, kind: str = "skills") -> CatalogEntry:
         matches = [entry for entry in self._entries(kind) if entry.id == entry_id]
         if not matches:
-            raise CatalogError(f"No {kind[:-1]} found with id '{entry_id}'")
+            raise CatalogError(f"{kind[:-1].capitalize()} not found with id '{entry_id}'")
         if len(matches) > 1:
             raise CatalogError(f"Ambiguous {kind[:-1]} id '{entry_id}'")
         return matches[0]
@@ -132,12 +132,15 @@ class SFAA:
         if limit < 1:
             raise ValueError("limit must be at least 1")
         terms = re.findall(r"[a-z0-9]+", query.casefold())
+        normalized_query = "-".join(terms)
         ranked = []
         for entry in self._entries(kind):
             haystack = " ".join((entry.id, entry.name, entry.description, entry.path)).casefold()
             score = sum(2 if term in entry.id else 1 for term in terms if term in haystack)
-            if score:
-                ranked.append((score, entry.id, entry))
+            if normalized_query and normalized_query in entry.id:
+                score += 100
+            ranked.append((score, entry.id, entry))
+        ranked = [item for item in ranked if item[0] > 0]
         ranked.sort(key=lambda item: (-item[0], item[1]))
         return [item[2] for item in ranked[:limit]]
 

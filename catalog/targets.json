@@ -2,13 +2,13 @@
   "schema_version": 1,
   "status": "long_term_targets",
   "skills": {
-    "total": 1060,
+    "total": 1000,
     "by_category": {
-      "software-engineering": 90,
-      "systems-programming": 70,
-      "operating-systems": 50,
-      "compiler-engineering": 50,
-      "programming-languages": 50,
+      "software-engineering": 70,
+      "systems-programming": 60,
+      "operating-systems": 40,
+      "compiler-engineering": 40,
+      "programming-languages": 40,
       "artificial-intelligence": 90,
       "machine-learning": 60,
       "cybersecurity": 90,
@@ -28,13 +28,13 @@
     }
   },
   "agents": {
-    "total": 1070,
+    "total": 1020,
     "by_family": {
-      "software-engineering": 120,
-      "systems-and-kernel": 80,
-      "compiler-and-language": 70,
+      "software-engineering": 110,
+      "systems-and-kernel": 60,
+      "compiler-and-language": 60,
       "ai-and-ml": 100,
-      "cybersecurity": 120,
+      "cybersecurity": 110,
       "database": 60,
       "cloud-and-infrastructure": 70,
       "devops": 60,

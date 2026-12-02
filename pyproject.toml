@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,10 +8,11 @@ dynamic = ["version"]
 description = "An offline-capable library of reusable AI skills and specialist agents, with Python SDK and CLI tooling."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "Apache-2.0" }
+license = "Apache-2.0"
+license-files = ["LICENSE", "LICENSE-CONTENT"]
 authors = [{ name = "Skills for All AI contributors" }]
 keywords = ["ai-agents", "agent-skills", "mcp", "cybersecurity", "reverse-engineering", "developer-tools"]
-classifiers = ["Development Status :: 3 - Alpha", "Environment :: Console", "Intended Audience :: Developers", "License :: OSI Approved :: Apache Software License", "Operating System :: OS Independent", "Programming Language :: Python :: 3", "Programming Language :: Python :: 3.10", "Programming Language :: Python :: 3.11", "Programming Language :: Python :: 3.12", "Programming Language :: Python :: 3.13", "Topic :: Software Development", "Topic :: Security"]
+classifiers = ["Development Status :: 3 - Alpha", "Environment :: Console", "Intended Audience :: Developers", "Operating System :: OS Independent", "Programming Language :: Python :: 3", "Programming Language :: Python :: 3.10", "Programming Language :: Python :: 3.11", "Programming Language :: Python :: 3.12", "Programming Language :: Python :: 3.13", "Topic :: Software Development", "Topic :: Security"]
 dependencies = ["PyYAML>=6.0"]
 
 [project.optional-dependencies]
@@ -35,7 +36,7 @@ include-package-data = true
 include = ["sfaa*", "skills_for_all*"]
 
 [tool.setuptools.package-data]
-sfaa = ["data/**/*"]
+sfaa = ["data/*", "data/**/*"]
 
 [tool.setuptools.dynamic]
 version = {attr = "sfaa.__version__"}
