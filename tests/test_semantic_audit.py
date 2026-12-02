@@ -47,3 +47,38 @@ def test_semantic_audit_validates_threshold_and_top(tmp_path: Path) -> None:
         semantic_overlap_report(tmp_path, threshold=1.1)
     with pytest.raises(ValueError, match="top"):
         semantic_overlap_report(tmp_path, top=0)
+
+
+def _agent(root: Path, name: str, description: str, responsibilities: str) -> None:
+    path = root / "agents" / "engineering" / f"{name}.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        f"---\nid: {name}\nname: {name}\ndescription: {description}\n"
+        f"status: experimental\nskills:\n  required: []\ntools:\n  allow: []\n  deny: [secret-access, production-write]\n"
+        f"---\n# Role\nOwn the specialist workflow.\n\n## Responsibilities\n{responsibilities}\n\n"
+        "## Operating procedure\n1. Clarify scope.\n2. Inspect evidence.\n3. Deliver findings.\n",
+        encoding="utf-8",
+    )
+
+
+def test_semantic_audit_uses_agent_responsibilities_not_shared_boilerplate(tmp_path: Path) -> None:
+    _agent(
+        tmp_path, "api-quota-specialist",
+        "Design API quotas and rate limiting for multi-tenant services.",
+        "- Select token bucket and sliding-window quota algorithms.\n- Test tenant isolation and burst handling.",
+    )
+    _agent(
+        tmp_path, "api-rate-limit-engineer",
+        "Engineer API rate limits and quota enforcement for multi-tenant systems.",
+        "- Select token bucket and sliding-window quota algorithms.\n- Test tenant isolation and burst handling.",
+    )
+    _agent(
+        tmp_path, "firmware-power-engineer",
+        "Optimize embedded firmware power states and wake scheduling.",
+        "- Measure sleep-state residency and wake latency.\n- Validate power budgets across device modes.",
+    )
+    report = semantic_overlap_report(tmp_path, threshold=0.12, top=10)
+    assert report["agent_candidates"]
+    assert report["agent_candidates"][0]["left_id"] == "api-quota-specialist"
+    assert report["agent_candidates"][0]["right_id"] == "api-rate-limit-engineer"
+    assert report["agent_candidates"][0]["review_required"] is True

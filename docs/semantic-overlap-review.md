@@ -1,6 +1,6 @@
 # Semantic overlap review
 
-The semantic audit ranks same-kind skill/skill and agent/agent pairs using TF-IDF cosine similarity over filtered unigrams and adjacent bigrams. It is a deterministic lexical triage aid, not an embedding model and not a duplicate detector.
+The semantic audit ranks same-kind skill/skill and agent/agent pairs using TF-IDF cosine similarity over filtered unigrams and adjacent bigrams. Skill comparisons use full skill content; agent comparisons focus on role and responsibilities to reduce noise from shared operating-procedure boilerplate. It is a deterministic lexical triage aid, not an embedding model and not a duplicate detector.
 
 Run locally:
 

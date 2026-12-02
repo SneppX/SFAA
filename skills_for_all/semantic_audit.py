@@ -29,14 +29,26 @@ STOP_WORDS = {
 }
 
 
-def _features(entry: dict[str, Any]) -> Counter[str]:
+def _features(entry: dict[str, Any], kind: str) -> Counter[str]:
     body = entry["body"]
     headings = " ".join(
         line.lstrip("#").strip()
         for line in body.splitlines()
         if line.lstrip().startswith("#")
     )
-    source = f"{entry['name']} {entry['description']} {headings} {body}"
+    if kind == "agent":
+        responsibilities = re.search(
+            r"## Responsibilities\s*(.*?)(?=\n## |\Z)", body, re.DOTALL
+        )
+        role = re.search(r"# Role\s*(.*?)(?=\n## |\Z)", body, re.DOTALL)
+        focused_body = " ".join(
+            match.group(1).strip() for match in (role, responsibilities) if match
+        )
+    else:
+        focused_body = body
+    source = "{} {} {} {}".format(
+        entry["name"], entry["description"], headings, focused_body
+    )
     tokens = [
         token for token in re.findall(r"[a-z][a-z0-9+#.-]{2,}", source.casefold())
         if token not in STOP_WORDS and not token.isdigit()
@@ -69,10 +81,10 @@ def _load_entries(root: Path, kind: str) -> list[dict[str, Any]]:
     return entries
 
 
-def _rank_pairs(entries: list[dict[str, Any]], threshold: float, top: int) -> list[dict[str, Any]]:
+def _rank_pairs(entries: list[dict[str, Any]], kind: str, threshold: float, top: int) -> list[dict[str, Any]]:
     if len(entries) < 2:
         return []
-    counters = [_features(entry) for entry in entries]
+    counters = [_features(entry, kind) for entry in entries]
     document_frequency: Counter[str] = Counter()
     for features in counters:
         document_frequency.update(features.keys())
@@ -110,8 +122,8 @@ def semantic_overlap_report(root: Path, threshold: float = 0.24, top: int = 30) 
     root = root.resolve()
     skills = _load_entries(root, "skill")
     agents = _load_entries(root, "agent")
-    skill_pairs = _rank_pairs(skills, threshold, top)
-    agent_pairs = _rank_pairs(agents, threshold, top)
+    skill_pairs = _rank_pairs(skills, "skill", threshold, top)
+    agent_pairs = _rank_pairs(agents, "agent", threshold, top)
     return {
         "method": "tf-idf cosine similarity over filtered unigrams and adjacent bigrams",
         "threshold": threshold,
