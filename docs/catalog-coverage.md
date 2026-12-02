@@ -1,6 +1,6 @@
 # Catalog Coverage Snapshot
 
-Snapshot date: 2026-12-02. The repository contains 161 skills and 161 agents. Percentages measure inventory against long-term allocation targets; they do not measure quality, behavioral capability, compatibility, or stability.
+Snapshot date: 2026-12-02. The repository contains 161 skills and 164 agents. Percentages measure inventory against long-term allocation targets; they do not measure quality, behavioral capability, compatibility, or stability.
 
 ## Skills by category
 
@@ -47,7 +47,7 @@ Snapshot date: 2026-12-02. The repository contains 161 skills and 161 agents. Pe
 | game | 7 | 35 | 20.0% |
 | mobile | 7 | 35 | 20.0% |
 | systems-and-kernel | 18 | 80 | 22.5% |
-| automation | 11 | 20 | 55.0% |
+| automation | 14 | 20 | 70.0% |
 
 Agent family counts are derived using the explicit directory-to-family mapping in `catalog/agent-directory-map.json`. This avoids assuming that folder names and long-term family names are interchangeable.
 
@@ -55,7 +55,7 @@ Agent family counts are derived using the explicit directory-to-family mapping i
 
 The most underrepresented skill categories are programming languages (4/50), machine learning (6/60), mathematics (3/30), artificial intelligence (10/90), and compiler engineering (6/50). The largest agent gaps are QA/testing (2/45), documentation (1/20), cloud/infrastructure (7/70), cybersecurity (12/120), and business (5/40).
 
-The automation family and productivity skills have grown substantially in the latest 161/161 expansion, so the next additions should not over-index on that area. Prioritize underrepresented categories only when a proposed workflow has a clear independent task boundary, useful deliverables, safe operating constraints, and a representative evaluation case.
+The automation family and productivity skills have grown substantially in the latest 161/164 expansion, so the next additions should not over-index on that area. Prioritize underrepresented categories only when a proposed workflow has a clear independent task boundary, useful deliverables, safe operating constraints, and a representative evaluation case.
 
 ## Keeping this report current
 

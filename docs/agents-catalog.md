@@ -1,6 +1,6 @@
 # Specialist AI Agents Library
 
-Browse 161 specialist AI agent definitions for architecture, engineering, AI systems, compilers, cybersecurity, databases, DevOps, networking, operating systems, and more.
+Browse 164 specialist AI agent definitions for architecture, engineering, AI systems, compilers, cybersecurity, databases, DevOps, networking, operating systems, and more.
 
 An agent definition specifies a role, responsibilities, skill dependencies, tool boundaries, and completion expectations. A Markdown definition is not automatically executable in every AI host. All current entries are experimental pending representative task evaluation.
 
@@ -255,3 +255,6 @@ An agent definition specifies a role, responsibilities, skill dependencies, tool
 - [Workflow Automation Architect](../agents/automation/workflow-automation-architect.md)
 - [Workflow Observability Engineer](../agents/automation/workflow-observability-engineer.md)
 - [Automation Security Reviewer](../agents/automation/automation-security-reviewer.md)
+- [Meeting Outcome Facilitator](../agents/automation/meeting-outcome-facilitator.md)
+- [Structured Notes Curator](../agents/automation/structured-notes-curator.md)
+- [Time Audit Analyst](../agents/automation/time-audit-analyst.md)
