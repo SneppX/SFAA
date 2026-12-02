@@ -1,0 +1,21 @@
+# Skill-Agent and Evaluation Coverage
+
+The dependency report checks whether each skill is referenced by at least one agent and whether each skill and agent appears in at least one representative evaluation case.
+
+Run:
+
+```sh
+python -m skills_for_all dependencies --root .
+```
+
+The report includes required and optional agent-to-skill links, skill-to-case links, agent-to-case links, and explicit ID lists for uncovered entries. It is an advisory quality signal, not a score or an automatic promotion gate.
+
+## Interpretation
+
+- **Unlinked skill:** no agent currently declares the skill as required or optional. Decide whether it needs a dedicated agent, should be added as an optional dependency, or is intentionally a standalone resource.
+- **Skill without an evaluation case:** no current case references the skill. Add a representative task when it is important enough to justify behavioral evaluation.
+- **Agent without an evaluation case:** no current case exercises that agent. Add a case that tests its role boundaries, tool policy, and output contract.
+
+A skill may legitimately have multiple agent consumers, and a single evaluation case may cover multiple related entries. Do not force one-to-one mappings or create shallow cases merely to increase percentages.
+
+CI prints the report on Python 3.10, 3.12, and 3.13. Coverage gaps do not fail validation; malformed references continue to fail the repository validator.

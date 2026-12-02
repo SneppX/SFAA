@@ -39,5 +39,7 @@ jobs:
         run: python -m skills_for_all.semantic_audit --root . --threshold 0.24 --top 30
       - name: Report catalog category coverage
         run: python -m skills_for_all coverage --root .
+      - name: Report skill-agent and evaluation coverage
+        run: python -m skills_for_all dependencies --root .
       - name: Compile Python package
         run: python -m compileall -q skills_for_all

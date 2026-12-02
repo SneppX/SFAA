@@ -14,6 +14,7 @@ Find practical documentation for using, authoring, evaluating, and contributing 
 - [Browse specialist AI agents](../agents/)
 - [Catalog taxonomy and growth targets](../catalog/README.md)
 - [Catalog coverage and priority gaps](catalog-coverage.md)
+- [Skill-agent and evaluation coverage](dependency-coverage.md)
 
 ## Authoring and quality
 

@@ -102,3 +102,14 @@ def test_evaluate_command_scores_a_reviewed_result(tmp_path: Path, monkeypatch, 
     report = json.loads(capsys.readouterr().out)
     assert report["summary"]["pass"] == 1
     assert report["runs"][0]["verdict"] == "pass"
+
+
+def test_dependencies_command_reports_skill_and_evaluation_gaps(tmp_path: Path, monkeypatch, capsys) -> None:
+    monkeypatch.setattr(
+        "sys.argv",
+        ["skills-for-all", "dependencies", "--root", str(tmp_path)],
+    )
+    assert main() == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["inventory"] == {"skills": 0, "agents": 0, "evaluation_cases": 0}
+    assert report["skill_agent_coverage"]["uncovered"] == 0

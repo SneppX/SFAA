@@ -24,6 +24,7 @@
 - [ ] Expand toward 250, then 500, then 1,000+ skills and 1,000+ agents.
 - [x] Add deterministic semantic-overlap audit tooling; review candidates manually before promotion.
 - [x] Review the highest-scoring skill and agent overlap candidates and document distinct task boundaries.
+- [x] Add dependency-graph reporting for agent links and behavioral-evaluation coverage.
 
 ## Stage 4 — Ecosystem
 - [ ] Add platform adapters backed by import and behavior tests.
