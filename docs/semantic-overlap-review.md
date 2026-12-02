@@ -4,12 +4,12 @@ Review date: 2026-12-02.
 
 ## Automated triage snapshot
 
-The deterministic TF-IDF cosine audit scanned 161 skills and 161 agents. It compared 12,880 skill pairs and 12,880 agent pairs at a 0.24 review threshold.
+The deterministic TF-IDF cosine audit scanned 161 skills and 164 agents. It compared 12,880 skill pairs and 13,366 agent pairs at a 0.24 review threshold.
 
 - Skill pairs above threshold: 1.
 - Agent pairs above threshold: 0.
 - The highest skill score was 0.2501 for `compiler-frontends` and `language-parser-engineering`.
-- The highest agent score was 0.2356 for `firmware-security-engineer` and `secure-boot-security-engineer`, below the review threshold.
+- The highest agent score was 0.2795 for `firmware-security-engineer` and `secure-boot-security-engineer`, above the review threshold. Manual review confirmed distinct ownership; the firmware agent's exclusions and delegation were tightened.
 
 Scores are ranking signals only. They are not proof of duplication or equivalence.
 
@@ -26,7 +26,7 @@ Scores are ranking signals only. They are not proof of duplication or equivalenc
 
 | Pair | Similarity | Decision | Boundary |
 |---|---:|---|---|
-| `firmware-security-engineer` / `secure-boot-security-engineer` | 0.2356 | Keep both; clarify delegation | Firmware security covers the wider device attack surface, interfaces, memory isolation, DMA, manufacturing, update integration, and lifecycle. Secure-boot review owns stage-by-stage chain of trust, signing authorities, key lifecycle, measured boot, attestation, and anti-rollback assurance. The firmware agent now explicitly delegates deep boot-chain verification. |
+| `firmware-security-engineer` / `secure-boot-security-engineer` | 0.2795 | Keep both; tighten scope | Firmware security owns runtime attack surfaces, exposed interfaces, debug/manufacturing paths, memory isolation, DMA, and update-client integration. Secure-boot review owns the hardware root of trust, boot-stage verification, signing authorities, key lifecycle, measured boot, attestation, and anti-rollback policy. The firmware agent now explicitly excludes those boot-chain responsibilities and delegates them. |
 | `cryptographic-protocol-reviewer` / `api-idempotency-architect` | 0.2323 | Keep both | Protocol review analyzes cryptographic roles, states, message binding, replay, downgrade, and key derivation. API idempotency designs request identity, duplicate execution, atomic effects, and retry semantics. |
 | `numa-performance-engineer` / `virtual-memory-engineer` | 0.2320 | Keep both | NUMA analysis addresses CPU/memory locality and remote access; virtual-memory analysis addresses reclaim, page faults, pressure stalls, swap, and working-set behavior. |
 
