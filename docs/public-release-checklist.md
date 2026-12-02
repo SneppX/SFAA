@@ -1,23 +1,20 @@
 # Public Release Readiness
 
-This checklist tracks the first public release. The repository remains private until its owner changes visibility in GitHub settings.
+The repository is currently public. This checklist tracks the remaining public-discovery and release-verification work; it is not a claim that every release gate is complete.
 
-- [x] Establish content and tooling license split.
+- [x] Establish the content and tooling license split.
 - [x] Add contribution, governance, security, and conduct policies.
-- [x] Add 50 experimental skills and 50 experimental agents.
+- [x] Add skill and agent catalogs with machine-readable metadata.
 - [x] Add dependency, metadata, symlink, duplicate-body, compatibility, and evaluation-reference validation.
-- [x] Add representative task evaluation cases and scoring guidance.
-- [x] Add a documented VS Code Copilot agent-format adapter with explicit untested import/behavior status.
+- [x] Add representative task evaluation cases, result schemas, and scoring guidance.
+- [x] Document the VS Code Copilot agent format with import and behavior testing explicitly marked as unverified.
 - [x] Configure least-privilege CI with pinned action SHAs and a Python 3.10, 3.12, and 3.13 matrix.
-- [x] Prepare the repository README, documentation index, and search-discoverability strategy.
-- [ ] Confirm the Quality workflow is green for the exact commit selected for public release.
-- [ ] Review all third-party content, links, and attribution before publication.
-- [ ] Change repository visibility to Public in GitHub repository settings.
-- [ ] Save the recommended repository About description and relevant topics.
-- [ ] Configure a custom GitHub social preview.
-- [ ] Delete the two obsolete Dependabot branches after confirming they are no longer needed:
-  - `dependabot/github_actions/actions/checkout-7.0.1`
-  - `dependabot/github_actions/actions/setup-python-7.1.0`
-- [ ] Re-check public clone, README rendering, license display, repository topics, and Actions badge after publication.
+- [x] Publish the repository and verify public README and license access.
+- [x] Save the repository About description and relevant topics.
+- [ ] Confirm the Quality workflow is green for the exact current main commit.
+- [ ] Review historical and future third-party content, links, and attribution; the provenance audit documents its scope and limitations.
+- [ ] Configure and verify a custom GitHub social preview image.
+- [ ] Record search-discovery and traffic baselines after public release.
+- [ ] Re-check public clone, README rendering, license display, repository topics, and Actions badge after the next verified release.
 
-Do not describe this repository as publicly available until the GitHub visibility setting is confirmed as Public. Do not claim that SEO indexing, rankings, or traffic are complete before the repository is public and verified.
+Do not claim that SEO indexing, rankings, traffic, or adoption are complete. Search engines control their own crawl and indexing schedules. A public repository and an llms.txt file do not guarantee indexing or discovery.
