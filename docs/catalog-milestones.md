@@ -2,7 +2,7 @@
 
 ## Current milestone
 
-The repository contains 161 reusable skill definitions and 161 specialist agent definitions. The latest expansion added 11 productivity workflows and 11 automation specialists. The evaluation suite contains 65 representative task cases. All catalog entries remain experimental until representative host-specific behavioral evaluations and human review justify promotion.
+The repository contains 161 reusable skill definitions and 161 specialist agent definitions. The latest expansion added 11 productivity workflows and 11 automation specialists. The evaluation suite contains 76 representative task cases. All catalog entries remain experimental until representative host-specific behavioral evaluations and human review justify promotion.
 
 ## Milestone history
 
@@ -12,7 +12,7 @@ The repository contains 161 reusable skill definitions and 161 specialist agent 
 | Milestone 6 | 110 | 110 | 15 |
 | Milestone 7 | 120 | 120 | 35 |
 | Milestone 8 | 150 | 150 | 65 |
-| Interim expansion | 161 | 161 | 65 |
+| Interim expansion | 161 | 161 | 76 |
 
 ## Quality policy
 
