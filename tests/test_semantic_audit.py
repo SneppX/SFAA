@@ -38,6 +38,8 @@ def test_semantic_audit_ranks_related_skill_workflows(tmp_path: Path) -> None:
     assert report["skill_candidates"]
     assert report["skill_candidates"][0]["left_id"] == "cluster-workload-placement"
     assert report["skill_candidates"][0]["right_id"] == "kubernetes-pod-scheduling"
+    assert report["skill_candidates"][0]["review_required"] is True
+    assert report["skill_review_queue_count"] >= 1
 
 
 def test_semantic_audit_validates_threshold_and_top(tmp_path: Path) -> None:

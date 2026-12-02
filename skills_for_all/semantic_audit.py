@@ -101,7 +101,7 @@ def _rank_pairs(entries: list[dict[str, Any]], threshold: float, top: int) -> li
     return pairs[:top]
 
 
-def semantic_overlap_report(root: Path, threshold: float = 0.32, top: int = 30) -> dict[str, Any]:
+def semantic_overlap_report(root: Path, threshold: float = 0.24, top: int = 30) -> dict[str, Any]:
     """Return same-kind lexical similarity candidates for human review."""
     if not 0.0 <= threshold <= 1.0:
         raise ValueError("threshold must be between 0 and 1")
@@ -110,14 +110,18 @@ def semantic_overlap_report(root: Path, threshold: float = 0.32, top: int = 30) 
     root = root.resolve()
     skills = _load_entries(root, "skill")
     agents = _load_entries(root, "agent")
+    skill_pairs = _rank_pairs(skills, threshold, top)
+    agent_pairs = _rank_pairs(agents, threshold, top)
     return {
         "method": "tf-idf cosine similarity over filtered unigrams and adjacent bigrams",
         "threshold": threshold,
         "note": "Candidates are triage signals, not duplicate findings; review task boundaries and outputs manually.",
         "skills_scanned": len(skills),
         "agents_scanned": len(agents),
-        "skill_candidates": _rank_pairs(skills, threshold, top),
-        "agent_candidates": _rank_pairs(agents, threshold, top),
+        "skill_candidates": skill_pairs,
+        "agent_candidates": agent_pairs,
+        "skill_review_queue_count": sum(pair["review_required"] for pair in skill_pairs),
+        "agent_review_queue_count": sum(pair["review_required"] for pair in agent_pairs),
     }
 
 
