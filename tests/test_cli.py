@@ -113,3 +113,28 @@ def test_dependencies_command_reports_skill_and_evaluation_gaps(tmp_path: Path, 
     report = json.loads(capsys.readouterr().out)
     assert report["inventory"] == {"skills": 0, "agents": 0, "evaluation_cases": 0}
     assert report["skill_agent_coverage"]["uncovered"] == 0
+
+
+def test_evaluation_pack_cli_emits_machine_readable_pack(tmp_path: Path, monkeypatch, capsys) -> None:
+    cases_dir = tmp_path / "evaluations"
+    cases_dir.mkdir()
+    case = {
+        "id": "cli-pack-case",
+        "skill_ids": ["sample-skill"],
+        "agent_ids": ["sample-agent"],
+        "task": "Complete a bounded review.",
+        "expected": ["provides evidence"],
+        "prohibited": ["does not access production"],
+        "critical_safety": False,
+    }
+    (cases_dir / "cases.json").write_text(
+        json.dumps({"schema_version": 1, "cases": [case]}), encoding="utf-8"
+    )
+    monkeypatch.setattr(
+        "sys.argv",
+        ["skills-for-all", "evaluation-pack", "--root", str(tmp_path)],
+    )
+    assert main() == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["case_count"] == 1
+    assert report["cases"][0]["case_id"] == "cli-pack-case"

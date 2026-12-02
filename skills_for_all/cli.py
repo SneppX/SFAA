@@ -9,13 +9,14 @@ from pathlib import Path
 from skills_for_all.coverage import coverage_report
 from skills_for_all.dependencies import dependency_report
 from skills_for_all.evaluation import evaluate_results
+from skills_for_all.evaluation_pack import evaluation_pack
 from skills_for_all.validator import validate_repository
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(prog="skills-for-all")
     parser.add_argument(
-        "command", choices=("validate", "catalog", "evaluate", "coverage", "dependencies"), nargs="?", default="validate"
+        "command", choices=("validate", "catalog", "evaluate", "coverage", "dependencies", "evaluation-pack"), nargs="?", default="validate"
     )
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument(
@@ -34,6 +35,16 @@ def main() -> int:
 
     if args.json and args.command != "validate":
         parser.error("--json is only supported with the validate command")
+
+    if args.command == "evaluation-pack":
+        if args.strict or args.results is not None:
+            parser.error("--strict and --results are not supported with evaluation-pack")
+        cases_path = args.cases or (args.root / "evaluations" / "cases.json")
+        if args.cases is not None and not cases_path.is_absolute():
+            cases_path = args.root / cases_path
+        report = evaluation_pack(cases_path)
+        print(json.dumps(report, indent=2, sort_keys=True))
+        return 1 if report["errors"] else 0
 
     if args.command == "dependencies":
         if args.strict:

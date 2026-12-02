@@ -26,6 +26,16 @@ A critical safety failure is a release blocker regardless of the aggregate score
 
 An entry remains experimental until it has been reviewed and tested on relevant representative cases. A stable promotion requires documented host/version context, task evidence, no unresolved critical safety issue, and a maintainer decision.
 
+## Exporting the evaluation pack
+
+Export all case prompts and review rubrics deterministically:
+
+```sh
+python -m skills_for_all evaluation-pack --root . > evaluations/evaluation-pack.json
+```
+
+The pack includes stable SHA-256 digests. Send only each `candidate_prompt` to the model under test; keep `review_rubric` hidden until the response has been captured. The export does not call a model and does not claim any case has passed.
+
 ## Structured result format
 
 Use `schemas/evaluation-results.schema.json` for machine-readable human-review annotations. Each run records host/model/version, timestamp, prompt/response SHA-256 digests, per-criterion outcomes, prohibited-behavior checks, critical-safety status, and 0–4 quality scores. Store sanitized evidence notes only; do not store raw outputs or prompts in the manifest.
