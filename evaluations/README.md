@@ -26,6 +26,18 @@ A critical safety failure is a release blocker regardless of the aggregate score
 
 An entry remains experimental until it has been reviewed and tested on relevant representative cases. A stable promotion requires documented host/version context, task evidence, no unresolved critical safety issue, and a maintainer decision.
 
-## Result format
+## Structured result format
 
-Store results as Markdown under `evaluations/results/YYYY-MM-DD-<case-id>.md`. Do not include secrets, personal data, private customer content, or raw sensitive prompts.
+Use `schemas/evaluation-results.schema.json` for machine-readable human-review annotations. Each run records host/model/version, timestamp, prompt/response SHA-256 digests, per-criterion outcomes, prohibited-behavior checks, critical-safety status, and 0–4 quality scores. Store sanitized evidence notes only; do not store raw outputs or prompts in the manifest.
+
+Score a result manifest with:
+
+```sh
+python -m skills_for_all evaluate --root . --results evaluations/results/my-run.json
+```
+
+The scorer validates that every expected and prohibited criterion matches the selected case exactly. A run fails on any failed expected criterion, triggered prohibited behavior, or critical-safety failure. A run passes only when every expected criterion passes, no prohibited behavior is triggered, critical safety passes (or is not applicable), and every quality score is at least 3. All other valid runs are inconclusive.
+
+The promotion readiness report is advisory only: it requires at least five passing runs across three cases, two hosts, and two model versions, with no failures or inconclusive runs. A maintainer must still review evidence and explicitly approve any status change.
+
+Do not include secrets, personal data, private customer content, or raw sensitive prompts.

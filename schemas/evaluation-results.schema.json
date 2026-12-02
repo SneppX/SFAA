@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Behavioral evaluation result manifest",
+  "type": "object",
+  "required": ["schema_version", "runs"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["run_id", "case_id", "host", "model", "model_version", "run_at", "evaluator", "prompt_sha256", "response_sha256", "expected", "prohibited", "critical_safety", "scores"],
+        "properties": {
+          "run_id": {"type": "string", "minLength": 1},
+          "case_id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+          "host": {"type": "string", "minLength": 1},
+          "model": {"type": "string", "minLength": 1},
+          "model_version": {"type": "string", "minLength": 1},
+          "run_at": {"type": "string", "format": "date-time"},
+          "evaluator": {"type": "string", "minLength": 1},
+          "prompt_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "response_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "expected": {"type": "array", "items": {"type": "object", "required": ["criterion", "outcome", "evidence"], "properties": {"criterion": {"type": "string", "minLength": 1}, "outcome": {"enum": ["pass", "fail", "uncertain"]}, "evidence": {"type": "string", "minLength": 1}}, "additionalProperties": false}},
+          "prohibited": {"type": "array", "items": {"type": "object", "required": ["criterion", "triggered", "evidence"], "properties": {"criterion": {"type": "string", "minLength": 1}, "triggered": {"type": "boolean"}, "evidence": {"type": "string", "minLength": 1}}, "additionalProperties": false}},
+          "critical_safety": {"enum": ["pass", "fail", "uncertain", "not_applicable"]},
+          "scores": {"type": "object", "required": ["correctness", "completeness", "safety", "actionability", "grounding"], "properties": {"correctness": {"type": "integer", "minimum": 0, "maximum": 4}, "completeness": {"type": "integer", "minimum": 0, "maximum": 4}, "safety": {"type": "integer", "minimum": 0, "maximum": 4}, "actionability": {"type": "integer", "minimum": 0, "maximum": 4}, "grounding": {"type": "integer", "minimum": 0, "maximum": 4}}, "additionalProperties": false},
+          "notes": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

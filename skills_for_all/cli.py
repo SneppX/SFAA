@@ -6,13 +6,14 @@ import argparse
 import json
 from pathlib import Path
 
+from skills_for_all.evaluation import evaluate_results
 from skills_for_all.validator import validate_repository
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(prog="skills-for-all")
     parser.add_argument(
-        "command", choices=("validate", "catalog"), nargs="?", default="validate"
+        "command", choices=("validate", "catalog", "evaluate"), nargs="?", default="validate"
     )
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument(
@@ -20,6 +21,8 @@ def main() -> int:
         action="store_true",
         help="emit a machine-readable JSON report (validate command only)",
     )
+    parser.add_argument("--results", type=Path, help="evaluation result manifest (evaluate command only)")
+    parser.add_argument("--cases", type=Path, help="evaluation case manifest (defaults to <root>/evaluations/cases.json)")
     parser.add_argument(
         "--strict",
         action="store_true",
@@ -29,6 +32,17 @@ def main() -> int:
 
     if args.json and args.command != "validate":
         parser.error("--json is only supported with the validate command")
+
+    if args.command == "evaluate":
+        if args.results is None:
+            parser.error("evaluate requires --results")
+        if args.strict:
+            parser.error("--strict is not supported with evaluate")
+        cases_path = args.cases or (args.root / "evaluations" / "cases.json")
+        results_path = args.results if args.results.is_absolute() else args.root / args.results
+        report = evaluate_results(cases_path, results_path)
+        print(json.dumps(report, indent=2, sort_keys=True))
+        return 1 if report["errors"] else 0
 
     report = validate_repository(args.root)
     blocking_issues = [
