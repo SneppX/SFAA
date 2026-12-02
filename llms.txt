@@ -2,7 +2,7 @@
 
 > A curated repository of reusable AI skills and specialist agent definitions for coding assistants, LLM workflows, and technical engineering work.
 
-Skills for All AI currently contains 161 experimental skills and 164 experimental specialist agents. Entries are organized by technical category and linked through stable identifiers. Experimental status means that static repository validation has passed, but broad host-level behavioral evaluation has not yet justified stable promotion.
+Skills for All AI currently contains 173 experimental skills and 170 experimental specialist agents. Entries are organized by technical category and linked through stable identifiers. Experimental status means that static repository validation has passed, but broad host-level behavioral evaluation has not yet justified stable promotion.
 
 ## Primary navigation
 
@@ -51,4 +51,8 @@ Skills for All AI currently contains 161 experimental skills and 164 experimenta
 - Distinguish format compatibility, successful import, and behavior tested on representative tasks.
 - Do not treat experimental entries as production-certified.
 - Skills and agents cannot grant tools or permissions that the host does not provide.
-- The project website is deferred; this repository is the canonical source for now.
+- Public static website source: website/; this repository remains the canonical catalog source.
+
+- MCP server guide: docs/mcp.md
+- Website catalog explorer: website/catalog.html
+- Website MCP guide: website/mcp.html

@@ -79,3 +79,15 @@ Unless a file says otherwise, original software and tooling use Apache-2.0. Orig
 ## Contributing
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md), [quality standards](docs/quality-standards.md), and [SECURITY.md](SECURITY.md) before contributing.
+
+
+## MCP integration
+
+Install the optional MCP SDK on Python 3.11 or newer:
+
+~~~bash
+python -m pip install "sfaa[mcp]"
+sfaa mcp serve
+~~~
+
+SFAA exposes read-only catalog search, skill and agent retrieval, dependency resolution, context composition, resources, and prompts. The local HTTP transport is restricted to loopback; remote hosting is not enabled without authentication. See the [MCP guide](docs/mcp.md).

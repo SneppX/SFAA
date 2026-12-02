@@ -29,6 +29,7 @@ dependencies = ["PyYAML>=6.0"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "jsonschema>=4.22", "build>=1.2", "twine>=5.1"]
+mcp = ["mcp>=2.0,<3; python_version >= '3.11'"]
 
 [project.urls]
 Homepage = "https://github.com/ammar49-cyber/Skills-for-all-AI"

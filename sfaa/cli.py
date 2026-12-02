@@ -11,7 +11,7 @@ from .api import SFAA
 from .updater import update
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="sfaa", description="Skills for All AI")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     commands = parser.add_subparsers(dest="command")
@@ -36,13 +36,32 @@ def main() -> int:
     updater.add_argument("--version", dest="target_version", help="Install a specific published version")
 
     commands.add_parser("version", help="Display the installed version")
-    args = parser.parse_args()
+
+    mcp = commands.add_parser("mcp", help="Run the optional Model Context Protocol server")
+    mcp_commands = mcp.add_subparsers(dest="mcp_command")
+    serve = mcp_commands.add_parser("serve", help="Start the read-only SFAA MCP server")
+    serve.add_argument("--transport", choices=("stdio", "streamable-http"), default="stdio")
+    serve.add_argument("--host", default="127.0.0.1", help="HTTP bind host; remote hosts are rejected")
+    serve.add_argument("--port", type=int, default=8765)
+
+    args = parser.parse_args(argv)
 
     if args.command in (None, "version"):
         print(f"SFAA {__version__}")
         return 0
     if args.command == "update":
         return update(check_only=args.check, channel=args.channel, target_version=args.target_version)
+    if args.command == "mcp":
+        if args.mcp_command != "serve":
+            mcp.print_help()
+            return 0
+        from .mcp.server import run_server
+        try:
+            run_server(transport=args.transport, host=args.host, port=args.port)
+        except (RuntimeError, ValueError) as exc:
+            print(f"SFAA MCP error: {exc}", file=sys.stderr)
+            return 2
+        return 0
     sdk = SFAA()
     if args.command == "list":
         entries = getattr(sdk, args.kind).list(category=args.category)

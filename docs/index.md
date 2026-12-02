@@ -43,3 +43,5 @@ All entries are experimental unless their metadata and published evaluation evid
 
 - [Cybersecurity and reverse engineering](cybersecurity-reverse-engineering.md)
 - [Catalog coverage](catalog-coverage.md)
+
+- [MCP server integration](mcp.md)

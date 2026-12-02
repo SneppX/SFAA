@@ -47,3 +47,15 @@ sfaa update --channel beta
 The legacy `skills-for-all` command remains available for repository validation and reporting: `validate`, `coverage`, `dependencies`, and `evaluation-pack`.
 
 Core package support starts at Python 3.10. Optional integrations may have higher minimum Python versions. Host compatibility is documented separately from the SDK's Python compatibility.
+
+
+## Optional MCP server
+
+Install the optional MCP SDK and run the read-only server:
+
+~~~bash
+python -m pip install "sfaa[mcp]"
+sfaa mcp serve
+~~~
+
+MCP SDK v2 requires Python 3.11 or newer. See the [MCP server guide](mcp.md) for tools, resources, prompts, host configuration templates, and transport security.

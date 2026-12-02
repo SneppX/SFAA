@@ -10,3 +10,6 @@ The current landing page displays a repository catalog snapshot. The searchable 
 
 
 Generate the catalog index with `python scripts/build_website_catalog.py --root . --output website/data/catalog.json`.
+
+
+The searchable catalog explorer is catalog.html; its generated index is created by scripts/build_website_catalog.py. The optional MCP integration guide is mcp.html.
