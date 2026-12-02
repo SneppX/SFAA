@@ -4,30 +4,36 @@ description: Design recovery around RTO/RPO, identity, DNS, data dependencies, f
 license: CC-BY-4.0
 metadata:
   id: cloud-disaster-recovery-engineering
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Cloud Disaster Recovery Engineering
 
-## Workflow
-1. Define the system boundary, success criteria, workload, and constraints for cloud disaster recovery engineering.
-2. Inventory relevant components, interfaces, owners, versions, and trust boundaries.
-3. Establish a reproducible baseline and collect evidence for Design recovery around RTO/RPO.
-4. Model dependencies, state transitions, and failure modes around  identity.
-5. Evaluate alternatives against explicit correctness, security, performance, and operability criteria.
-6. Specify validation cases for  DNS, including negative and boundary conditions.
-7. Test under representative load and failure conditions in an authorized, bounded environment.
-8. Measure outcomes including tail behavior, recovery, and resource cost where applicable.
-9. Document assumptions, limitations, residual risk, and rollback or recovery requirements.
-10. Define ownership, monitoring, regression tests, and criteria for revisiting the design.
-
-## Domain focus
+## Purpose
 Design recovery around RTO/RPO, identity, DNS, data dependencies, failback, and tested exercises.
 
+## Workflow
+1. Inventory critical services, dependency graph, data stores, identity, DNS, secrets, external providers, and owners.
+2. Set service-specific RTO/RPO from business impact; distinguish backup retention, replication lag, and recoverable transaction point.
+3. Design recovery ordering, identity paths, routes, DNS/registrar access, and capacity reservation.
+4. Define immutable backup/restore controls, encryption/key access, integrity checks, and isolation from compromised credentials.
+5. Run tabletop and isolated restore/failover exercises; measure recovery time, data loss, dependency gaps, and operator decisions.
+6. Define failback, split-brain prevention, reconciliation, evidence retention, and approval gates.
+
+## Validation checklist
+- Verify business RTO/RPO and recovery objectives.
+- Verify identity, DNS, key, data, and third-party dependencies.
+- Verify immutable backups and isolated restore paths.
+- Verify measured recovery exercises.
+- Verify split-brain prevention, failback, and approval.
+
 ## Guardrails
-- No production failover or destructive recovery test without approval.
+- No production failover, destructive restore, or regional cutover without explicit authorization and coordination.
 - Separate measured evidence from assumptions and compatibility claims.
 - Do not perform production or third-party actions without explicit authorization.
 
-## Output
-A scope and assumptions record, domain-specific analysis, reproducible validation evidence, risk assessment, and actionable implementation or operational plan.
+## Deliverables
+- Scope, assumptions, system boundaries, and measurable success criteria.
+- Domain-specific analysis/design with evidence, alternatives, and tradeoffs.
+- Reproducible validation plan, measurements, and failure analysis.
+- Residual risks, ownership, and rollback/recovery guidance.

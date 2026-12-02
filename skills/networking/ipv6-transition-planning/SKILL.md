@@ -4,30 +4,36 @@ description: Plan IPv6 addressing, routing, dual-stack, DNS, firewall parity, MT
 license: CC-BY-4.0
 metadata:
   id: ipv6-transition-planning
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # IPv6 Transition Planning
 
-## Workflow
-1. Define the system boundary, success criteria, workload, and constraints for ipv6 transition planning.
-2. Inventory relevant components, interfaces, owners, versions, and trust boundaries.
-3. Establish a reproducible baseline and collect evidence for Plan IPv6 addressing.
-4. Model dependencies, state transitions, and failure modes around  routing.
-5. Evaluate alternatives against explicit correctness, security, performance, and operability criteria.
-6. Specify validation cases for  dual-stack, including negative and boundary conditions.
-7. Test under representative load and failure conditions in an authorized, bounded environment.
-8. Measure outcomes including tail behavior, recovery, and resource cost where applicable.
-9. Document assumptions, limitations, residual risk, and rollback or recovery requirements.
-10. Define ownership, monitoring, regression tests, and criteria for revisiting the design.
-
-## Domain focus
+## Purpose
 Plan IPv6 addressing, routing, dual-stack, DNS, firewall parity, MTU, monitoring, and staged rollout.
 
+## Workflow
+1. Inventory hosts, applications, devices, cloud services, DNS, address management, and external IPv6 dependencies.
+2. Design prefix allocation, subnet hierarchy, route advertisement, neighbor discovery, DHCPv6/SLAAC, and lifecycle.
+3. Review dual-stack DNS AAAA, Happy Eyeballs, source selection, NAT assumptions, and literal-address handling.
+4. Create IPv6-equivalent firewall, egress, identity, segmentation, DDoS, and logging policies; test default deny.
+5. Validate MTU/PMTUD, ICMPv6, routing convergence, DNS, monitoring, and security tooling end to end.
+6. Roll out by isolated segment with success gates, rollback, address inventory, and policy parity checks.
+
+## Validation checklist
+- Verify prefix allocation, routing, and address lifecycle.
+- Verify dual-stack application and DNS behavior.
+- Verify IPv6 firewall, egress, and segmentation parity.
+- Verify ICMPv6, MTU/PMTUD, and convergence.
+- Verify staged rollout, monitoring, and rollback.
+
 ## Guardrails
-- Do not assume IPv4 policies cover IPv6 or enable global reachability without firewall review.
+- Never assume IPv4 firewall, routing, or monitoring policies protect IPv6 paths.
 - Separate measured evidence from assumptions and compatibility claims.
 - Do not perform production or third-party actions without explicit authorization.
 
-## Output
-A scope and assumptions record, domain-specific analysis, reproducible validation evidence, risk assessment, and actionable implementation or operational plan.
+## Deliverables
+- Scope, assumptions, system boundaries, and measurable success criteria.
+- Domain-specific analysis/design with evidence, alternatives, and tradeoffs.
+- Reproducible validation plan, measurements, and failure analysis.
+- Residual risks, ownership, and rollback/recovery guidance.

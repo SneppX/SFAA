@@ -4,30 +4,36 @@ description: Design authoritative and recursive redundancy, caching, DNSSEC roll
 license: CC-BY-4.0
 metadata:
   id: dns-resilience-architecture
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # DNS Resilience Architecture
 
-## Workflow
-1. Define the system boundary, success criteria, workload, and constraints for dns resilience architecture.
-2. Inventory relevant components, interfaces, owners, versions, and trust boundaries.
-3. Establish a reproducible baseline and collect evidence for Design authoritative and recursive redundancy.
-4. Model dependencies, state transitions, and failure modes around  caching.
-5. Evaluate alternatives against explicit correctness, security, performance, and operability criteria.
-6. Specify validation cases for  DNSSEC rollover, including negative and boundary conditions.
-7. Test under representative load and failure conditions in an authorized, bounded environment.
-8. Measure outcomes including tail behavior, recovery, and resource cost where applicable.
-9. Document assumptions, limitations, residual risk, and rollback or recovery requirements.
-10. Define ownership, monitoring, regression tests, and criteria for revisiting the design.
-
-## Domain focus
+## Purpose
 Design authoritative and recursive redundancy, caching, DNSSEC rollover, recovery, and failure observability.
 
+## Workflow
+1. Map registrar, registry, authoritative providers, recursive resolvers, delegation, DNSSEC DS/DNSKEY, and owners.
+2. Identify single points across accounts, regions, networks, APIs, nameservers, and recovery contacts.
+3. Set TTL/caching by record criticality; account for negative caching, stale answers, resolver diversity, and propagation.
+4. Design DNSSEC signing-key rollover and DS update with prepublication, validation, and emergency recovery.
+5. Monitor authoritative reachability, resolution success, SERVFAIL, DNSSEC validation, latency, and delegation integrity.
+6. Exercise provider outage, registrar lockout, key rollover failure, and resolver inconsistency; measure recovery.
+
+## Validation checklist
+- Verify registrar/delegation/authoritative/recursive dependencies.
+- Verify provider and account-level redundancy.
+- Verify TTL, negative caching, and resolver behavior.
+- Verify DNSSEC rollover and emergency recovery.
+- Verify multi-resolver monitoring and outage exercises.
+
 ## Guardrails
-- Do not assume instant DNS propagation or disable DNSSEC validation as a blanket fix.
+- Do not assume instant DNS propagation or disable DNSSEC validation as a blanket workaround.
 - Separate measured evidence from assumptions and compatibility claims.
 - Do not perform production or third-party actions without explicit authorization.
 
-## Output
-A scope and assumptions record, domain-specific analysis, reproducible validation evidence, risk assessment, and actionable implementation or operational plan.
+## Deliverables
+- Scope, assumptions, system boundaries, and measurable success criteria.
+- Domain-specific analysis/design with evidence, alternatives, and tradeoffs.
+- Reproducible validation plan, measurements, and failure analysis.
+- Residual risks, ownership, and rollback/recovery guidance.

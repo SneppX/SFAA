@@ -1,33 +1,39 @@
 ---
 name: numa-performance-analysis
-description: Analyze memory locality, first-touch placement, CPU affinity, remote access, and multi-socket tail latency.
+description: Diagnose memory locality, first-touch placement, CPU affinity, remote access, and multi-socket tail latency.
 license: CC-BY-4.0
 metadata:
   id: numa-performance-analysis
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # NUMA Performance Analysis
 
-## Workflow
-1. Define the system boundary, success criteria, workload, and constraints for numa performance analysis.
-2. Inventory relevant components, interfaces, owners, versions, and trust boundaries.
-3. Establish a reproducible baseline and collect evidence for Analyze memory locality.
-4. Model dependencies, state transitions, and failure modes around  first-touch placement.
-5. Evaluate alternatives against explicit correctness, security, performance, and operability criteria.
-6. Specify validation cases for  CPU affinity, including negative and boundary conditions.
-7. Test under representative load and failure conditions in an authorized, bounded environment.
-8. Measure outcomes including tail behavior, recovery, and resource cost where applicable.
-9. Document assumptions, limitations, residual risk, and rollback or recovery requirements.
-10. Define ownership, monitoring, regression tests, and criteria for revisiting the design.
+## Purpose
+Diagnose memory locality, first-touch placement, CPU affinity, remote access, and multi-socket tail latency.
 
-## Domain focus
-Analyze memory locality, first-touch placement, CPU affinity, remote access, and multi-socket tail latency.
+## Workflow
+1. Record CPU topology, NUMA nodes, memory capacity, kernel, allocator, workload version, and p99 target.
+2. Capture per-node CPU/memory placement, numa_maps, page migration, local/remote access counters, and scheduler activity.
+3. Separate first-touch placement, thread migration, interleaving, allocator behavior, and remote-memory traffic as competing hypotheses.
+4. Run controlled tests that pin workers and memory independently; compare local, remote, interleaved, and default placement.
+5. Measure throughput, p50/p99 latency, remote-access ratio, migrations, bandwidth, and per-node imbalance across repeated runs.
+6. Recommend affinity/allocation changes only when gains survive workload variation and capacity/failover analysis.
+
+## Validation checklist
+- Verify CPU topology and NUMA-node mapping.
+- Verify first-touch and memory-policy analysis.
+- Verify thread affinity and scheduler migration.
+- Verify remote-memory and bandwidth profiling.
+- Verify tail-latency and node-imbalance analysis.
 
 ## Guardrails
-- Never generalize across hardware or change production placement without approval.
+- Never infer locality from CPU utilization alone or change production affinity without approval.
 - Separate measured evidence from assumptions and compatibility claims.
 - Do not perform production or third-party actions without explicit authorization.
 
-## Output
-A scope and assumptions record, domain-specific analysis, reproducible validation evidence, risk assessment, and actionable implementation or operational plan.
+## Deliverables
+- Scope, assumptions, system boundaries, and measurable success criteria.
+- Domain-specific analysis/design with evidence, alternatives, and tradeoffs.
+- Reproducible validation plan, measurements, and failure analysis.
+- Residual risks, ownership, and rollback/recovery guidance.

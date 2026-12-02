@@ -261,6 +261,15 @@ def validate_repository(root: Path) -> dict[str, Any]:
     known_agent_ids = {entry["id"] for entry in entries["agents"]}
     issues.extend(_validate_evaluation_cases(root, known_skill_ids, known_agent_ids))
 
+    for kind in ("skills", "agents"):
+        for entry in entries[kind]:
+            if re.search(r"\\bAnalyze Analyze\\b|^- Analyze and |\\bfor {2,}|\\baround {2,}", entry["body"], re.MULTILINE):
+                issues.append({
+                    "severity": "error",
+                    "path": entry["path"],
+                    "message": "contains malformed generated instruction text; rewrite the domain-specific content",
+                })
+
     content_hashes: dict[str, str] = {}
     for kind in ("skills", "agents"):
         for entry in entries[kind]:

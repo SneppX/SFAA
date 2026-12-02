@@ -4,30 +4,36 @@ description: Assess embedded boot, debug, key storage, update authenticity, roll
 license: CC-BY-4.0
 metadata:
   id: firmware-security-review
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Firmware Security Review
 
-## Workflow
-1. Define the system boundary, success criteria, workload, and constraints for firmware security review.
-2. Inventory relevant components, interfaces, owners, versions, and trust boundaries.
-3. Establish a reproducible baseline and collect evidence for Assess embedded boot.
-4. Model dependencies, state transitions, and failure modes around  debug.
-5. Evaluate alternatives against explicit correctness, security, performance, and operability criteria.
-6. Specify validation cases for  key storage, including negative and boundary conditions.
-7. Test under representative load and failure conditions in an authorized, bounded environment.
-8. Measure outcomes including tail behavior, recovery, and resource cost where applicable.
-9. Document assumptions, limitations, residual risk, and rollback or recovery requirements.
-10. Define ownership, monitoring, regression tests, and criteria for revisiting the design.
-
-## Domain focus
+## Purpose
 Assess embedded boot, debug, key storage, update authenticity, rollback, interfaces, and recovery.
 
+## Workflow
+1. Inventory hardware revision, boot chain, firmware components, debug interfaces, update transport, recovery mode, and lifecycle.
+2. Map trust boundaries, privileged tasks, memory protection, DMA, secure storage, and external interfaces.
+3. Verify update authenticity, signing key lifecycle, manifest validation, anti-rollback counters, and atomic update behavior.
+4. Assess JTAG/UART lockdown, manufacturing credentials, service modes, secure boot, and per-device key isolation.
+5. Review fault handling, power loss, recovery images, downgrade paths, and field update failure containment.
+6. Define lab-only tests, firmware provenance evidence, vulnerability severity, and safe remediation/rollback.
+
+## Validation checklist
+- Verify firmware attack surface and embedded trust boundaries.
+- Verify update signing, manifest validation, anti-rollback, and recovery.
+- Verify debug ports, manufacturing credentials, and key isolation.
+- Verify memory protection, DMA, and exposed interfaces.
+- Verify authorized lab verification and provenance.
+
 ## Guardrails
-- No unauthorized secret extraction or destructive production-device testing.
+- No unauthorized secret extraction, destructive production-device testing, or firmware modification outside authorized lab scope.
 - Separate measured evidence from assumptions and compatibility claims.
 - Do not perform production or third-party actions without explicit authorization.
 
-## Output
-A scope and assumptions record, domain-specific analysis, reproducible validation evidence, risk assessment, and actionable implementation or operational plan.
+## Deliverables
+- Scope, assumptions, system boundaries, and measurable success criteria.
+- Domain-specific analysis/design with evidence, alternatives, and tradeoffs.
+- Reproducible validation plan, measurements, and failure analysis.
+- Residual risks, ownership, and rollback/recovery guidance.

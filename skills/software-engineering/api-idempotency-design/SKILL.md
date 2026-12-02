@@ -4,30 +4,36 @@ description: Define key scope, principal binding, request fingerprints, concurre
 license: CC-BY-4.0
 metadata:
   id: api-idempotency-design
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # API Idempotency Design
 
-## Workflow
-1. Define the system boundary, success criteria, workload, and constraints for api idempotency design.
-2. Inventory relevant components, interfaces, owners, versions, and trust boundaries.
-3. Establish a reproducible baseline and collect evidence for Define key scope.
-4. Model dependencies, state transitions, and failure modes around  principal binding.
-5. Evaluate alternatives against explicit correctness, security, performance, and operability criteria.
-6. Specify validation cases for  request fingerprints, including negative and boundary conditions.
-7. Test under representative load and failure conditions in an authorized, bounded environment.
-8. Measure outcomes including tail behavior, recovery, and resource cost where applicable.
-9. Document assumptions, limitations, residual risk, and rollback or recovery requirements.
-10. Define ownership, monitoring, regression tests, and criteria for revisiting the design.
-
-## Domain focus
+## Purpose
 Define key scope, principal binding, request fingerprints, concurrent duplicates, atomic results, and retry semantics.
 
+## Workflow
+1. Define operation scope, principal/tenant binding, retention, key entropy, and operations safe to deduplicate.
+2. Canonicalize request semantics and fingerprint method, resource, relevant headers, and normalized body; exclude volatile fields.
+3. Model in-progress, completed, failed/retryable, and expired states; define concurrent same-key behavior.
+4. Persist key, principal, fingerprint, status, and result atomically with the business side effect or transactional outbox.
+5. Specify mismatch response for same key/different payload, response replay, expiration, storage growth, and failure recovery.
+6. Test duplicate races, timeout after commit, process crash, cross-tenant reuse, and partial failure retries.
+
+## Validation checklist
+- Verify key scope, principal binding, and retention.
+- Verify canonical request fingerprints and mismatch behavior.
+- Verify concurrent duplicate/in-progress semantics.
+- Verify atomic business side effect and idempotency record.
+- Verify retry, crash, and tenant-isolation tests.
+
 ## Guardrails
-- Idempotency keys are not authorization; never leak stored responses across principals.
+- Idempotency keys are not authorization; never return stored responses across principals or changed request semantics.
 - Separate measured evidence from assumptions and compatibility claims.
 - Do not perform production or third-party actions without explicit authorization.
 
-## Output
-A scope and assumptions record, domain-specific analysis, reproducible validation evidence, risk assessment, and actionable implementation or operational plan.
+## Deliverables
+- Scope, assumptions, system boundaries, and measurable success criteria.
+- Domain-specific analysis/design with evidence, alternatives, and tradeoffs.
+- Reproducible validation plan, measurements, and failure analysis.
+- Residual risks, ownership, and rollback/recovery guidance.

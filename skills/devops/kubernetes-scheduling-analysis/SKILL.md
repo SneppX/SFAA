@@ -4,30 +4,36 @@ description: Analyze pod placement, requests, affinity, topology spread, autosca
 license: CC-BY-4.0
 metadata:
   id: kubernetes-scheduling-analysis
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Kubernetes Scheduling Analysis
 
-## Workflow
-1. Define the system boundary, success criteria, workload, and constraints for kubernetes scheduling analysis.
-2. Inventory relevant components, interfaces, owners, versions, and trust boundaries.
-3. Establish a reproducible baseline and collect evidence for Analyze pod placement.
-4. Model dependencies, state transitions, and failure modes around  requests.
-5. Evaluate alternatives against explicit correctness, security, performance, and operability criteria.
-6. Specify validation cases for  affinity, including negative and boundary conditions.
-7. Test under representative load and failure conditions in an authorized, bounded environment.
-8. Measure outcomes including tail behavior, recovery, and resource cost where applicable.
-9. Document assumptions, limitations, residual risk, and rollback or recovery requirements.
-10. Define ownership, monitoring, regression tests, and criteria for revisiting the design.
-
-## Domain focus
+## Purpose
 Analyze pod placement, requests, affinity, topology spread, autoscaling, fragmentation, and node-loss capacity.
 
+## Workflow
+1. Capture pod events, scheduler decisions, requests/limits, node allocatable resources, taints, tolerations, and autoscaler state.
+2. Classify pending reasons: CPU/memory, affinity, topology spread, taints, PVC, quota, or admission failure.
+3. Compare requested resources with observed usage; account for daemonsets, reservations, fragmentation, and bin-packing.
+4. Inspect affinity, anti-affinity, topology spread, priority/preemption, and zone constraints for contradictions.
+5. Model node/zone loss plus autoscaler delay; verify disruption budgets and capacity during drain/rebalance.
+6. Recommend scoped changes and validate placement under burst and failure scenarios.
+
+## Validation checklist
+- Verify scheduler events and unschedulable reasons.
+- Verify requests, allocatable capacity, and fragmentation.
+- Verify affinity, topology spread, taints, and PVC constraints.
+- Verify autoscaler delay and node/zone loss.
+- Verify availability-preserving placement changes.
+
 ## Guardrails
-- Do not disable disruption budgets or remove resource controls as a blanket fix.
+- Do not disable disruption budgets, resource requests, or placement safeguards as a blanket fix.
 - Separate measured evidence from assumptions and compatibility claims.
 - Do not perform production or third-party actions without explicit authorization.
 
-## Output
-A scope and assumptions record, domain-specific analysis, reproducible validation evidence, risk assessment, and actionable implementation or operational plan.
+## Deliverables
+- Scope, assumptions, system boundaries, and measurable success criteria.
+- Domain-specific analysis/design with evidence, alternatives, and tradeoffs.
+- Reproducible validation plan, measurements, and failure analysis.
+- Residual risks, ownership, and rollback/recovery guidance.

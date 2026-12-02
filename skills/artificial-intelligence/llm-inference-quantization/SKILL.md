@@ -4,30 +4,36 @@ description: Evaluate quantization quality, memory, prefill/decode latency, batc
 license: CC-BY-4.0
 metadata:
   id: llm-inference-quantization
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # LLM Inference Quantization
 
-## Workflow
-1. Define the system boundary, success criteria, workload, and constraints for llm inference quantization.
-2. Inventory relevant components, interfaces, owners, versions, and trust boundaries.
-3. Establish a reproducible baseline and collect evidence for Evaluate quantization quality.
-4. Model dependencies, state transitions, and failure modes around  memory.
-5. Evaluate alternatives against explicit correctness, security, performance, and operability criteria.
-6. Specify validation cases for  prefill/decode latency, including negative and boundary conditions.
-7. Test under representative load and failure conditions in an authorized, bounded environment.
-8. Measure outcomes including tail behavior, recovery, and resource cost where applicable.
-9. Document assumptions, limitations, residual risk, and rollback or recovery requirements.
-10. Define ownership, monitoring, regression tests, and criteria for revisiting the design.
-
-## Domain focus
+## Purpose
 Evaluate quantization quality, memory, prefill/decode latency, batching, KV cache, and hardware kernels.
 
+## Workflow
+1. Fix model, tokenizer, calibration provenance, target hardware/runtime, precision baseline, and prompt/output distributions.
+2. Choose candidate weight/activation/KV formats; document group size, scales, outliers, calibration, and kernel support.
+3. Measure task quality on general and domain evaluations; inspect per-domain regressions and long-context behavior.
+4. Benchmark prefill/decode separately across batch and sequence lengths; record tokens/sec, p50/p99, memory, and energy if available.
+5. Profile kernel utilization, bandwidth, KV-cache growth, allocator fragmentation, and concurrency under serving limits.
+6. Select quality/latency/memory tradeoff and define fallback precision, canary thresholds, and artifact metadata.
+
+## Validation checklist
+- Verify quantization format and calibration strategy.
+- Verify task quality and domain-specific regression.
+- Verify prefill/decode, batching, and KV-cache benchmarks.
+- Verify kernel, bandwidth, memory, and concurrency profiling.
+- Verify fallback precision and deployment gates.
+
 ## Guardrails
-- No quality-parity claims from tiny evaluations or incomparable hardware benchmarks.
+- No quality-parity claims from tiny evaluations or incomparable hardware.
 - Separate measured evidence from assumptions and compatibility claims.
 - Do not perform production or third-party actions without explicit authorization.
 
-## Output
-A scope and assumptions record, domain-specific analysis, reproducible validation evidence, risk assessment, and actionable implementation or operational plan.
+## Deliverables
+- Scope, assumptions, system boundaries, and measurable success criteria.
+- Domain-specific analysis/design with evidence, alternatives, and tradeoffs.
+- Reproducible validation plan, measurements, and failure analysis.
+- Residual risks, ownership, and rollback/recovery guidance.

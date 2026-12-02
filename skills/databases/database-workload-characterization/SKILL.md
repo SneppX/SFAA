@@ -4,30 +4,36 @@ description: Profile query fingerprints, workload classes, concurrency, skew, re
 license: CC-BY-4.0
 metadata:
   id: database-workload-characterization
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Database Workload Characterization
 
-## Workflow
-1. Define the system boundary, success criteria, workload, and constraints for database workload characterization.
-2. Inventory relevant components, interfaces, owners, versions, and trust boundaries.
-3. Establish a reproducible baseline and collect evidence for Profile query fingerprints.
-4. Model dependencies, state transitions, and failure modes around  workload classes.
-5. Evaluate alternatives against explicit correctness, security, performance, and operability criteria.
-6. Specify validation cases for  concurrency, including negative and boundary conditions.
-7. Test under representative load and failure conditions in an authorized, bounded environment.
-8. Measure outcomes including tail behavior, recovery, and resource cost where applicable.
-9. Document assumptions, limitations, residual risk, and rollback or recovery requirements.
-10. Define ownership, monitoring, regression tests, and criteria for revisiting the design.
-
-## Domain focus
+## Purpose
 Profile query fingerprints, workload classes, concurrency, skew, resource use, and safe replay.
 
+## Workflow
+1. Define the decision and choose an observation window covering normal, peak, and batch periods.
+2. Collect normalized query fingerprints, counts, latency histograms, rows examined/returned, lock waits, cache behavior, and resource attribution.
+3. Classify reads/writes, scans, joins, transactions, tenant skew, burstiness, and concurrency; redact literal values.
+4. Rank workload by total cost and user impact, not only worst single-query latency; identify correlated query families.
+5. Build sanitized replay/synthetic workload preserving distributions and concurrency while removing credentials and personal data.
+6. Recommend tuning with before/after workload mix, resource cost, and regression guardrails.
+
+## Validation checklist
+- Verify privacy-safe query fingerprints.
+- Verify frequency, concurrency, skew, and aggregate resource cost.
+- Verify dominant query families and contention.
+- Verify sanitized replay and representative synthetic workloads.
+- Verify impact-based tuning prioritization.
+
 ## Guardrails
-- Never capture sensitive bind values or replay production writes without authorization.
+- Never collect sensitive bind values or replay production writes without explicit authorization and sanitization.
 - Separate measured evidence from assumptions and compatibility claims.
 - Do not perform production or third-party actions without explicit authorization.
 
-## Output
-A scope and assumptions record, domain-specific analysis, reproducible validation evidence, risk assessment, and actionable implementation or operational plan.
+## Deliverables
+- Scope, assumptions, system boundaries, and measurable success criteria.
+- Domain-specific analysis/design with evidence, alternatives, and tradeoffs.
+- Reproducible validation plan, measurements, and failure analysis.
+- Residual risks, ownership, and rollback/recovery guidance.

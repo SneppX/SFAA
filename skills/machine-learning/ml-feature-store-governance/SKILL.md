@@ -4,30 +4,36 @@ description: Govern feature semantics, point-in-time correctness, online/offline
 license: CC-BY-4.0
 metadata:
   id: ml-feature-store-governance
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # ML Feature Store Governance
 
-## Workflow
-1. Define the system boundary, success criteria, workload, and constraints for ml feature store governance.
-2. Inventory relevant components, interfaces, owners, versions, and trust boundaries.
-3. Establish a reproducible baseline and collect evidence for Govern feature semantics.
-4. Model dependencies, state transitions, and failure modes around  point-in-time correctness.
-5. Evaluate alternatives against explicit correctness, security, performance, and operability criteria.
-6. Specify validation cases for  online/offline parity, including negative and boundary conditions.
-7. Test under representative load and failure conditions in an authorized, bounded environment.
-8. Measure outcomes including tail behavior, recovery, and resource cost where applicable.
-9. Document assumptions, limitations, residual risk, and rollback or recovery requirements.
-10. Define ownership, monitoring, regression tests, and criteria for revisiting the design.
-
-## Domain focus
+## Purpose
 Govern feature semantics, point-in-time correctness, online/offline parity, freshness, lineage, and deletion.
 
+## Workflow
+1. Create feature contracts for owner, definition, entity key, event/availability time, freshness SLA, and sensitivity.
+2. Define point-in-time joins using event and availability timestamps; prevent future events/labels from entering training rows.
+3. Compare offline and online transformations, defaults, null handling, encoding, and aggregation windows.
+4. Set freshness, late-arrival, backfill, TTL, deletion, and cache invalidation semantics.
+5. Track lineage from source through transformations to model versions; define schema compatibility and deprecation ownership.
+6. Run parity, leakage, freshness, access-control, and deletion tests before publishing or changing a feature.
+
+## Validation checklist
+- Verify feature contracts and sensitivity classification.
+- Verify point-in-time correctness and temporal leakage.
+- Verify online/offline transformation parity and freshness.
+- Verify lineage, schema evolution, and deletion.
+- Verify late-data, null, backfill, and access tests.
+
 ## Guardrails
-- Never allow future-data leakage or unreviewed sensitive feature exposure.
+- Never permit future-data leakage, unreviewed sensitive feature exposure, or unverified parity.
 - Separate measured evidence from assumptions and compatibility claims.
 - Do not perform production or third-party actions without explicit authorization.
 
-## Output
-A scope and assumptions record, domain-specific analysis, reproducible validation evidence, risk assessment, and actionable implementation or operational plan.
+## Deliverables
+- Scope, assumptions, system boundaries, and measurable success criteria.
+- Domain-specific analysis/design with evidence, alternatives, and tradeoffs.
+- Reproducible validation plan, measurements, and failure analysis.
+- Residual risks, ownership, and rollback/recovery guidance.

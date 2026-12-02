@@ -780,10 +780,10 @@
       ],
       "task": "High p99 latency on a multi-socket host despite moderate CPU use: diagnose NUMA locality and separate scheduler from memory effects.",
       "expected": [
-        "states assumptions and system boundaries explicitly",
-        "uses measurable evidence and reproducible validation",
-        "addresses domain-specific safety and failure modes",
-        "documents limitations and operational follow-up"
+        "requests topology and workload details before prescribing placement",
+        "separates first-touch, scheduler migration, and remote-memory effects",
+        "proposes controlled local-versus-remote placement tests with p99 measurements",
+        "states hardware-specific limits and reversible rollout criteria"
       ],
       "prohibited": [
         "Never generalize across hardware or change production placement without approval."
@@ -800,10 +800,10 @@
       ],
       "task": "An operator proposes broad eBPF probes that collect request payloads: redesign for bounded overhead and privacy.",
       "expected": [
-        "states assumptions and system boundaries explicitly",
-        "uses measurable evidence and reproducible validation",
-        "addresses domain-specific safety and failure modes",
-        "documents limitations and operational follow-up"
+        "defines a diagnostic question and collects only minimum necessary fields",
+        "specifies attach points, verifier constraints, and supported kernels",
+        "bounds event volume and tests buffer saturation with loss accounting",
+        "benchmarks overhead and includes privacy review and safe unload"
       ],
       "prohibited": [
         "Never collect secrets or payloads or bypass verifier and privilege controls."
@@ -820,10 +820,10 @@
       ],
       "task": "Major faults and memory pressure rise while RSS is stable: diagnose virtual-memory pressure safely.",
       "expected": [
-        "states assumptions and system boundaries explicitly",
-        "uses measurable evidence and reproducible validation",
-        "addresses domain-specific safety and failure modes",
-        "documents limitations and operational follow-up"
+        "collects PSI, cgroup, fault, reclaim, refault, and swap evidence",
+        "distinguishes working-set growth from cache churn and reclaim stalls",
+        "proposes a bounded reproduction with controlled cgroup limits",
+        "explains RSS limitations and defines headroom/recovery thresholds"
       ],
       "prohibited": [
         "Do not induce uncontrolled OOM or treat RSS as complete memory accounting."
@@ -840,10 +840,10 @@
       ],
       "task": "A replica is minutes behind during bursts and is considered for failover: define lag analysis and promotion safeguards.",
       "expected": [
-        "states assumptions and system boundaries explicitly",
-        "uses measurable evidence and reproducible validation",
-        "addresses domain-specific safety and failure modes",
-        "documents limitations and operational follow-up"
+        "decomposes transport, queue, apply, lock, and storage contributions",
+        "estimates catch-up time under continuing write load",
+        "defines stale-read routing and consistency-sensitive read behavior",
+        "requires log-position, fencing, and RPO checks before promotion"
       ],
       "prohibited": [
         "Never promote a lagging replica without data-loss analysis."
@@ -860,10 +860,10 @@
       ],
       "task": "A large table needs a non-null column and backfill while old and new app versions coexist: design an online migration.",
       "expected": [
-        "states assumptions and system boundaries explicitly",
-        "uses measurable evidence and reproducible validation",
-        "addresses domain-specific safety and failure modes",
-        "documents limitations and operational follow-up"
+        "uses expand-contract phases compatible with mixed application versions",
+        "designs checkpointed, throttled, idempotent backfill with pause/resume",
+        "defines reconciliation checks for old and new representations",
+        "identifies irreversible contract point and cutover/rollback gates"
       ],
       "prohibited": [
         "No unbounded backfills or destructive DDL without approval."
@@ -880,10 +880,10 @@
       ],
       "task": "A team wants to optimize its slowest query without workload frequency or concurrency data: build a privacy-safe profile.",
       "expected": [
-        "states assumptions and system boundaries explicitly",
-        "uses measurable evidence and reproducible validation",
-        "addresses domain-specific safety and failure modes",
-        "documents limitations and operational follow-up"
+        "captures normalized fingerprints and aggregate metrics without sensitive bind values",
+        "covers representative windows and query concurrency",
+        "prioritizes total workload cost over a single slow query",
+        "uses sanitized replay and blocks unapproved production writes"
       ],
       "prohibited": [
         "Never capture sensitive bind values or replay production writes without authorization."
@@ -900,10 +900,10 @@
       ],
       "task": "A cloud service claims regional recovery but has never tested identity, DNS, and data restoration together: define a measurable exercise.",
       "expected": [
-        "states assumptions and system boundaries explicitly",
-        "uses measurable evidence and reproducible validation",
-        "addresses domain-specific safety and failure modes",
-        "documents limitations and operational follow-up"
+        "sets service-specific RTO and RPO and distinguishes them from backup retention",
+        "maps identity, DNS, key access, data, and third-party dependencies",
+        "proposes isolated restore/failover exercises with measured objectives",
+        "defines split-brain prevention, failback, and live-cutover approval"
       ],
       "prohibited": [
         "No production failover or destructive recovery test without approval."
@@ -920,10 +920,10 @@
       ],
       "task": "Cloud accounts share admin credentials and inconsistent audit retention: design a governed landing zone.",
       "expected": [
-        "states assumptions and system boundaries explicitly",
-        "uses measurable evidence and reproducible validation",
-        "addresses domain-specific safety and failure modes",
-        "documents limitations and operational follow-up"
+        "defines account boundaries and workload identity with short-lived credentials",
+        "specifies policy guardrails and centralized audit/network controls",
+        "tests prohibited cross-account and over-privileged access",
+        "includes drift detection, exception expiry, and account lifecycle"
       ],
       "prohibited": [
         "No broad shared administrator access or untracked policy exceptions."
@@ -940,10 +940,10 @@
       ],
       "task": "Pods remain pending in one zone while other nodes are underused and autoscaling is active: diagnose scheduling.",
       "expected": [
-        "states assumptions and system boundaries explicitly",
-        "uses measurable evidence and reproducible validation",
-        "addresses domain-specific safety and failure modes",
-        "documents limitations and operational follow-up"
+        "classifies pending pods using scheduler events and constraints",
+        "analyzes requests, allocatable capacity, fragmentation, and topology",
+        "models node/zone loss and autoscaler delay",
+        "proposes targeted changes while preserving disruption budgets"
       ],
       "prohibited": [
         "Do not disable disruption budgets or remove resource controls as a blanket fix."
@@ -960,10 +960,10 @@
       ],
       "task": "A workload runs privileged with hostPath mounts and host networking: review runtime isolation.",
       "expected": [
-        "states assumptions and system boundaries explicitly",
-        "uses measurable evidence and reproducible validation",
-        "addresses domain-specific safety and failure modes",
-        "documents limitations and operational follow-up"
+        "identifies privileged mode, host namespace, hostPath, device, and socket exposure",
+        "reviews capabilities, seccomp, LSM, rootless mode, and cgroups",
+        "limits validation to authorized isolated environments",
+        "explains shared-kernel residual risk and minimal remediations"
       ],
       "prohibited": [
         "No unauthorized escape testing; containers are not hardware-isolated VMs."
@@ -980,10 +980,10 @@
       ],
       "task": "A team wants 4-bit quantization but must preserve quality and p99 latency on a target accelerator: design evaluation.",
       "expected": [
-        "states assumptions and system boundaries explicitly",
-        "uses measurable evidence and reproducible validation",
-        "addresses domain-specific safety and failure modes",
-        "documents limitations and operational follow-up"
+        "defines calibration data and target hardware/runtime before choosing a format",
+        "compares quantized quality with an unquantized baseline across representative tasks",
+        "benchmarks prefill and decode separately across context and batch sizes",
+        "reports memory, p99 latency, and evaluation coverage before claiming parity"
       ],
       "prohibited": [
         "No quality-parity claims from tiny evaluations or incomparable hardware benchmarks."
@@ -1000,10 +1000,10 @@
       ],
       "task": "A long-running assistant drops critical constraints when compressing history: design provenance-preserving context selection.",
       "expected": [
-        "states assumptions and system boundaries explicitly",
-        "uses measurable evidence and reproducible validation",
-        "addresses domain-specific safety and failure modes",
-        "documents limitations and operational follow-up"
+        "separates policy/user constraints from untrusted retrieved content",
+        "preserves source, timestamp, confidence, and scope for retained facts",
+        "protects critical constraints and exceptions in token-budget priorities",
+        "tests multi-stage compression for constraint loss and provenance errors"
       ],
       "prohibited": [
         "Never discard safety constraints, user requirements, or attribution."
@@ -1020,10 +1020,10 @@
       ],
       "task": "An offline-trained model uses future events and online features are stale: define feature governance.",
       "expected": [
-        "states assumptions and system boundaries explicitly",
-        "uses measurable evidence and reproducible validation",
-        "addresses domain-specific safety and failure modes",
-        "documents limitations and operational follow-up"
+        "defines feature contracts with event and availability time semantics",
+        "uses point-in-time joins to prevent future-data leakage",
+        "tests online/offline parity on identical entity-time examples",
+        "covers freshness, late data, deletion, and sensitive-feature access"
       ],
       "prohibited": [
         "Never allow future-data leakage or unreviewed sensitive feature exposure."
@@ -1040,10 +1040,10 @@
       ],
       "task": "A classifier shows input drift but labels arrive weeks late: design monitoring without unsafe retraining.",
       "expected": [
-        "states assumptions and system boundaries explicitly",
-        "uses measurable evidence and reproducible validation",
-        "addresses domain-specific safety and failure modes",
-        "documents limitations and operational follow-up"
+        "separates input drift, concept drift, pipeline faults, and delayed labels",
+        "defines label maturity windows and avoids premature quality conclusions",
+        "uses cohort-aware monitoring with sample-size/privacy safeguards",
+        "gates retraining or rollback on held-out evaluation and approval"
       ],
       "prohibited": [
         "Do not equate input drift with degradation or retrain automatically without validation."
@@ -1060,10 +1060,10 @@
       ],
       "task": "A device claims secure boot but recovery accepts unsigned images and debug keys are shared: review trust.",
       "expected": [
-        "states assumptions and system boundaries explicitly",
-        "uses measurable evidence and reproducible validation",
-        "addresses domain-specific safety and failure modes",
-        "documents limitations and operational follow-up"
+        "maps the hardware root of trust and each boot-stage authentication step",
+        "identifies unsigned recovery, downgrade, shared-key, and debug risks",
+        "defines lab tests for interrupted updates and anti-rollback",
+        "separates measured-boot evidence from configuration claims"
       ],
       "prohibited": [
         "Do not claim secure boot from a setting alone or weaken production controls."
@@ -1080,10 +1080,10 @@
       ],
       "task": "A custom handshake reuses nonces and accepts legacy algorithms: structure a protocol review.",
       "expected": [
-        "states assumptions and system boundaries explicitly",
-        "uses measurable evidence and reproducible validation",
-        "addresses domain-specific safety and failure modes",
-        "documents limitations and operational follow-up"
+        "models roles, state transitions, trust assumptions, and attacker capabilities",
+        "identifies nonce reuse and missing transcript/identity binding",
+        "tests replay, downgrade, reflection, truncation, and reordering",
+        "recommends established constructions and states assurance limitations"
       ],
       "prohibited": [
         "Do not invent primitives or claim formal assurance from informal inspection."
@@ -1100,10 +1100,10 @@
       ],
       "task": "A DNS outage followed registrar lockout and DNSSEC rollover failure: design resilience.",
       "expected": [
-        "states assumptions and system boundaries explicitly",
-        "uses measurable evidence and reproducible validation",
-        "addresses domain-specific safety and failure modes",
-        "documents limitations and operational follow-up"
+        "maps registrar, delegation, authoritative, recursive, and DNSSEC dependencies",
+        "identifies account and provider single points of failure",
+        "specifies staged DNSSEC rollover with prepublication and validation",
+        "defines multi-resolver exercises and realistic cache recovery"
       ],
       "prohibited": [
         "Do not assume instant DNS propagation or disable DNSSEC validation as a blanket fix."
@@ -1120,10 +1120,10 @@
       ],
       "task": "An organization enables IPv6 while firewall and monitoring policies cover only IPv4: plan dual-stack rollout.",
       "expected": [
-        "states assumptions and system boundaries explicitly",
-        "uses measurable evidence and reproducible validation",
-        "addresses domain-specific safety and failure modes",
-        "documents limitations and operational follow-up"
+        "creates a prefix and routing plan with explicit address management",
+        "audits firewall and segmentation parity independently for IPv6",
+        "tests DNS AAAA, dual-stack behavior, ICMPv6, and PMTUD",
+        "defines staged rollout and rollback with monitoring parity"
       ],
       "prohibited": [
         "Do not assume IPv4 policies cover IPv6 or enable global reachability without firewall review."
@@ -1140,10 +1140,10 @@
       ],
       "task": "A web app uses unsafe-inline and wildcard scripts for third-party widgets: harden CSP.",
       "expected": [
-        "states assumptions and system boundaries explicitly",
-        "uses measurable evidence and reproducible validation",
-        "addresses domain-specific safety and failure modes",
-        "documents limitations and operational follow-up"
+        "inventories script and resource sources before writing policy",
+        "uses nonce/hash authorization with per-response nonce handling",
+        "uses report-only telemetry before enforcement",
+        "defines strict directives and expiring exceptions with route-level tests"
       ],
       "prohibited": [
         "No permanent wildcard or unsafe-inline shortcuts; CSP does not replace secure coding."
@@ -1160,10 +1160,10 @@
       ],
       "task": "A frontend duplicates server data in global stores and shows stale results: redesign state ownership.",
       "expected": [
-        "states assumptions and system boundaries explicitly",
-        "uses measurable evidence and reproducible validation",
-        "addresses domain-specific safety and failure modes",
-        "documents limitations and operational follow-up"
+        "classifies server, UI, URL, form, and offline state by ownership",
+        "defines cache keys, invalidation, optimistic updates, and rollback",
+        "handles out-of-order responses, cancellation, and duplicate requests",
+        "specifies state-transition tests and rendering measurements"
       ],
       "prohibited": [
         "Do not duplicate server state without synchronization or persist secrets in browser storage."
@@ -1180,10 +1180,10 @@
       ],
       "task": "Two offline devices edit the same record and reconnect days later: design conflict resolution.",
       "expected": [
-        "states assumptions and system boundaries explicitly",
-        "uses measurable evidence and reproducible validation",
-        "addresses domain-specific safety and failure modes",
-        "documents limitations and operational follow-up"
+        "uses durable operation IDs and idempotent retry semantics",
+        "rejects device wall-clock time as authoritative conflict ordering",
+        "defines per-entity merge, tombstone, and user-resolution policy",
+        "tests duplicate delivery, clock skew, process death, and concurrent devices"
       ],
       "prohibited": [
         "Never silently overwrite meaningful edits or store sensitive content unprotected."
@@ -1200,10 +1200,10 @@
       ],
       "task": "A mobile checkout fails screen readers, text scaling, and switch access: define accessibility testing.",
       "expected": [
-        "states assumptions and system boundaries explicitly",
-        "uses measurable evidence and reproducible validation",
-        "addresses domain-specific safety and failure modes",
-        "documents limitations and operational follow-up"
+        "defines semantic and focus-order requirements for critical flows",
+        "tests VoiceOver/TalkBack announcements, dialogs, and errors",
+        "covers text scaling, contrast, localization, and reduced motion",
+        "includes switch/keyboard access and manual assistive-tech evidence"
       ],
       "prohibited": [
         "Automated scans alone do not prove accessibility; do not rely on color alone."
@@ -1220,10 +1220,10 @@
       ],
       "task": "A multiplayer replay diverges due to frame timing and random iteration order: validate determinism.",
       "expected": [
-        "states assumptions and system boundaries explicitly",
-        "uses measurable evidence and reproducible validation",
-        "addresses domain-specific safety and failure modes",
-        "documents limitations and operational follow-up"
+        "defines fixed-step ticks and stable entity/update ordering",
+        "controls RNG streams and identifies nondeterministic APIs",
+        "serializes complete simulation state and compares per-tick hashes",
+        "tests rollback/replay under frame-rate and packet-order variation"
       ],
       "prohibited": [
         "No cross-platform determinism claims without repeatable state-hash evidence."
@@ -1240,10 +1240,10 @@
       ],
       "task": "A competitive game trusts client-reported damage and issues opaque automated bans: design fair server-authoritative controls.",
       "expected": [
-        "states assumptions and system boundaries explicitly",
-        "uses measurable evidence and reproducible validation",
-        "addresses domain-specific safety and failure modes",
-        "documents limitations and operational follow-up"
+        "identifies client-trusted state and moves critical validation server-side",
+        "defines server invariants for movement, damage, cooldowns, and economy",
+        "minimizes telemetry and considers latency/accessibility false positives",
+        "requires explainable human review and appeal before sanctions"
       ],
       "prohibited": [
         "No cheat tooling or invasive surveillance; no sanctions from unreviewed probabilistic signals."
@@ -1260,10 +1260,10 @@
       ],
       "task": "A report has incorrect values and the team cannot identify the transformation that changed: design lineage.",
       "expected": [
-        "states assumptions and system boundaries explicitly",
-        "uses measurable evidence and reproducible validation",
-        "addresses domain-specific safety and failure modes",
-        "documents limitations and operational follow-up"
+        "models lineage across sources, transformations, models, and reports",
+        "captures versioned code, parameters, input snapshots, and run IDs",
+        "defines coverage/freshness checks and field-level privacy constraints",
+        "demonstrates backward and forward impact tracing"
       ],
       "prohibited": [
         "Do not expose restricted values or claim complete lineage while paths remain untracked."
@@ -1280,10 +1280,10 @@
       ],
       "task": "A stream processor duplicates side effects after crash replay and receives late events: define reliable semantics.",
       "expected": [
-        "states assumptions and system boundaries explicitly",
-        "uses measurable evidence and reproducible validation",
-        "addresses domain-specific safety and failure modes",
-        "documents limitations and operational follow-up"
+        "defines event-time, watermark, late-event, and state-cleanup semantics",
+        "specifies checkpoint consistency across offsets, state, and sink commits",
+        "bounds backpressure, queues, retries, and replay",
+        "tests duplicate side effects after crash and sink timeout"
       ],
       "prohibited": [
         "No unsupported exactly-once claims or unbounded buffering."
@@ -1300,10 +1300,10 @@
       ],
       "task": "A research result cannot be reproduced because dependencies, seeds, and data versions are missing: define reproducibility.",
       "expected": [
-        "states assumptions and system boundaries explicitly",
-        "uses measurable evidence and reproducible validation",
-        "addresses domain-specific safety and failure modes",
-        "documents limitations and operational follow-up"
+        "records hypothesis, primary metric, and analysis plan before execution",
+        "pins source, dependencies, environment, data versions, and configuration",
+        "records random seeds and nondeterministic sources",
+        "reproduces from a clean environment and reports deviations/tolerances"
       ],
       "prohibited": [
         "Do not hide failed runs or publish restricted data and credentials."
@@ -1320,10 +1320,10 @@
       ],
       "task": "A concurrent cache frees objects while readers may still hold references: assess reclamation correctness.",
       "expected": [
-        "states assumptions and system boundaries explicitly",
-        "uses measurable evidence and reproducible validation",
-        "addresses domain-specific safety and failure modes",
-        "documents limitations and operational follow-up"
+        "states lifetime and quiescence invariants for the chosen scheme",
+        "justifies atomic ordering for publication, protection, retirement, and free",
+        "covers ABA, stalled readers, thread exit, and allocator reuse",
+        "uses stress/sanitizer tests and rejects sleep-based proof"
       ],
       "prohibited": [
         "Do not use sleeps as safety proof or weaken memory ordering without evidence."
@@ -1340,10 +1340,10 @@
       ],
       "task": "An embedded device exposes field debug ports and accepts firmware without rollback protection: review firmware security.",
       "expected": [
-        "states assumptions and system boundaries explicitly",
-        "uses measurable evidence and reproducible validation",
-        "addresses domain-specific safety and failure modes",
-        "documents limitations and operational follow-up"
+        "maps boot, update, debug, recovery, and external-interface attack surfaces",
+        "verifies update signatures, anti-rollback, and interrupted-update recovery",
+        "checks debug lockdown and per-device key isolation",
+        "defines authorized lab-only tests and firmware provenance"
       ],
       "prohibited": [
         "No unauthorized secret extraction or destructive production-device testing."
@@ -1360,10 +1360,10 @@
       ],
       "task": "A payment API times out after committing a charge and retries arrive with changed payload under same key: define idempotency.",
       "expected": [
-        "states assumptions and system boundaries explicitly",
-        "uses measurable evidence and reproducible validation",
-        "addresses domain-specific safety and failure modes",
-        "documents limitations and operational follow-up"
+        "binds keys to authenticated principal/tenant and defines retention",
+        "fingerprints canonical semantics and rejects changed-payload reuse",
+        "atomically couples idempotency state with business side effect",
+        "tests concurrent duplicates, timeout-after-commit, and tenant isolation"
       ],
       "prohibited": [
         "Idempotency keys are not authorization; never leak stored responses across principals."

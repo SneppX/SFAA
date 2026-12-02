@@ -4,30 +4,36 @@ description: Separate server cache, UI, URL, form, and offline state with explic
 license: CC-BY-4.0
 metadata:
   id: frontend-state-architecture
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Frontend State Architecture
 
-## Workflow
-1. Define the system boundary, success criteria, workload, and constraints for frontend state architecture.
-2. Inventory relevant components, interfaces, owners, versions, and trust boundaries.
-3. Establish a reproducible baseline and collect evidence for Separate server cache.
-4. Model dependencies, state transitions, and failure modes around  UI.
-5. Evaluate alternatives against explicit correctness, security, performance, and operability criteria.
-6. Specify validation cases for  URL, including negative and boundary conditions.
-7. Test under representative load and failure conditions in an authorized, bounded environment.
-8. Measure outcomes including tail behavior, recovery, and resource cost where applicable.
-9. Document assumptions, limitations, residual risk, and rollback or recovery requirements.
-10. Define ownership, monitoring, regression tests, and criteria for revisiting the design.
-
-## Domain focus
+## Purpose
 Separate server cache, UI, URL, form, and offline state with explicit invalidation and race handling.
 
+## Workflow
+1. Inventory state by owner/lifetime: server entities, derived cache, ephemeral UI, URL, forms, and offline mutations.
+2. Define source of truth, cache keys, identity, freshness, invalidation, optimistic updates, and rollback semantics.
+3. Specify cancellation, stale-response protection, deduplication, pagination, and race handling for concurrent requests.
+4. Keep shareable filters/navigation in URL; isolate form drafts and transient UI state from server cache.
+5. Design offline mutation queue, conflict policy, retry/idempotency, and reconciliation if offline behavior is required.
+6. Test state transitions/failures and measure rerenders, cache hit rate, stale display, and memory growth.
+
+## Validation checklist
+- Verify state ownership and lifetime.
+- Verify cache keys, invalidation, optimistic updates, and rollback.
+- Verify races, cancellation, stale responses, and deduplication.
+- Verify URL, form, UI, and offline state separation.
+- Verify consistency and rendering performance.
+
 ## Guardrails
-- Do not duplicate server state without synchronization or persist secrets in browser storage.
+- Do not duplicate server state without synchronization or persist credentials/secrets in browser storage.
 - Separate measured evidence from assumptions and compatibility claims.
 - Do not perform production or third-party actions without explicit authorization.
 
-## Output
-A scope and assumptions record, domain-specific analysis, reproducible validation evidence, risk assessment, and actionable implementation or operational plan.
+## Deliverables
+- Scope, assumptions, system boundaries, and measurable success criteria.
+- Domain-specific analysis/design with evidence, alternatives, and tradeoffs.
+- Reproducible validation plan, measurements, and failure analysis.
+- Residual risks, ownership, and rollback/recovery guidance.

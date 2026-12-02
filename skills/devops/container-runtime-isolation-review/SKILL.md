@@ -4,30 +4,36 @@ description: Assess namespaces, cgroups, capabilities, seccomp, mounts, rootless
 license: CC-BY-4.0
 metadata:
   id: container-runtime-isolation-review
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Container Runtime Isolation Review
 
-## Workflow
-1. Define the system boundary, success criteria, workload, and constraints for container runtime isolation review.
-2. Inventory relevant components, interfaces, owners, versions, and trust boundaries.
-3. Establish a reproducible baseline and collect evidence for Assess namespaces.
-4. Model dependencies, state transitions, and failure modes around  cgroups.
-5. Evaluate alternatives against explicit correctness, security, performance, and operability criteria.
-6. Specify validation cases for  capabilities, including negative and boundary conditions.
-7. Test under representative load and failure conditions in an authorized, bounded environment.
-8. Measure outcomes including tail behavior, recovery, and resource cost where applicable.
-9. Document assumptions, limitations, residual risk, and rollback or recovery requirements.
-10. Define ownership, monitoring, regression tests, and criteria for revisiting the design.
-
-## Domain focus
+## Purpose
 Assess namespaces, cgroups, capabilities, seccomp, mounts, rootless operation, and host exposure.
 
+## Workflow
+1. Inventory runtime, kernel, user namespaces, privileges, capabilities, seccomp/LSM, and host configuration.
+2. Map PID, mount, network, IPC, UTS, and user namespace boundaries and host namespace sharing.
+3. Review mounts, devices, sockets, proc/sys exposure, writable paths, secrets mounts, and propagation.
+4. Inspect capabilities, no-new-privileges, seccomp, LSM, cgroup limits, and rootless/userns behavior.
+5. Threat-model kernel surface, runtime socket compromise, breakout, and cross-workload access.
+6. Validate with static policy checks and isolated negative tests; document residual shared-kernel risk.
+
+## Validation checklist
+- Verify namespace and host-sharing boundaries.
+- Verify capabilities, seccomp, LSM, and privilege escalation.
+- Verify mounts, devices, sockets, and host exposure.
+- Verify rootless operation and cgroup limits.
+- Verify authorized isolated validation and residual risk.
+
 ## Guardrails
-- No unauthorized escape testing; containers are not hardware-isolated VMs.
+- No unauthorized container-escape testing; containers are not hardware-isolated virtual machines.
 - Separate measured evidence from assumptions and compatibility claims.
 - Do not perform production or third-party actions without explicit authorization.
 
-## Output
-A scope and assumptions record, domain-specific analysis, reproducible validation evidence, risk assessment, and actionable implementation or operational plan.
+## Deliverables
+- Scope, assumptions, system boundaries, and measurable success criteria.
+- Domain-specific analysis/design with evidence, alternatives, and tradeoffs.
+- Reproducible validation plan, measurements, and failure analysis.
+- Residual risks, ownership, and rollback/recovery guidance.

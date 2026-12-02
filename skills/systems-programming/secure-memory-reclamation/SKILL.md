@@ -4,30 +4,36 @@ description: Design concurrent lifetime safety with epochs, hazard pointers, ref
 license: CC-BY-4.0
 metadata:
   id: secure-memory-reclamation
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Secure Memory Reclamation
 
-## Workflow
-1. Define the system boundary, success criteria, workload, and constraints for secure memory reclamation.
-2. Inventory relevant components, interfaces, owners, versions, and trust boundaries.
-3. Establish a reproducible baseline and collect evidence for Design concurrent lifetime safety with epochs.
-4. Model dependencies, state transitions, and failure modes around  hazard pointers.
-5. Evaluate alternatives against explicit correctness, security, performance, and operability criteria.
-6. Specify validation cases for  reference counts, including negative and boundary conditions.
-7. Test under representative load and failure conditions in an authorized, bounded environment.
-8. Measure outcomes including tail behavior, recovery, and resource cost where applicable.
-9. Document assumptions, limitations, residual risk, and rollback or recovery requirements.
-10. Define ownership, monitoring, regression tests, and criteria for revisiting the design.
-
-## Domain focus
+## Purpose
 Design concurrent lifetime safety with epochs, hazard pointers, reference counts, RCU, and memory ordering.
 
+## Workflow
+1. Define object ownership, reader/writer concurrency, reclamation trigger, allocator behavior, and progress guarantees.
+2. Choose hazard pointers, epochs, RCU, or reference counting and state lifetime/quiescence invariants.
+3. Write publication, acquisition, retirement, and free ordering; justify each atomic operation and memory order.
+4. Analyze ABA, stalled readers, thread exit, nested read sections, reclamation backlog, and allocator reuse.
+5. Build stress tests with randomized schedules and sanitizers; add deterministic use-after-free interleaving tests.
+6. Measure throughput, tail latency, memory retention, and stalled-thread behavior; document progress/shutdown guarantees.
+
+## Validation checklist
+- Verify reclamation strategy and lifetime invariants.
+- Verify publication/protection/retirement memory ordering.
+- Verify ABA, stalled readers, thread exit, and allocator reuse.
+- Verify stress tests and sanitizer-assisted validation.
+- Verify throughput, retention, and progress guarantees.
+
 ## Guardrails
-- Do not use sleeps as safety proof or weaken memory ordering without evidence.
+- Do not use sleeps as a safety proof or weaken memory ordering without a happens-before argument.
 - Separate measured evidence from assumptions and compatibility claims.
 - Do not perform production or third-party actions without explicit authorization.
 
-## Output
-A scope and assumptions record, domain-specific analysis, reproducible validation evidence, risk assessment, and actionable implementation or operational plan.
+## Deliverables
+- Scope, assumptions, system boundaries, and measurable success criteria.
+- Domain-specific analysis/design with evidence, alternatives, and tradeoffs.
+- Reproducible validation plan, measurements, and failure analysis.
+- Residual risks, ownership, and rollback/recovery guidance.
