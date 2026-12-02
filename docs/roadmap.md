@@ -3,22 +3,29 @@
 ## Stage 1 — Foundation
 - [x] Define canonical skill and agent formats.
 - [x] Add contribution, governance, security, and licensing policies.
-- [x] Add initial schemas, templates, catalog taxonomy, validator, and tests.
-- [ ] Complete validator coverage and verify local installation.
+- [x] Add schemas, templates, catalog taxonomy, validator, and automated tests.
+- [ ] Extend validator edge-case coverage and document reproducible local installation.
 
-## Stage 2 — Useful starter library
-- [x] Add initial software engineering skills and specialist agents.
-- [ ] Add systems, compiler, AI, cybersecurity, database, and infrastructure starter packs.
+## Stage 2 — Quality-first starter library
+- [x] Establish a 100-skill and 100-agent baseline across the repository's technical categories.
+- [x] Add starter coverage for systems, compiler, AI, cybersecurity, database, infrastructure, web, mobile, and game development.
 - [ ] Evaluate representative tasks and promote only reviewed entries to stable.
 
 ## Stage 3 — Scale responsibly
-- [ ] Expand toward 100 skills and 100 agents with quality gates.
-- [ ] Expand toward 500 each, then 1,000+ each.
-- [ ] Add automated duplicate and semantic-overlap review.
+- [x] Complete the initial 100/100 catalog milestone with static quality gates.
+- [ ] Expand toward 150 skills and 150 agents; prioritize underrepresented categories and distinct real-world workflows.
+- [ ] Expand toward 250, then 500, then 1,000+ skills and 1,000+ agents.
+- [ ] Add semantic-overlap review; exact normalized-body duplicate detection is already available.
 
 ## Stage 4 — Ecosystem
-- [ ] Add platform adapters backed by compatibility tests.
-- [ ] Add versioned dependency resolution and an installer CLI.
-- [ ] Consider a searchable website after the repository and catalog are established.
+- [ ] Add platform adapters backed by import and behavior tests.
+- [ ] Add versioned skill dependency resolution and an installer CLI.
+- [ ] Consider a searchable website only after the repository and catalog are established.
+
+## Quality gates
+- Keep new entries experimental until representative evaluations and human review support promotion.
+- Treat critical safety failures as blockers.
+- Preserve provenance, licensing, attribution, and compatibility evidence for every external contribution or platform claim.
+- Prefer useful, independently actionable entries over catalog growth for its own sake.
 
 Milestones are conditional on quality and maintainer capacity, not calendar promises.
