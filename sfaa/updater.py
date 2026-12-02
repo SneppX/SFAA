@@ -3,15 +3,18 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 import re
 import subprocess
 import sys
+import sysconfig
 from importlib import metadata
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 
 PYPI_JSON_URL = "https://pypi.org/pypi/sfaa/json"
+OFFICIAL_REPOSITORY = "https://github.com/ammar49-cyber/Skills-for-all-AI"
 _PACKAGE = "sfaa"
 _VERSION_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)(?:(a|b|rc)(\d+))?$")
 
@@ -34,41 +37,67 @@ def _installed_version() -> str:
         return __version__
 
 
-def _latest_release(channel: str) -> str:
-    request = Request(PYPI_JSON_URL, headers={"Accept": "application/json", "User-Agent": "SFAA-Updater"})
+def _release_payload() -> dict:
+    request = Request(
+        PYPI_JSON_URL,
+        headers={"Accept": "application/json", "User-Agent": "SFAA-Updater"},
+    )
     with urlopen(request, timeout=8) as response:
         payload = json.loads(response.read(1_000_000).decode("utf-8"))
     info = payload.get("info", {})
-    stable = info.get("version")
-    if channel == "stable":
-        if not isinstance(stable, str):
-            raise ValueError("PyPI returned no stable release version.")
-        return stable
-    releases = payload.get("releases", {})
-    candidates = [version for version in releases if isinstance(version, str)]
-    valid = []
-    for candidate in candidates:
-        try:
-            _version_key(candidate)
-            valid.append(candidate)
-        except (TypeError, ValueError):
+    if str(info.get("name", "")).casefold() != _PACKAGE:
+        raise ValueError("PyPI metadata does not identify the expected SFAA distribution.")
+    project_urls = info.get("project_urls") or {}
+    repository = (
+        project_urls.get("Repository")
+        or project_urls.get("Source")
+        or project_urls.get("Homepage")
+    )
+    if not isinstance(repository, str) or repository.rstrip("/").casefold() != OFFICIAL_REPOSITORY.casefold():
+        raise ValueError("PyPI metadata does not identify the official SFAA repository.")
+    if not isinstance(payload.get("releases"), dict):
+        raise ValueError("PyPI release metadata is malformed.")
+    return payload
+
+
+def _latest_release(channel: str) -> str:
+    payload = _release_payload()
+    versions = []
+    for candidate, files in payload["releases"].items():
+        if not isinstance(candidate, str) or not isinstance(files, list) or not files:
             continue
-    if not valid:
-        raise ValueError("PyPI returned no compatible release versions.")
-    return max(valid, key=_version_key)
+        try:
+            key = _version_key(candidate)
+        except ValueError:
+            continue
+        if channel == "stable" and key[3] != 3:
+            continue
+        versions.append(candidate)
+    if not versions:
+        raise ValueError(f"PyPI returned no published {channel} SFAA releases.")
+    return max(versions, key=_version_key)
 
 
 def update(*, check_only: bool = False, channel: str = "stable", target_version: str | None = None) -> int:
-    """Check PyPI and optionally upgrade this interpreter's SFAA installation."""
+    """Check PyPI and upgrade only a managed installation in a virtual environment."""
     if channel not in {"stable", "beta"}:
         print("Unsupported update channel.", file=sys.stderr)
         return 2
     current = _installed_version()
     print("Checking for SFAA updates...")
     try:
-        latest = target_version or _latest_release(channel)
         current_key = _version_key(current)
-        latest_key = _version_key(latest)
+        if target_version is not None:
+            target_key = _version_key(target_version)
+            payload = _release_payload()
+            release_files = payload["releases"].get(target_version)
+            if not isinstance(release_files, list) or not release_files:
+                raise ValueError(f"Version {target_version} is not a published SFAA release.")
+            latest = target_version
+            latest_key = target_key
+        else:
+            latest = _latest_release(channel)
+            latest_key = _version_key(latest)
     except (HTTPError, URLError, TimeoutError, OSError, ValueError, json.JSONDecodeError) as exc:
         print(f"Unable to check SFAA updates: {exc}", file=sys.stderr)
         return 1
@@ -97,10 +126,19 @@ def update(*, check_only: bool = False, channel: str = "stable", target_version:
         print("Could not safely identify this installation; refusing to update.", file=sys.stderr)
         return 2
 
+    if sys.prefix == sys.base_prefix:
+        marker = Path(sysconfig.get_path("stdlib")) / "EXTERNALLY-MANAGED"
+        if marker.exists():
+            print("This Python installation is externally managed; use its package manager.", file=sys.stderr)
+        else:
+            print("Automatic updates require the virtual environment where SFAA is installed.", file=sys.stderr)
+        return 2
+
     print("Installing update...")
     command = [
         sys.executable, "-m", "pip", "install", "--upgrade", "--no-input",
-        "--disable-pip-version-check", f"{_PACKAGE}=={latest}",
+        "--disable-pip-version-check", "--index-url", "https://pypi.org/simple",
+        f"{_PACKAGE}=={latest}",
     ]
     try:
         result = subprocess.run(command, check=False)
@@ -108,7 +146,7 @@ def update(*, check_only: bool = False, channel: str = "stable", target_version:
         print(f"Could not start pip: {exc}", file=sys.stderr)
         return 1
     if result.returncode != 0:
-        print("SFAA update failed. Your existing installation was not intentionally removed.", file=sys.stderr)
+        print("SFAA update failed. The package manager reported an error.", file=sys.stderr)
         return result.returncode or 1
     try:
         installed = metadata.version(_PACKAGE)

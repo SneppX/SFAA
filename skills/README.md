@@ -1,6 +1,6 @@
 # AI Skills Library
 
-Browse 161 reusable AI skills for software development, systems engineering, AI and machine learning, cybersecurity, infrastructure, databases, and related technical work.
+Browse 173 reusable AI skills for software development, systems engineering, AI and machine learning, cybersecurity, infrastructure, databases, and related technical work.
 
 Each skill is a focused workflow stored in a `SKILL.md` file. Read the skill before importing it, check the host's supported skill format, and adapt tool instructions to the permissions available in your environment. All current entries are experimental pending task-level evaluation.
 
@@ -255,3 +255,22 @@ Each skill is a focused workflow stored in a `SKILL.md` file. Read the skill bef
 - [Task Prioritization](../skills/productivity/task-prioritization/SKILL.md)
 - [Time Audit Analysis](../skills/productivity/time-audit-analysis/SKILL.md)
 - [Workflow Bottleneck Analysis](../skills/productivity/workflow-bottleneck-analysis/SKILL.md)
+
+
+### Additional cybersecurity skills
+
+- [Web and API Security Testing](../skills/cybersecurity/web-api-security-testing/SKILL.md)
+- [Network Security Assessment](../skills/cybersecurity/network-security-assessment/SKILL.md)
+- [Cloud Security Posture Review](../skills/cybersecurity/cloud-security-posture-review/SKILL.md)
+- [Container and Kubernetes Security](../skills/cybersecurity/container-kubernetes-security/SKILL.md)
+- [Detection Engineering](../skills/cybersecurity/detection-engineering/SKILL.md)
+- [Malware Triage and Analysis](../skills/cybersecurity/malware-triage-analysis/SKILL.md)
+- [Memory Forensics](../skills/cybersecurity/memory-forensics/SKILL.md)
+- [Vulnerability Research and Fuzzing](../skills/cybersecurity/vulnerability-research-fuzzing/SKILL.md)
+
+### Reverse Engineering
+
+- [Binary Static Analysis](../skills/reverse-engineering/binary-static-analysis/SKILL.md)
+- [Dynamic Binary Analysis](../skills/reverse-engineering/dynamic-binary-analysis/SKILL.md)
+- [Firmware Reverse Engineering](../skills/reverse-engineering/firmware-reverse-engineering/SKILL.md)
+- [Protocol Reverse Engineering](../skills/reverse-engineering/protocol-reverse-engineering/SKILL.md)

@@ -1,6 +1,6 @@
 # Specialist AI Agents Library
 
-Browse 164 specialist AI agent definitions for architecture, engineering, AI systems, compilers, cybersecurity, databases, DevOps, networking, operating systems, and more.
+Browse 170 specialist AI agent definitions for architecture, engineering, AI systems, compilers, cybersecurity, databases, DevOps, networking, operating systems, and more.
 
 An agent definition specifies a role, responsibilities, skill dependencies, tool boundaries, and completion expectations. A Markdown definition is not automatically executable in every AI host. All current entries are experimental pending representative task evaluation.
 
@@ -258,3 +258,13 @@ An agent definition specifies a role, responsibilities, skill dependencies, tool
 - [Meeting Outcome Facilitator](../agents/automation/meeting-outcome-facilitator.md)
 - [Structured Notes Curator](../agents/automation/structured-notes-curator.md)
 - [Time Audit Analyst](../agents/automation/time-audit-analyst.md)
+
+
+## Cybersecurity and reverse-engineering additions
+
+- [Malware Analysis Specialist](../agents/cybersecurity/malware-analysis-specialist.md)
+- [Vulnerability Researcher](../agents/cybersecurity/vulnerability-researcher.md)
+- [Detection Engineer](../agents/cybersecurity/detection-engineer.md)
+- [Digital Forensics Investigator](../agents/cybersecurity/digital-forensics-investigator.md)
+- [Reverse Engineering Specialist](../agents/reverse-engineering/reverse-engineering-specialist.md)
+- [Firmware Reverse Engineer](../agents/reverse-engineering/firmware-reverse-engineer.md)

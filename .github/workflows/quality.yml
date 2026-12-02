@@ -31,6 +31,8 @@ jobs:
           cache-dependency-path: pyproject.toml
       - name: Install package and test dependencies
         run: python -m pip install -e ".[dev]"
+      - name: Generate website catalog
+        run: python scripts/build_website_catalog.py --root . --output website/data/catalog.json
       - name: Run validator tests
         run: python -m pytest
       - name: Validate all skills, agents, and compatibility claims
@@ -41,5 +43,9 @@ jobs:
         run: python -m skills_for_all coverage --root .
       - name: Report skill-agent and evaluation coverage
         run: python -m skills_for_all dependencies --root .
-      - name: Compile Python package
-        run: python -m compileall -q skills_for_all
+      - name: Compile Python packages and scripts
+        run: python -m compileall -q skills_for_all sfaa scripts
+      - name: Build wheel and source distribution
+        run: python -m build --sdist --wheel --no-isolation
+      - name: Verify bundled catalog and offline installation
+        run: python scripts/verify_distribution.py

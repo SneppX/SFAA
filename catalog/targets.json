@@ -4,11 +4,11 @@
   "skills": {
     "total": 1000,
     "by_category": {
-      "software-engineering": 90,
-      "systems-programming": 70,
-      "operating-systems": 50,
-      "compiler-engineering": 50,
-      "programming-languages": 50,
+      "software-engineering": 70,
+      "systems-programming": 60,
+      "operating-systems": 40,
+      "compiler-engineering": 40,
+      "programming-languages": 40,
       "artificial-intelligence": 90,
       "machine-learning": 60,
       "cybersecurity": 90,
@@ -23,17 +23,18 @@
       "data-science": 35,
       "research": 30,
       "business": 40,
-      "productivity": 30
+      "productivity": 30,
+      "reverse-engineering": 60
     }
   },
   "agents": {
     "total": 1020,
     "by_family": {
-      "software-engineering": 120,
-      "systems-and-kernel": 80,
-      "compiler-and-language": 70,
+      "software-engineering": 110,
+      "systems-and-kernel": 60,
+      "compiler-and-language": 60,
       "ai-and-ml": 100,
-      "cybersecurity": 120,
+      "cybersecurity": 110,
       "database": 60,
       "cloud-and-infrastructure": 70,
       "devops": 60,
@@ -45,14 +46,15 @@
       "research": 35,
       "business": 40,
       "documentation": 20,
-      "automation": 20
+      "automation": 20,
+      "reverse-engineering": 50
     }
   },
   "policy": "Targets guide coverage and do not justify duplicate or low-quality entries.",
   "current_milestone": {
-    "skills": 161,
-    "agents": 164,
-    "status": "catalog-161-skills-164-agents",
+    "skills": 173,
+    "agents": 170,
+    "status": "catalog-173-skills-170-agents",
     "next_milestone": {
       "skills": 200,
       "agents": 200

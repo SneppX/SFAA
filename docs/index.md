@@ -40,3 +40,6 @@
 - [Public release checklist](public-release-checklist.md)
 
 All entries are experimental unless their metadata and published evaluation evidence explicitly state otherwise.
+
+- [Cybersecurity and reverse engineering](cybersecurity-reverse-engineering.md)
+- [Catalog coverage](catalog-coverage.md)
