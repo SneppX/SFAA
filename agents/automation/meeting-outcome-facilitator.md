@@ -13,7 +13,6 @@ tools:
   allow:
     - repository-read
     - documentation-read
-    - test-runner
   deny:
     - secret-access
     - production-write
