@@ -6,6 +6,7 @@ that two skills or agents are duplicates.
 from __future__ import annotations
 
 import argparse
+import heapq
 import json
 import math
 import re
@@ -81,9 +82,12 @@ def _load_entries(root: Path, kind: str) -> list[dict[str, Any]]:
     return entries
 
 
-def _rank_pairs(entries: list[dict[str, Any]], kind: str, threshold: float, top: int) -> list[dict[str, Any]]:
+def _rank_pairs(
+    entries: list[dict[str, Any]], kind: str, threshold: float, top: int
+) -> tuple[list[dict[str, Any]], int, int]:
+    """Return only the best pairs while counting every pair above threshold."""
     if len(entries) < 2:
-        return []
+        return [], 0, 0
     counters = [_features(entry, kind) for entry in entries]
     document_frequency: Counter[str] = Counter()
     for features in counters:
@@ -96,21 +100,37 @@ def _rank_pairs(entries: list[dict[str, Any]], kind: str, threshold: float, top:
             term: (count / denominator) * (math.log((total + 1) / (document_frequency[term] + 1)) + 1)
             for term, count in features.items()
         })
-    pairs = []
+
+    # Keep a bounded heap instead of materializing O(n^2) pair dictionaries.
+    # Higher similarity wins; lexical ID order breaks ties deterministically.
+    heap: list[tuple[float, tuple[int, ...], dict[str, Any]]] = []
+    review_count = 0
+    pair_count = 0
     for left_index, left in enumerate(entries):
         for right_index in range(left_index + 1, len(entries)):
             right = entries[right_index]
             score = _cosine(vectors[left_index], vectors[right_index])
-            pairs.append({
+            pair_count += 1
+            if score >= threshold:
+                review_count += 1
+            pair = {
                 "left_id": left["id"],
                 "left_path": left["path"],
                 "right_id": right["id"],
                 "right_path": right["path"],
                 "similarity": round(score, 4),
                 "review_required": score >= threshold,
-            })
+            }
+            tie_key = tuple(-ord(char) for char in f"{left['id']}\\0{right['id']}") + (1,)
+            candidate = (score, tie_key, pair)
+            if len(heap) < top:
+                heapq.heappush(heap, candidate)
+            elif candidate[:2] > heap[0][:2]:
+                heapq.heapreplace(heap, candidate)
+
+    pairs = [item[2] for item in heap]
     pairs.sort(key=lambda item: (-item["similarity"], item["left_id"], item["right_id"]))
-    return pairs[:top]
+    return pairs, review_count, pair_count
 
 
 def semantic_overlap_report(root: Path, threshold: float = 0.24, top: int = 30) -> dict[str, Any]:
@@ -122,8 +142,8 @@ def semantic_overlap_report(root: Path, threshold: float = 0.24, top: int = 30) 
     root = root.resolve()
     skills = _load_entries(root, "skill")
     agents = _load_entries(root, "agent")
-    skill_pairs = _rank_pairs(skills, "skill", threshold, top)
-    agent_pairs = _rank_pairs(agents, "agent", threshold, top)
+    skill_pairs, skill_review_count, skill_pair_count = _rank_pairs(skills, "skill", threshold, top)
+    agent_pairs, agent_review_count, agent_pair_count = _rank_pairs(agents, "agent", threshold, top)
     return {
         "method": "tf-idf cosine similarity over filtered unigrams and adjacent bigrams",
         "threshold": threshold,
@@ -132,8 +152,10 @@ def semantic_overlap_report(root: Path, threshold: float = 0.24, top: int = 30) 
         "agents_scanned": len(agents),
         "skill_candidates": skill_pairs,
         "agent_candidates": agent_pairs,
-        "skill_review_queue_count": sum(pair["review_required"] for pair in skill_pairs),
-        "agent_review_queue_count": sum(pair["review_required"] for pair in agent_pairs),
+        "skill_review_queue_count": skill_review_count,
+        "agent_review_queue_count": agent_review_count,
+        "skill_pairs_compared": skill_pair_count,
+        "agent_pairs_compared": agent_pair_count,
     }
 
 

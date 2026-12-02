@@ -82,3 +82,25 @@ def test_semantic_audit_uses_agent_responsibilities_not_shared_boilerplate(tmp_p
     assert report["agent_candidates"][0]["left_id"] == "api-quota-specialist"
     assert report["agent_candidates"][0]["right_id"] == "api-rate-limit-engineer"
     assert report["agent_candidates"][0]["review_required"] is True
+
+
+def test_semantic_audit_bounds_pair_memory_and_counts_full_review_queue(tmp_path: Path) -> None:
+    for name in ("first-skill", "second-skill", "third-skill", "fourth-skill"):
+        _skill(
+            tmp_path,
+            name,
+            "Analyze reproducible workflow reliability and validation evidence.",
+            "Inspect failure modes, verify recovery behavior, and document measurable results.",
+        )
+    report = semantic_overlap_report(tmp_path, threshold=0.01, top=1)
+    assert len(report["skill_candidates"]) == 1
+    assert report["skill_pairs_compared"] == 6
+    assert report["skill_review_queue_count"] == 6
+
+
+def test_semantic_audit_pair_ranking_is_deterministic(tmp_path: Path) -> None:
+    for name in ("alpha-skill", "beta-skill", "gamma-skill"):
+        _skill(tmp_path, name, "Analyze distributed systems reliability.", "Inspect retries, timeouts, and recovery.")
+    first = semantic_overlap_report(tmp_path, threshold=0.0, top=3)
+    second = semantic_overlap_report(tmp_path, threshold=0.0, top=3)
+    assert first["skill_candidates"] == second["skill_candidates"]
