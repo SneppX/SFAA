@@ -2,7 +2,7 @@
   "schema_version": 1,
   "status": "long_term_targets",
   "skills": {
-    "total": 1000,
+    "total": 1060,
     "by_category": {
       "software-engineering": 90,
       "systems-programming": 70,
@@ -23,11 +23,12 @@
       "data-science": 35,
       "research": 30,
       "business": 40,
-      "productivity": 30
+      "productivity": 30,
+      "reverse-engineering": 60
     }
   },
   "agents": {
-    "total": 1020,
+    "total": 1070,
     "by_family": {
       "software-engineering": 120,
       "systems-and-kernel": 80,
@@ -45,14 +46,15 @@
       "research": 35,
       "business": 40,
       "documentation": 20,
-      "automation": 20
+      "automation": 20,
+      "reverse-engineering": 50
     }
   },
   "policy": "Targets guide coverage and do not justify duplicate or low-quality entries.",
   "current_milestone": {
-    "skills": 161,
-    "agents": 164,
-    "status": "catalog-161-skills-164-agents",
+    "skills": 173,
+    "agents": 170,
+    "status": "catalog-173-skills-170-agents",
     "next_milestone": {
       "skills": 200,
       "agents": 200

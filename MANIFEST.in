@@ -1,0 +1,8 @@
+include LICENSE
+include LICENSE-CONTENT
+include README.md
+recursive-include skills *.md
+recursive-include agents *.md
+recursive-include catalog *.json *.md
+recursive-include schemas *.json
+recursive-include evaluations *.json *.md

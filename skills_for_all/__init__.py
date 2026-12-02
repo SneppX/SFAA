@@ -1,3 +1,5 @@
-"""Repository validation utilities for Skills for All AI."""
+"""Backward-compatible repository tooling namespace."""
 
-__version__ = "0.1.0"
+from sfaa import __version__
+
+__all__ = ["__version__"]

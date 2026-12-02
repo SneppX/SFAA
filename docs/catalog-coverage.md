@@ -1,6 +1,6 @@
 # Catalog Coverage Snapshot
 
-Snapshot date: 2026-12-02. The repository contains 161 skills and 164 agents. Percentages measure inventory against long-term allocation targets; they do not measure quality, behavioral capability, compatibility, or stability.
+Snapshot date: 2026-12-02. The repository contains 173 skills and 170 agents. Percentages measure inventory against long-term allocation targets; they do not measure quality, behavioral capability, compatibility, or stability.
 
 ## Skills by category
 
@@ -11,7 +11,8 @@ Snapshot date: 2026-12-02. The repository contains 161 skills and 164 agents. Pe
 | mathematics | 3 | 30 | 10.0% |
 | artificial-intelligence | 10 | 90 | 11.1% |
 | compiler-engineering | 6 | 50 | 12.0% |
-| cybersecurity | 11 | 90 | 12.2% |
+| cybersecurity | 19 | 90 | 21.1% |
+| reverse-engineering | 4 | 60 | 6.7% |
 | business | 5 | 40 | 12.5% |
 | research | 4 | 30 | 13.3% |
 | web-development | 8 | 50 | 16.0% |
@@ -34,7 +35,8 @@ Snapshot date: 2026-12-02. The repository contains 161 skills and 164 agents. Pe
 | qa-and-testing | 2 | 45 | 4.4% |
 | documentation | 1 | 20 | 5.0% |
 | cloud-and-infrastructure | 7 | 70 | 10.0% |
-| cybersecurity | 12 | 120 | 10.0% |
+| cybersecurity | 16 | 120 | 13.3% |
+| reverse-engineering | 2 | 50 | 4.0% |
 | business | 5 | 40 | 12.5% |
 | web | 8 | 60 | 13.3% |
 | compiler-and-language | 10 | 70 | 14.3% |
@@ -55,7 +57,7 @@ Agent family counts are derived using the explicit directory-to-family mapping i
 
 The most underrepresented skill categories are programming languages (4/50), machine learning (6/60), mathematics (3/30), artificial intelligence (10/90), and compiler engineering (6/50). The largest agent gaps are QA/testing (2/45), documentation (1/20), cloud/infrastructure (7/70), cybersecurity (12/120), and business (5/40).
 
-The automation family and productivity skills have grown substantially in the latest 161/164 expansion, so the next additions should not over-index on that area. Prioritize underrepresented categories only when a proposed workflow has a clear independent task boundary, useful deliverables, safe operating constraints, and a representative evaluation case.
+The automation family and productivity skills have grown substantially in the latest 173/170 expansion, so the next additions should not over-index on that area. Prioritize underrepresented categories only when a proposed workflow has a clear independent task boundary, useful deliverables, safe operating constraints, and a representative evaluation case.
 
 ## Keeping this report current
 
