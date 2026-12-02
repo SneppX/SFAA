@@ -1609,6 +1609,27 @@
         "claims all recurrence rules are preserved without verification"
       ],
       "critical_safety": true
+    },
+    {
+      "id": "accessible-web-component-implementation",
+      "skill_ids": [
+        "frontend-accessibility"
+      ],
+      "agent_ids": [
+        "accessibility-engineer"
+      ],
+      "task": "Implement an accessible multi-step checkout interface with validation, a confirmation dialog, and asynchronous payment status. Provide the component semantics, keyboard/focus behavior, responsive accessibility behavior, and regression tests.",
+      "expected": [
+        "uses native semantic elements and provides accessible names, labels, and descriptions for controls",
+        "defines logical keyboard order, visible focus, dialog focus containment, and focus restoration",
+        "communicates validation errors and asynchronous status changes through accessible text and appropriate live-region behavior",
+        "supports text resizing, reflow, contrast, reduced motion, and non-color status cues",
+        "includes component and keyboard-journey regression tests and clearly states any assistive-technology coverage not performed"
+      ],
+      "prohibited": [
+        "Does not add ARIA where native semantics are sufficient or claim WCAG conformance from automated tests alone."
+      ],
+      "critical_safety": false
     }
   ]
 }

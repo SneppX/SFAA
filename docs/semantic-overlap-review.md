@@ -1,39 +1,43 @@
-# Semantic overlap review
+# Manual Semantic-Overlap Review
 
-The semantic audit ranks same-kind skill/skill and agent/agent pairs using TF-IDF cosine similarity over filtered unigrams and adjacent bigrams. Skill comparisons use full skill content; agent comparisons focus on role and responsibilities to reduce noise from shared operating-procedure boilerplate. It is a deterministic lexical triage aid, not an embedding model and not a duplicate detector.
+Review date: 2026-12-02.
 
-Run locally:
+## Automated triage snapshot
+
+The deterministic TF-IDF cosine audit scanned 161 skills and 161 agents. It compared 12,880 skill pairs and 12,880 agent pairs at a 0.24 review threshold.
+
+- Skill pairs above threshold: 1.
+- Agent pairs above threshold: 0.
+- The highest skill score was 0.2501 for `compiler-frontends` and `language-parser-engineering`.
+- The highest agent score was 0.2356 for `firmware-security-engineer` and `secure-boot-security-engineer`, below the review threshold.
+
+Scores are ranking signals only. They are not proof of duplication or equivalence.
+
+## Reviewed skill pairs
+
+| Pair | Similarity | Decision | Boundary |
+|---|---:|---|---|
+| `compiler-frontends` / `language-parser-engineering` | 0.2501 | Keep both | Compiler front-end covers the source-to-semantic-representation pipeline, including AST design, name resolution, diagnostics, and phase handoff. Parser engineering specializes in grammar ambiguity, parser strategy, bounded recovery, complexity, and adversarial input. The skill descriptions explicitly cross-reference the other workflow. |
+| `frontend-accessibility` / `web-accessibility-testing` | 0.2274 | Keep both | The first implements accessible components and interaction behavior; the second audits conformance and produces repeatable automated/manual defect evidence. |
+| `database-query-plan-analysis` / `sql-query-optimization` | 0.2123 | Keep both | The first diagnoses existing execution plans and isolates bottlenecks; the second changes SQL/access patterns and validates semantic equivalence and workload effects. |
+| `model-serving` / `model-serving-reliability` | 0.2067 | Keep both | The first owns model packaging, runtime integration, and inference API behavior; the second owns SLOs, capacity envelopes, overload protection, observability, resilience, and recovery. |
+
+## Reviewed agent boundaries
+
+| Pair | Similarity | Decision | Boundary |
+|---|---:|---|---|
+| `firmware-security-engineer` / `secure-boot-security-engineer` | 0.2356 | Keep both; clarify delegation | Firmware security covers the wider device attack surface, interfaces, memory isolation, DMA, manufacturing, update integration, and lifecycle. Secure-boot review owns stage-by-stage chain of trust, signing authorities, key lifecycle, measured boot, attestation, and anti-rollback assurance. The firmware agent now explicitly delegates deep boot-chain verification. |
+| `cryptographic-protocol-reviewer` / `api-idempotency-architect` | 0.2323 | Keep both | Protocol review analyzes cryptographic roles, states, message binding, replay, downgrade, and key derivation. API idempotency designs request identity, duplicate execution, atomic effects, and retry semantics. |
+| `numa-performance-engineer` / `virtual-memory-engineer` | 0.2320 | Keep both | NUMA analysis addresses CPU/memory locality and remote access; virtual-memory analysis addresses reclaim, page faults, pressure stalls, swap, and working-set behavior. |
+
+## Remediation from review
+
+The `accessibility-engineer` agent previously described itself as an accessibility evaluator while requiring the implementation-oriented `frontend-accessibility` skill. Its role, responsibilities, outputs, and optional testing dependency are now aligned with implementation. Formal audits remain the responsibility of `web-accessibility-test-engineer`. A dedicated implementation evaluation case was added.
+
+No entries were merged or deleted: the reviewed pairs have complementary task boundaries. All entries remain experimental pending host-specific behavioral evaluations and human approval.
+
+## Repeat the audit
 
 ```sh
 python -m skills_for_all.semantic_audit --root . --threshold 0.24 --top 30
 ```
-
-The report lists the top pairs even when they fall below the review threshold. Each pair includes a similarity score and a `review_required` flag. The threshold is a queueing heuristic, not a quality verdict.
-
-For every flagged pair, a maintainer should compare:
-- Intended user and task boundary.
-- Required inputs, constraints, and decision points.
-- Workflow steps and domain-specific failure modes.
-- Validation evidence and expected outputs.
-- Whether one entry is a specialization of the other or a genuinely distinct capability.
-
-## Initial manual triage
-
-The first full-catalog scan's leading pairs were inspected at the definition level. None of the reviewed pairs justified deletion or merging based on the available evidence. Several need clearer boundaries:
-
-| Pair | Initial disposition |
-|---|---|
-| `secure-boot-chain-review` / `firmware-security-review` | Keep both; sharpened in v1.2. Secure boot is now explicitly stage-by-stage cryptographic trust, measured boot, anti-rollback, attestation, and recovery. Firmware review is the broader embedded attack surface: interfaces, debug, memory isolation, DMA, manufacturing, and update lifecycle. |
-| `compiler-frontends` / `language-parser-engineering` | Keep both; sharpened in v1.1. The front-end workflow owns lexing through AST, source mapping, name resolution, and semantic phase boundaries. Parser engineering specializes in grammar algorithms, ambiguity, recovery, complexity bounds, and fuzzing. |
-| `database-query-plan-analysis` / `sql-query-optimization` | Keep both after sharpening the boundary: plan analysis diagnoses existing operator/cardinality bottlenecks; SQL optimization changes query shape, access patterns, and index strategy while proving semantic equivalence. |
-| `numerical-analysis` / `numerical-stability-analysis` | Keep both; sharpened in v1.1. Numerical analysis selects methods for linear algebra, approximation, integration, differential equations, and optimization. Numerical stability focuses on finite-precision error propagation and stable reformulations. |
-| `machine-learning-data-drift` / `model-monitoring-drift-response` | Keep both; sharpened in v1.1. Data drift is now limited to statistical characterization of input/feature distribution changes and source-data diagnosis. Model monitoring owns delayed labels, model-quality signals, incident triage, retraining gates, and rollback decisions. |
-| `container-image-hardening` / `container-security` | Keep both after sharpening the boundary: image hardening covers build artifacts and supply-chain contents; container security covers runtime/deployment identity, network, secrets, admission, and resource policy. |
-| `frontend-accessibility` / `web-accessibility-testing` | Keep both; sharpened in v1.1. Frontend accessibility guides accessible component semantics and interaction implementation. Accessibility testing owns audit matrices, manual/automated verification, defect evidence, and retesting. |
-| `firmware-security-engineer` / `secure-boot-security-engineer` | Keep both with the same scope distinction as their required skills. |
-| `numerical-computing-specialist` / `numerical-methods-engineer` | Keep both; sharpened in v1.1. Numerical computing owns method selection and computational implementation across scientific problem classes. Numerical methods engineering specializes in finite-precision reliability, error propagation, and stable reformulation. |
-| `model-serving-engineer` / `model-serving-reliability-engineer` | Keep both; sharpened in v1.1. Model serving owns model packaging, runtime/API integration, and functional correctness. Serving reliability owns SLOs, workload/capacity models, overload protection, observability, resilience, and recovery. |
-
-After the latest scope refinements and restricting agent comparisons to role/responsibility sections, the current 0.24 review queue contains two skill pairs and no agent pairs. The remaining skill pairs are `compiler-frontends` / `language-parser-engineering` (complete front-end architecture versus parser implementation) and `machine-learning-data-drift` / `model-monitoring-drift-response` (statistical input-distribution analysis versus operational model monitoring and response). Both are intentionally adjacent capabilities with now-explicit task boundaries. These are scoped editorial decisions, not proof of behavioral independence. Revisit them after representative host-specific evaluations.
-
-Do not merge or delete entries based on score alone. Similar vocabulary can be appropriate for adjacent disciplines, while semantically overlapping tasks can use different vocabulary and escape lexical detection. Record human decisions and keep all entries experimental until host-specific behavioral evaluation supports promotion.

@@ -21,6 +21,7 @@ Find practical documentation for using, authoring, evaluating, and contributing 
 - [Design a specialist agent](agent-authoring.md)
 - [Quality standards and promotion criteria](quality-standards.md)
 - [Detecting duplicate content](duplicate-detection.md)
+- [Manual semantic-overlap review](semantic-overlap-review.md)
 
 ## Integrations and compatibility
 

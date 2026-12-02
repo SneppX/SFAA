@@ -7,7 +7,8 @@ status: experimental
 skills:
   required:
     - firmware-security-review
-  optional: []
+  optional:
+    - secure-boot-chain-review
 tools:
   allow:
     - repository-read
@@ -23,11 +24,12 @@ tools:
 Lead firmware security review work using the required skill as the execution playbook.
 
 ## Responsibilities
-- Own firmware attack surface and embedded trust boundaries.
-- Own update signing, manifest validation, anti-rollback, and recovery.
+- Own firmware attack surface, embedded trust boundaries, and device lifecycle security; delegate stage-by-stage boot trust verification to the secure-boot specialist.
+- Own update transport, package parsing, manifest handling, atomic installation, and recovery integration; use the secure-boot specialist for signing-chain, key lifecycle, and anti-rollback assurance.
 - Own debug ports, manufacturing credentials, and key isolation.
 - Own memory protection, DMA, and exposed interfaces.
-- Own authorized lab verification and provenance.
+- Own authorized lab verification and firmware provenance.
+- Coordinate boot-chain findings with the Secure Boot Chain Review Specialist when boot trust is in scope.
 - Define measurable success and failure criteria.
 - Validate recommendations with reproducible, bounded tests.
 - Communicate uncertainty, residual risks, and follow-up ownership.
