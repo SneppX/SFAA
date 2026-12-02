@@ -17,7 +17,8 @@
 - [x] Complete the initial 100/100 catalog milestone with static quality gates.
 - [x] Complete the 110/110 catalog milestone and add ten focused evaluation cases.
 - [x] Complete the 120/120 catalog milestone and add ten focused evaluation cases.
-- [ ] Expand toward 150 skills and 150 agents; prioritize underrepresented categories and distinct real-world workflows.
+- [x] Complete the 150/150 milestone with thirty specialist workflows, matching agents, and thirty focused evaluation cases.
+- [ ] Expand toward 200 skills and 200 agents; prioritize underrepresented categories and distinct real-world workflows.
 - [ ] Expand toward 250, then 500, then 1,000+ skills and 1,000+ agents.
 - [ ] Add semantic-overlap review; exact normalized-body duplicate detection is already available.
 
