@@ -1,0 +1,195 @@
+"""Offline-first public catalog API."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Iterable
+import re
+
+import yaml
+
+
+@dataclass(frozen=True, slots=True)
+class CatalogEntry:
+    """A parsed skill or specialist-agent definition."""
+
+    id: str
+    name: str
+    description: str
+    kind: str
+    category: str
+    path: str
+    content: str
+    metadata: dict[str, Any]
+
+    @property
+    def body(self) -> str:
+        """Return the Markdown body without YAML frontmatter."""
+        parts = self.content.split("---", 2)
+        return parts[2].strip() if len(parts) == 3 else self.content.strip()
+
+
+class CatalogNotFoundError(LookupError):
+    """Raised when a requested skill or agent does not exist."""
+
+
+def _frontmatter(path: Path) -> tuple[dict[str, Any], str]:
+    text = path.read_text(encoding="utf-8")
+    if not text.startswith("---\n"):
+        raise ValueError(f"Missing YAML frontmatter: {path}")
+    parts = text.split("---", 2)
+    if len(parts) != 3:
+        raise ValueError(f"Unterminated YAML frontmatter: {path}")
+    metadata = yaml.safe_load(parts[1])
+    if not isinstance(metadata, dict):
+        raise ValueError(f"Frontmatter must be a mapping: {path}")
+    return metadata, text
+
+
+def _safe_id(value: str) -> str:
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", value):
+        raise ValueError("IDs must use lowercase kebab-case.")
+    return value
+
+
+class _Collection:
+    def __init__(self, sdk: "SFAA", kind: str) -> None:
+        self._sdk = sdk
+        self._kind = kind
+
+    def _entries(self) -> Iterable[CatalogEntry]:
+        base = self._sdk._data_root / ("skills" if self._kind == "skill" else "agents")
+        if not base.is_dir():
+            return
+        pattern = "SKILL.md" if self._kind == "skill" else "*.md"
+        for path in sorted(base.rglob(pattern)):
+            if path.is_symlink() or not path.is_file():
+                continue
+            try:
+                metadata, content = _frontmatter(path)
+                name = metadata.get("name")
+                description = metadata.get("description")
+                if not isinstance(name, str) or not isinstance(description, str):
+                    continue
+                if self._kind == "skill":
+                    stable_id = (metadata.get("metadata") or {}).get("id", name)
+                else:
+                    stable_id = metadata.get("id")
+                if not isinstance(stable_id, str):
+                    continue
+                category = path.parent.parent.name if self._kind == "skill" else path.parent.name
+                relative = path.relative_to(self._sdk._data_root).as_posix()
+                yield CatalogEntry(
+                    id=stable_id,
+                    name=name,
+                    description=description,
+                    kind=self._kind,
+                    category=category,
+                    path=relative,
+                    content=content,
+                    metadata=metadata,
+                )
+            except (OSError, UnicodeError, ValueError, yaml.YAMLError, AttributeError):
+                continue
+
+    def list(self, *, category: str | None = None) -> list[CatalogEntry]:
+        """List entries, optionally filtered by category."""
+        entries = list(self._entries())
+        if category:
+            entries = [entry for entry in entries if entry.category == category]
+        return entries
+
+    def get(self, entry_id: str) -> CatalogEntry:
+        """Retrieve one entry by its stable identifier."""
+        stable_id = _safe_id(entry_id)
+        for entry in self._entries():
+            if entry.id == stable_id:
+                return entry
+        raise CatalogNotFoundError(f"No {self._kind} found with ID {stable_id!r}.")
+
+    def search(self, query: str, *, limit: int = 20, category: str | None = None) -> list[CatalogEntry]:
+        """Search IDs, names, descriptions and Markdown content."""
+        if not isinstance(query, str) or not query.strip():
+            raise ValueError("Search query must not be empty.")
+        if not 1 <= limit <= 200:
+            raise ValueError("limit must be between 1 and 200.")
+        terms = query.casefold().split()
+        matches: list[tuple[int, CatalogEntry]] = []
+        for entry in self._entries():
+            if category and entry.category != category:
+                continue
+            haystack = " ".join((entry.id, entry.name, entry.description, entry.content)).casefold()
+            score = sum(3 if term in entry.name.casefold() else 2 if term in entry.id else 1 for term in terms if term in haystack)
+            if score == len(terms):
+                matches.append((score, entry))
+            elif all(term in haystack for term in terms):
+                matches.append((score, entry))
+        matches.sort(key=lambda item: (-item[0], item[1].id))
+        return [entry for _, entry in matches[:limit]]
+
+
+class SFAA:
+    """Access the bundled SFAA catalog without network access.
+
+    Args:
+        root: Optional repository root or catalog data directory. If omitted,
+            the SDK uses the catalog bundled in its installed distribution.
+    """
+
+    def __init__(self, root: str | Path | None = None) -> None:
+        if root is None:
+            candidate = Path(__file__).resolve().parent / "data"
+            if not (candidate / "skills").is_dir() or not (candidate / "agents").is_dir():
+                source_root = Path(__file__).resolve().parent.parent
+                if (source_root / "skills").is_dir() and (source_root / "agents").is_dir():
+                    candidate = source_root
+        else:
+            candidate = Path(root).expanduser().resolve()
+            if (candidate / "skills").is_dir() and (candidate / "agents").is_dir():
+                pass
+            elif (candidate / "data" / "skills").is_dir():
+                candidate = candidate / "data"
+        if not (candidate / "skills").is_dir() or not (candidate / "agents").is_dir():
+            raise FileNotFoundError(
+                "SFAA catalog data is unavailable. Reinstall the complete sfaa package "
+                "or pass a repository root containing skills/ and agents/."
+            )
+        self._data_root = candidate
+        self.skills = _Collection(self, "skill")
+        self.agents = _Collection(self, "agent")
+
+    def categories(self) -> list[dict[str, str]]:
+        """Return categories declared by the catalog taxonomy."""
+        path = self._data_root / "catalog" / "categories.json"
+        if not path.is_file():
+            return []
+        import json
+
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        return [item for item in payload.get("categories", []) if isinstance(item, dict)]
+
+    def agent_skills(self, agent_id: str) -> dict[str, list[str]]:
+        """Resolve the declared required and optional skill IDs for an agent."""
+        agent = self.agents.get(agent_id)
+        skills = agent.metadata.get("skills") or {}
+        result: dict[str, list[str]] = {}
+        for group in ("required", "optional"):
+            ids = skills.get(group, [])
+            result[group] = [value for value in ids if isinstance(value, str)]
+        return result
+
+    def compose_agent_context(self, agent_id: str, *, include_optional: bool = False) -> str:
+        """Compose an agent definition and its referenced skills as plain text.
+
+        This method retrieves instructions only; it never executes an agent,
+        invokes tools, or grants permissions.
+        """
+        agent = self.agents.get(agent_id)
+        references = self.agent_skills(agent_id)
+        selected = references["required"] + (references["optional"] if include_optional else [])
+        sections = [f"# Agent: {agent.name}\n\n{agent.body}"]
+        for skill_id in selected:
+            skill = self.skills.get(skill_id)
+            sections.append(f"# Required skill: {skill.name}\n\n{skill.body}")
+        return "\n\n---\n\n".join(sections)

@@ -1,3 +1,8 @@
-"""Repository validation utilities for Skills for All AI."""
+"""Legacy repository tooling retained for backward compatibility."""
 
-__version__ = "0.1.0"
+from importlib.metadata import PackageNotFoundError, version
+
+try:
+    __version__ = version("sfaa")
+except PackageNotFoundError:
+    __version__ = "0.2.0"

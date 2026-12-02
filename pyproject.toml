@@ -1,25 +1,50 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "skills-for-all-ai"
+name = "sfaa"
 version = "0.2.0"
-description = "Validation and catalog tooling for the Skills for All AI repository"
+description = "Offline-first Python SDK, CLI, skills catalog, and specialist agents for Skills for All AI"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }
 authors = [{ name = "Skills for All AI contributors" }]
+keywords = ["ai-skills", "ai-agents", "mcp", "cybersecurity", "reverse-engineering", "developer-tools"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development",
+  "Topic :: Security",
+]
 dependencies = ["PyYAML>=6.0"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0", "jsonschema>=4.22"]
+dev = ["pytest>=8.0", "jsonschema>=4.22", "build>=1.2", "twine>=5.1"]
+
+[project.urls]
+Homepage = "https://github.com/ammar49-cyber/Skills-for-all-AI"
+Repository = "https://github.com/ammar49-cyber/Skills-for-all-AI"
+Documentation = "https://github.com/ammar49-cyber/Skills-for-all-AI/tree/main/docs"
+Issues = "https://github.com/ammar49-cyber/Skills-for-all-AI/issues"
 
 [project.scripts]
+sfaa = "sfaa.cli:main"
 skills-for-all = "skills_for_all.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["skills_for_all*"]
+include = ["sfaa*", "skills_for_all*"]
+
+[tool.setuptools]
+include-package-data = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
