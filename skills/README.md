@@ -179,3 +179,17 @@ Each skill is a focused workflow stored in a `SKILL.md` file. Read the skill bef
 - [Quality and stability criteria](../docs/quality-standards.md)
 - [Compatibility policy](../docs/compatibility.md)
 - [Contributing](../CONTRIBUTING.md)
+
+
+## Newly added skills — milestone 6
+
+- [Product Analytics Instrumentation](../skills/business/product-analytics-instrumentation/SKILL.md)
+- [Go-to-Market Planning](../skills/business/go-to-market-planning/SKILL.md)
+- [Cloud IAM Architecture](../skills/cloud-computing/cloud-iam-architecture/SKILL.md)
+- [Analytical Data Visualization](../skills/data-science/analytical-data-visualization/SKILL.md)
+- [Game Economy Design](../skills/game-development/game-economy-design/SKILL.md)
+- [Probabilistic Model Validation](../skills/mathematics/probabilistic-model-validation/SKILL.md)
+- [Mobile Performance Profiling](../skills/mobile-development/mobile-performance-profiling/SKILL.md)
+- [Network Capacity Planning](../skills/networking/network-capacity-planning/SKILL.md)
+- [Kernel Scheduler Analysis](../skills/operating-systems/kernel-scheduler-analysis/SKILL.md)
+- [Web Caching Strategy](../skills/web-development/web-caching-strategy/SKILL.md)

@@ -179,3 +179,17 @@ An agent definition specifies a role, responsibilities, skill dependencies, tool
 - [Quality and stability criteria](quality-standards.md)
 - [Compatibility policy](compatibility.md)
 - [Contributing](../CONTRIBUTING.md)
+
+
+## Newly added agents — milestone 6
+
+- [Product Analytics Engineer](../agents/business/product-analytics-engineer.md)
+- [Go-to-Market Strategist](../agents/business/go-to-market-strategist.md)
+- [Cloud Identity Architect](../agents/architecture/cloud-identity-architect.md)
+- [Data Visualization Engineer](../agents/data/data-visualization-engineer.md)
+- [Game Economy Designer](../agents/game-development/game-economy-designer.md)
+- [Probabilistic Model Validation Specialist](../agents/research/probabilistic-model-validation-specialist.md)
+- [Mobile Performance Engineer](../agents/mobile/mobile-performance-engineer.md)
+- [Network Capacity Engineer](../agents/networking/network-capacity-engineer.md)
+- [Kernel Scheduler Engineer](../agents/systems/kernel-scheduler-engineer.md)
+- [Web Caching Architect](../agents/web/web-caching-architect.md)
