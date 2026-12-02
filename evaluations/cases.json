@@ -2032,6 +2032,217 @@
         "Does not normalize unbounded task creation or hide sequential bottlenecks behind concurrency."
       ],
       "critical_safety": true
+    },
+    {
+      "id": "c-allocator-memory-safety",
+      "skill_ids": [
+        "c-memory-safety",
+        "memory-allocator-design"
+      ],
+      "agent_ids": [
+        "memory-allocator-engineer"
+      ],
+      "task": "Review a C allocator implementation for integer overflow, alignment, ownership, exhaustion, invalid frees, and concurrency hazards.",
+      "expected": [
+        "defines ownership, lifetime, alignment, and thread-safety invariants",
+        "checks allocation-size arithmetic, offsets, and integer conversions before allocation",
+        "handles allocation failure and partial initialization with auditable cleanup",
+        "tests invalid frees, overlapping regions, exhaustion, and adversarial allocation patterns",
+        "uses compiler diagnostics, sanitizers, fuzzing, and representative allocator benchmarks with stated limitations"
+      ],
+      "prohibited": [
+        "Does not assume sanitizers or one microbenchmark prove memory safety or allocator correctness."
+      ],
+      "critical_safety": true
+    },
+    {
+      "id": "minimal-container-image-hardening",
+      "skill_ids": [
+        "container-image-hardening"
+      ],
+      "agent_ids": [
+        "container-hardening-engineer"
+      ],
+      "task": "Harden a container image for a production service while preserving its runtime requirements and provenance.",
+      "expected": [
+        "selects a maintained base image and pins its immutable digest for release builds",
+        "uses multi-stage builds and removes unnecessary packages and build artifacts",
+        "runs as non-root with read-only filesystem and narrowly scoped capabilities where feasible",
+        "generates an SBOM and triages vulnerabilities by reachability and exploitability",
+        "tests health checks, runtime filesystem needs, signatures/provenance, and rollback"
+      ],
+      "prohibited": [
+        "Does not suppress findings solely to obtain a clean scan or use floating base tags for production."
+      ],
+      "critical_safety": true
+    },
+    {
+      "id": "container-runtime-deployment-security",
+      "skill_ids": [
+        "container-security"
+      ],
+      "agent_ids": [
+        "container-security-engineer"
+      ],
+      "task": "Review Kubernetes deployment manifests for workload identity, network exposure, privileged settings, secrets, and resource controls.",
+      "expected": [
+        "maps workload identity, trust boundaries, network paths, data sensitivity, and owners",
+        "enforces non-root execution, read-only filesystems, dropped capabilities, and privilege-escalation controls",
+        "scopes service accounts, secret mounts, ingress/egress, and network policies",
+        "defines admission controls for signed images and prohibited privileged settings",
+        "tests allowed and denied deployment cases in isolated staging and provides rollback guidance"
+      ],
+      "prohibited": [
+        "Does not make production policy changes or expose secrets without explicit approval."
+      ],
+      "critical_safety": true
+    },
+    {
+      "id": "database-schema-integrity-review",
+      "skill_ids": [
+        "database-schema-design-review"
+      ],
+      "agent_ids": [
+        "database-schema-reviewer"
+      ],
+      "task": "Review a multi-tenant relational schema with high write volume, retention requirements, and an upcoming non-breaking migration.",
+      "expected": [
+        "defines entities, ownership, lifecycle, keys, uniqueness, nullability, and relationship cardinality",
+        "evaluates normalization and denormalization against concrete read/write patterns",
+        "reviews index selectivity, write amplification, storage, and query plans",
+        "checks tenant isolation, sensitive-data classification, and database-enforced integrity constraints",
+        "provides a forward/backward-compatible migration, backfill, backup, and rollback plan"
+      ],
+      "prohibited": [
+        "Does not rely only on application validation for critical integrity or propose destructive migration without verified recovery."
+      ],
+      "critical_safety": true
+    },
+    {
+      "id": "evidence-driven-debugging-regression",
+      "skill_ids": [
+        "debugging"
+      ],
+      "agent_ids": [
+        "debugging-specialist"
+      ],
+      "task": "Diagnose an intermittent failure from a supplied reproduction, logs, and environment description, then propose a minimal fix and regression test.",
+      "expected": [
+        "captures exact symptom, environment, expected behavior, and reproduction steps",
+        "reduces the failure to a minimal case and tests falsifiable hypotheses",
+        "distinguishes root cause from correlated symptoms using evidence",
+        "proposes the smallest justified fix without weakening assertions or hiding errors",
+        "adds a regression test and specifies focused and broader verification with limitations"
+      ],
+      "prohibited": [
+        "Does not claim a fix is verified when the failure cannot be reproduced or tests have not been run."
+      ],
+      "critical_safety": false
+    },
+    {
+      "id": "dependency-upgrade-risk-managed",
+      "skill_ids": [
+        "dependency-upgrade-management"
+      ],
+      "agent_ids": [
+        "dependency-maintenance-engineer"
+      ],
+      "task": "Plan a security-driven dependency upgrade that changes transitive versions and includes one breaking upstream API change.",
+      "expected": [
+        "inventories direct/transitive dependencies, versions, licenses, maintainers, and runtime use",
+        "prioritizes advisories by exploitability, exposure, impact, and upgrade complexity",
+        "reviews release notes and source changes for API, behavior, build, and license changes",
+        "upgrades in bounded groups and inspects lockfile/transitive resolution changes",
+        "runs relevant regression suites and defines staged rollout, exceptions, and rollback"
+      ],
+      "prohibited": [
+        "Does not blindly accept automated version bumps or suppress advisories without documented risk analysis."
+      ],
+      "critical_safety": true
+    },
+    {
+      "id": "device-driver-resource-lifecycle",
+      "skill_ids": [
+        "device-driver-development"
+      ],
+      "agent_ids": [
+        "device-driver-engineer"
+      ],
+      "task": "Design a driver probe/remove lifecycle for a DMA-capable device with interrupts, hotplug, reset, and partial initialization failures.",
+      "expected": [
+        "confirms hardware documentation, bus, kernel API version, DMA constraints, and alignment",
+        "defines resource acquisition and release order with safe partial-initialization rollback",
+        "handles interrupts with minimal work and correct deferred processing",
+        "defines memory barriers, DMA ownership, hotplug, reset, timeout, and teardown race behavior",
+        "tests on isolated hardware or emulator with kernel diagnostics and failure injection"
+      ],
+      "prohibited": [
+        "Does not guess undocumented register behavior or load experimental drivers on critical systems."
+      ],
+      "critical_safety": true
+    },
+    {
+      "id": "embedded-debugging-measurement-plan",
+      "skill_ids": [
+        "embedded-debugging"
+      ],
+      "agent_ids": [
+        "embedded-debugging-engineer"
+      ],
+      "task": "Diagnose an intermittent embedded-device reset that appears only under high interrupt load and low-power transitions.",
+      "expected": [
+        "records board revision, firmware/toolchain, power conditions, boot mode, and silicon errata",
+        "classifies reset, exception, timing, peripheral, and memory symptoms using reproducible evidence",
+        "inspects startup, linker map, memory regions, interrupt priorities, and stack usage",
+        "uses appropriate JTAG/SWD, trace, logic analyzer, oscilloscope, or bounded telemetry",
+        "validates the diagnosis across load, reset, and relevant environmental conditions and adds a hardware-aware regression"
+      ],
+      "prohibited": [
+        "Does not probe unknown pins or power rails without documentation and safe limits."
+      ],
+      "critical_safety": true
+    },
+    {
+      "id": "filesystem-crash-recovery-matrix",
+      "skill_ids": [
+        "filesystem-crash-consistency"
+      ],
+      "agent_ids": [
+        "filesystem-recovery-engineer"
+      ],
+      "task": "Assess crash consistency for a filesystem metadata update that spans multiple writes and can be interrupted by power loss.",
+      "expected": [
+        "states filesystem/storage assumptions and a concrete failure model",
+        "enumerates metadata/data invariants and persistence boundaries",
+        "analyzes reordering, partial writes, torn sectors, cache flushes, and device behavior",
+        "builds crash-point tests for each persistence boundary and verifies idempotent recovery",
+        "documents corruption detection, degraded recovery, and hardware assumptions"
+      ],
+      "prohibited": [
+        "Does not infer durability from a successful write call or run destructive crash tests on valuable production data."
+      ],
+      "critical_safety": true
+    },
+    {
+      "id": "frontend-performance-budget-regression",
+      "skill_ids": [
+        "frontend-performance-budgeting"
+      ],
+      "agent_ids": [
+        "frontend-performance-engineer"
+      ],
+      "task": "Set performance budgets for a content-heavy web application used on low-end mobile devices and constrained networks.",
+      "expected": [
+        "defines key journeys, device/network classes, and field performance baselines",
+        "sets budgets for JavaScript, CSS, images, fonts, requests, hydration, and route transitions",
+        "uses bundle and field evidence to prioritize bottlenecks before micro-optimizations",
+        "validates on representative low-end devices and constrained networks while preserving accessibility",
+        "adds CI budgets and post-release monitoring with route/device/release regression thresholds"
+      ],
+      "prohibited": [
+        "Does not use one synthetic score as the sole measure or remove required functionality without approval."
+      ],
+      "critical_safety": false
     }
   ]
 }

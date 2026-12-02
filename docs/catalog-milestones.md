@@ -2,7 +2,7 @@
 
 ## Current milestone
 
-The repository contains 161 reusable skill definitions and 164 specialist agent definitions. The latest quality pass added three focused automation specialists for previously unlinked productivity skills. The evaluation suite contains 97 representative task cases. All catalog entries remain experimental until representative host-specific behavioral evaluations and human review justify promotion.
+The repository contains 161 reusable skill definitions and 164 specialist agent definitions. The latest quality pass added three focused automation specialists for previously unlinked productivity skills. The evaluation suite contains 107 representative task cases. All catalog entries remain experimental until representative host-specific behavioral evaluations and human review justify promotion.
 
 ## Milestone history
 
@@ -16,6 +16,7 @@ The repository contains 161 reusable skill definitions and 164 specialist agent 
 | Dependency completion | 161 | 164 | 80 |
 | Evaluation expansion | 161 | 164 | 86 |
 | Domain coverage expansion | 161 | 164 | 97 |
+| Systems and delivery evaluation pass | 161 | 164 | 107 |
 
 ## Quality policy
 
