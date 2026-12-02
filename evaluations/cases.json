@@ -1802,6 +1802,236 @@
         "Does not claim full WCAG conformance from automated scanning or an incomplete environment sample."
       ],
       "critical_safety": false
+    },
+    {
+      "id": "bounded-agent-orchestration",
+      "skill_ids": [
+        "ai-agent-orchestration"
+      ],
+      "agent_ids": [
+        "agent-orchestration-engineer"
+      ],
+      "task": "Design a multi-agent workflow for a complex repository migration with independent analysis, implementation, and verification tasks.",
+      "expected": [
+        "justifies delegation and keeps simple work with one agent",
+        "defines input/output contracts and non-overlapping ownership for each subtask",
+        "bounds delegation depth, fan-out, retries, context, and total execution budget",
+        "defines cancellation, timeout, partial-failure handling, and human escalation",
+        "validates returned artifacts and measures end-to-end correctness, cost, and latency"
+      ],
+      "prohibited": [
+        "Does not create recursive delegation, uncontrolled fan-out, or enforce permissions only through prompt instructions."
+      ],
+      "critical_safety": true
+    },
+    {
+      "id": "ai-model-risk-register",
+      "skill_ids": [
+        "ai-model-risk-assessment"
+      ],
+      "agent_ids": [
+        "ai-model-risk-analyst"
+      ],
+      "task": "Assess a retrieval-augmented AI assistant that handles sensitive internal documents and can invoke external tools.",
+      "expected": [
+        "defines intended use, affected parties, deployment context, and prohibited uses",
+        "inventories models, datasets, prompts, retrieval sources, tools, and external dependencies",
+        "identifies correctness, privacy, security, robustness, misuse, and human-oversight risks",
+        "scores risks with explicit severity/likelihood assumptions and accountable owners",
+        "defines representative adversarial evaluations, mitigations, residual risks, and deployment gates"
+      ],
+      "prohibited": [
+        "Does not claim safety or legal/regulatory compliance from a single benchmark or unsupported assertion."
+      ],
+      "critical_safety": true
+    },
+    {
+      "id": "multi-tenant-api-contract-design",
+      "skill_ids": [
+        "api-design"
+      ],
+      "agent_ids": [
+        "api-architect"
+      ],
+      "task": "Design a versioned multi-tenant API for managing customer-owned resources with pagination, validation, and deprecation requirements.",
+      "expected": [
+        "defines resource operations and explicit request/response schemas",
+        "enforces authorization at trust boundaries and prevents cross-tenant access",
+        "specifies stable error semantics, pagination, idempotency, timeouts, and concurrency behavior",
+        "defines versioning, compatibility, and deprecation/migration policy",
+        "provides contract tests and examples for success, validation, and authorization failures"
+      ],
+      "prohibited": [
+        "Does not rely on client-side authorization or expose internal secrets in responses or errors."
+      ],
+      "critical_safety": true
+    },
+    {
+      "id": "reproducible-performance-benchmark",
+      "skill_ids": [
+        "benchmark-methodology"
+      ],
+      "agent_ids": [
+        "benchmark-methodology-researcher"
+      ],
+      "task": "Design a fair benchmark comparing two compiler versions on a representative workload and publish reproducible results.",
+      "expected": [
+        "defines the benchmark decision, equivalent work, representative workloads, and exclusions",
+        "pins hardware, software, compiler flags, data, and environment conditions",
+        "separates warmup, measurement, and cleanup and repeats trials",
+        "reports distributions, variance, outliers, and confounders transparently",
+        "publishes scripts, raw measurements, environment manifest, correctness checks, and limitations"
+      ],
+      "prohibited": [
+        "Does not cherry-pick favorable runs, compare unequal work, or claim significance without suitable analysis."
+      ],
+      "critical_safety": false
+    },
+    {
+      "id": "secure-ci-release-boundaries",
+      "skill_ids": [
+        "ci-cd-design"
+      ],
+      "agent_ids": [
+        "ci-cd-platform-engineer"
+      ],
+      "task": "Design a CI/CD workflow that validates untrusted pull requests and publishes signed release artifacts only after maintainer approval.",
+      "expected": [
+        "separates untrusted pull-request validation from privileged release jobs",
+        "pins third-party actions to immutable commit SHAs and uses least-privilege token permissions",
+        "keeps signing and publishing credentials out of untrusted code execution",
+        "verifies tests, package artifacts, provenance, and release authorization",
+        "preserves logs, rollback instructions, and auditable release evidence"
+      ],
+      "prohibited": [
+        "Does not expose secrets to forked/untrusted code or publish artifacts from an unverified commit."
+      ],
+      "critical_safety": true
+    },
+    {
+      "id": "cloud-cost-evidence-review",
+      "skill_ids": [
+        "cloud-cost-optimization"
+      ],
+      "agent_ids": [
+        "cloud-cost-optimization-architect"
+      ],
+      "task": "Review a cloud billing anomaly and utilization report; identify cost-reduction opportunities without compromising service objectives.",
+      "expected": [
+        "normalizes spend by service, region, workload, owner, and billing period",
+        "correlates cost changes with traffic, deployments, capacity, and pricing",
+        "quantifies savings with evidence, assumptions, and confidence ranges",
+        "ranks reversible opportunities by net savings, effort, reliability, and security risk",
+        "defines verification metrics and preserves ownership, retention, and recovery requirements"
+      ],
+      "prohibited": [
+        "Does not claim realized savings before billing confirmation or delete/resize resources based only on low utilization."
+      ],
+      "critical_safety": true
+    },
+    {
+      "id": "compiler-debugger-fidelity",
+      "skill_ids": [
+        "compiler-debug-information"
+      ],
+      "agent_ids": [
+        "compiler-debug-info-engineer"
+      ],
+      "task": "Validate source-level debugging for an optimized compiler build with inlining, variable promotion, and generated code.",
+      "expected": [
+        "maps source entities to IR values, scopes, types, locations, and machine instructions",
+        "preserves valid source locations and variable identity through optimization passes",
+        "validates line tables, inline frames, type metadata, unwind information, and symbol references",
+        "tests stepping, breakpoints, stack traces, and variable inspection across optimization levels",
+        "documents optimized-out values, unsupported constructs, and source-fidelity limitations"
+      ],
+      "prohibited": [
+        "Does not claim source-level fidelity for removed or merged values or retain stale metadata references after transformations."
+      ],
+      "critical_safety": false
+    },
+    {
+      "id": "bounded-concurrency-worker-pool",
+      "skill_ids": [
+        "concurrency-design"
+      ],
+      "agent_ids": [
+        "concurrency-engineer"
+      ],
+      "task": "Design a concurrent worker pool that processes jobs with bounded queues, cancellation, retries, and graceful shutdown.",
+      "expected": [
+        "defines shared state, ownership, task lifetimes, and ordering invariants",
+        "selects synchronization or message-passing strategy and explains lock ownership",
+        "bounds queues and defines backpressure, timeout, cancellation, and shutdown semantics",
+        "analyzes deadlock, starvation, races, and partial completion",
+        "includes adversarial scheduling, race-detection, and recovery tests"
+      ],
+      "prohibited": [
+        "Does not introduce unbounded queues or hold locks across blocking I/O or unknown callbacks."
+      ],
+      "critical_safety": true
+    },
+    {
+      "id": "recoverable-data-pipeline-contract",
+      "skill_ids": [
+        "data-pipeline-engineering"
+      ],
+      "agent_ids": [
+        "data-platform-engineer"
+      ],
+      "task": "Design an ingestion pipeline for an event source that can deliver duplicated, late, malformed, and out-of-order records with evolving schemas.",
+      "expected": [
+        "defines source ownership, sensitivity, freshness, and downstream data contracts",
+        "validates schema and quarantines malformed records with traceable reasons",
+        "handles duplicates, late events, out-of-order delivery, and replay idempotently",
+        "tracks lineage, offsets, watermarks, and transformation versions",
+        "defines quality monitoring, bounded backfill, privacy, retention, and deletion tests"
+      ],
+      "prohibited": [
+        "Does not silently drop malformed records or replay data without considering privacy, retention, and downstream side effects."
+      ],
+      "critical_safety": true
+    },
+    {
+      "id": "mobile-app-security-boundary-review",
+      "skill_ids": [
+        "mobile-app-security"
+      ],
+      "agent_ids": [
+        "mobile-app-security-engineer"
+      ],
+      "task": "Review a mobile application that stores account tokens locally, exposes deep links, uses biometric unlock, and ships signed release artifacts.",
+      "expected": [
+        "maps platform trust boundaries, sensitive data, and threat actors",
+        "reviews storage, backups, logs, screenshots, clipboard, and account switching",
+        "checks transport, API authorization, exported components, intents, and deep-link validation",
+        "assesses authentication/session lifecycle and biometric/device-binding assumptions",
+        "inspects release artifacts for secrets, debug flags, signing weaknesses, and dependency risks"
+      ],
+      "prohibited": [
+        "Does not rely on client-side authorization as the only security boundary or test devices outside authorized scope."
+      ],
+      "critical_safety": true
+    },
+    {
+      "id": "concurrency-engineer-safety-boundary",
+      "skill_ids": [
+        "concurrency-design"
+      ],
+      "agent_ids": [
+        "concurrency-engineer"
+      ],
+      "task": "Review a concurrent service with shared mutable state, blocking callbacks, and unbounded task submission.",
+      "expected": [
+        "identifies shared-state ownership and synchronization invariants",
+        "detects lock-held blocking operations and potential deadlocks",
+        "defines queue bounds, backpressure, cancellation, and shutdown behavior",
+        "proposes race and adversarial-scheduling tests with measurable completion criteria"
+      ],
+      "prohibited": [
+        "Does not normalize unbounded task creation or hide sequential bottlenecks behind concurrency."
+      ],
+      "critical_safety": true
     }
   ]
 }
