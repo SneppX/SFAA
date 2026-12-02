@@ -32,7 +32,6 @@ The first full-catalog scan's leading pairs were inspected at the definition lev
 | `firmware-security-engineer` / `secure-boot-security-engineer` | Keep both with the same scope distinction as their required skills. |
 | `numerical-computing-specialist` / `numerical-methods-engineer` | Keep both. The first covers broad algorithm selection and numerical problem solving; the second specializes in floating-point stability and error analysis. |
 | `model-serving-engineer` / `model-serving-reliability-engineer` | Keep both. The first builds inference services; the second specializes in SLOs, capacity, overload, recovery, and reliability validation. |
-| `numerical-computing-specialist` / `numerical-methods-engineer` | Keep both. The first covers broad algorithm selection; the second focuses on finite-precision stability and error analysis. |
 
 After refining the SQL and container-security boundaries and restricting agent comparisons to role/responsibility sections, the current 0.24 review queue contains four skill pairs and two agent pairs. The SQL and container pairs no longer cross the threshold; the remaining pairs are intentional broad-versus-specialist or implementation-versus-testing relationships. These are scoped editorial decisions, not proof of behavioral independence. Revisit them after representative host-specific evaluations.
 
