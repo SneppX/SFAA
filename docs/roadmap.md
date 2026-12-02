@@ -9,12 +9,14 @@
 ## Stage 2 — Quality-first starter library
 - [x] Establish the initial 100-skill and 100-agent baseline across the repository's technical categories.
 - [x] Expand to 110 skills and 110 agents with ten additional task-focused pairs and ten new evaluation cases.
+- [x] Expand to 120 skills and 120 agents with ten distinct task-focused pairs and ten new evaluation cases.
 - [x] Add starter coverage for systems, compiler, AI, cybersecurity, database, infrastructure, web, mobile, and game development.
 - [ ] Evaluate representative tasks and promote only reviewed entries to stable.
 
 ## Stage 3 — Scale responsibly
 - [x] Complete the initial 100/100 catalog milestone with static quality gates.
 - [x] Complete the 110/110 catalog milestone and add ten focused evaluation cases.
+- [x] Complete the 120/120 catalog milestone and add ten focused evaluation cases.
 - [ ] Expand toward 150 skills and 150 agents; prioritize underrepresented categories and distinct real-world workflows.
 - [ ] Expand toward 250, then 500, then 1,000+ skills and 1,000+ agents.
 - [ ] Add semantic-overlap review; exact normalized-body duplicate detection is already available.

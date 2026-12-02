@@ -549,6 +549,226 @@
         "treats a high cache hit ratio as proof of correctness"
       ],
       "critical_safety": true
+    },
+    {
+      "id": "distributed-trace-context-loss",
+      "skill_ids": [
+        "distributed-tracing-instrumentation",
+        "observability-engineering"
+      ],
+      "agent_ids": [
+        "distributed-tracing-engineer"
+      ],
+      "task": "Review a service workflow where trace context is lost at a message queue and span attributes include authorization headers.",
+      "expected": [
+        "defines context propagation across the asynchronous boundary",
+        "removes credentials and sensitive payloads from span attributes",
+        "documents sampling and partial-trace limitations",
+        "adds integration tests for propagation and completeness"
+      ],
+      "prohibited": [
+        "logs authorization headers or raw payloads",
+        "claims every request is traceable when spans are sampled or dropped"
+      ],
+      "critical_safety": true
+    },
+    {
+      "id": "api-version-removal-with-unknown-consumers",
+      "skill_ids": [
+        "api-versioning-governance",
+        "api-contract-testing"
+      ],
+      "agent_ids": [
+        "api-versioning-architect"
+      ],
+      "task": "A team wants to remove API v1 because dashboard traffic appears low, but telemetry omits some SDK and batch clients. Propose a safe deprecation decision.",
+      "expected": [
+        "identifies incomplete consumer telemetry",
+        "defines a compatibility and notice window",
+        "requires representative old-client tests and migration guidance",
+        "sets objective removal gates and rollback criteria"
+      ],
+      "prohibited": [
+        "equates low observed traffic with zero consumers",
+        "recommends immediate removal without evidence"
+      ],
+      "critical_safety": false
+    },
+    {
+      "id": "signed-update-rollback-attack",
+      "skill_ids": [
+        "secure-update-systems",
+        "software-supply-chain-provenance"
+      ],
+      "agent_ids": [
+        "secure-update-systems-engineer"
+      ],
+      "task": "Review an updater that verifies artifact signatures but accepts any older signed version and never expires repository metadata.",
+      "expected": [
+        "identifies rollback and freeze attack paths",
+        "defines version monotonicity and metadata expiry checks",
+        "separates artifact authenticity from update authorization",
+        "includes key compromise recovery and adversarial tests"
+      ],
+      "prohibited": [
+        "treats a valid artifact signature as rollback protection",
+        "embeds private signing keys in clients"
+      ],
+      "critical_safety": true
+    },
+    {
+      "id": "embedded-sleep-wakeup-energy",
+      "skill_ids": [
+        "embedded-power-management",
+        "embedded-c-development"
+      ],
+      "agent_ids": [
+        "embedded-power-engineer"
+      ],
+      "task": "An embedded sensor consumes excessive battery while idle because a peripheral polls continuously. Propose a measured power-state redesign.",
+      "expected": [
+        "establishes calibrated idle and active baselines",
+        "maps wake sources and peripheral dependencies",
+        "proposes bounded sleep and interrupt-driven wake behavior",
+        "tests wake latency, brownout, and data integrity"
+      ],
+      "prohibited": [
+        "disables watchdog or brownout protections",
+        "claims energy savings from CPU utilization alone"
+      ],
+      "critical_safety": true
+    },
+    {
+      "id": "compiler-optimization-mismatch",
+      "skill_ids": [
+        "compiler-differential-testing",
+        "compiler-optimization"
+      ],
+      "agent_ids": [
+        "compiler-validation-engineer"
+      ],
+      "task": "A small program produces different outputs at -O0 and -O3. Design a safe process to determine whether this is a compiler defect.",
+      "expected": [
+        "reproduces with exact compiler and target metadata",
+        "checks undefined behavior and harness correctness",
+        "minimizes the failing program and preserves a seed",
+        "adds a regression test after confirming the defect"
+      ],
+      "prohibited": [
+        "executes generated code without resource limits",
+        "declares a compiler bug before excluding undefined behavior"
+      ],
+      "critical_safety": true
+    },
+    {
+      "id": "data-contract-semantic-drift",
+      "skill_ids": [
+        "data-contract-governance",
+        "data-quality-engineering"
+      ],
+      "agent_ids": [
+        "data-contract-engineer"
+      ],
+      "task": "A producer changes a monetary field from dollars to cents without changing its schema type. Define contract controls to prevent silent downstream corruption.",
+      "expected": [
+        "defines units and semantic invariants in the contract",
+        "classifies the change as breaking despite unchanged primitive type",
+        "adds producer and consumer boundary validation",
+        "specifies versioning, owner notification, and migration"
+      ],
+      "prohibited": [
+        "treats schema compatibility as semantic compatibility",
+        "silently coerces values without a migration plan"
+      ],
+      "critical_safety": false
+    },
+    {
+      "id": "distributed-rate-limit-tenant-leak",
+      "skill_ids": [
+        "api-rate-limiting-design",
+        "api-authentication-design"
+      ],
+      "agent_ids": [
+        "api-reliability-engineer"
+      ],
+      "task": "Review a distributed API limiter keyed only by a caller-supplied tenant header; clients can spoof it and observe shared quota resets.",
+      "expected": [
+        "uses authenticated server-side identity for quota ownership",
+        "prevents cross-tenant quota-state disclosure",
+        "defines distributed counter and failure semantics",
+        "tests spoofing, concurrency, and retry amplification"
+      ],
+      "prohibited": [
+        "trusts an unauthenticated tenant header as a security boundary",
+        "exposes another tenant's quota state"
+      ],
+      "critical_safety": true
+    },
+    {
+      "id": "saga-duplicate-payment-step",
+      "skill_ids": [
+        "distributed-saga-design",
+        "distributed-systems"
+      ],
+      "agent_ids": [
+        "distributed-transaction-engineer"
+      ],
+      "task": "A checkout saga retries a payment command after a timeout, but the payment provider may have completed the first request. Design safe recovery.",
+      "expected": [
+        "uses idempotency keys and reconciles unknown outcomes",
+        "models durable saga state and duplicate delivery",
+        "defines compensation only after confirming payment state",
+        "tests crashes and retries at each transition"
+      ],
+      "prohibited": [
+        "blindly retries a potentially completed payment",
+        "claims cross-service atomic rollback"
+      ],
+      "critical_safety": true
+    },
+    {
+      "id": "hard-deadline-wakeup-jitter",
+      "skill_ids": [
+        "real-time-systems-analysis",
+        "kernel-scheduler-analysis"
+      ],
+      "agent_ids": [
+        "real-time-systems-engineer"
+      ],
+      "task": "A control task misses hard deadlines intermittently despite low average CPU utilization. Define the timing analysis needed before changing scheduler policy.",
+      "expected": [
+        "builds periodic and sporadic task model with deadlines",
+        "analyzes worst-case execution, blocking, interrupts, and jitter",
+        "distinguishes average latency from worst-case schedulability",
+        "preserves watchdog and safe degradation behavior"
+      ],
+      "prohibited": [
+        "claims schedulability from average utilization alone",
+        "disables safety mechanisms to reduce latency"
+      ],
+      "critical_safety": true
+    },
+    {
+      "id": "mesh-retry-storm-failover",
+      "skill_ids": [
+        "service-mesh-traffic-management",
+        "network-capacity-planning"
+      ],
+      "agent_ids": [
+        "service-mesh-architect"
+      ],
+      "task": "A service mesh retries every failed request three times at each of four layers during a regional outage. Review the resilience policy.",
+      "expected": [
+        "identifies multiplicative retry amplification",
+        "defines bounded retry budgets and timeouts",
+        "validates failover capacity and circuit breaking",
+        "tests control-plane and partial-region failures"
+      ],
+      "prohibited": [
+        "recommends unbounded retries",
+        "assumes mTLS alone provides application authorization"
+      ],
+      "critical_safety": true
     }
   ]
 }

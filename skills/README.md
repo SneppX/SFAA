@@ -1,6 +1,6 @@
 # AI Skills Library
 
-Browse 100 reusable AI skills for software development, systems engineering, AI and machine learning, cybersecurity, infrastructure, databases, and related technical work.
+Browse 120 reusable AI skills for software development, systems engineering, AI and machine learning, cybersecurity, infrastructure, databases, and related technical work.
 
 Each skill is a focused workflow stored in a `SKILL.md` file. Read the skill before importing it, check the host's supported skill format, and adapt tool instructions to the permissions available in your environment. All current entries are experimental pending task-level evaluation.
 
@@ -193,3 +193,17 @@ Each skill is a focused workflow stored in a `SKILL.md` file. Read the skill bef
 - [Network Capacity Planning](../skills/networking/network-capacity-planning/SKILL.md)
 - [Kernel Scheduler Analysis](../skills/operating-systems/kernel-scheduler-analysis/SKILL.md)
 - [Web Caching Strategy](../skills/web-development/web-caching-strategy/SKILL.md)
+
+
+## Newly added skills — milestone 7
+
+- [Distributed Tracing Instrumentation](../skills/software-engineering/distributed-tracing-instrumentation/SKILL.md)
+- [API Versioning Governance](../skills/software-engineering/api-versioning-governance/SKILL.md)
+- [Secure Update Systems](../skills/devops/secure-update-systems/SKILL.md)
+- [Embedded Power Management](../skills/systems-programming/embedded-power-management/SKILL.md)
+- [Compiler Differential Testing](../skills/compiler-engineering/compiler-differential-testing/SKILL.md)
+- [Data Contract Governance](../skills/data-science/data-contract-governance/SKILL.md)
+- [API Rate Limiting Design](../skills/web-development/api-rate-limiting-design/SKILL.md)
+- [Distributed Saga Design](../skills/systems-programming/distributed-saga-design/SKILL.md)
+- [Real-Time Systems Analysis](../skills/operating-systems/real-time-systems-analysis/SKILL.md)
+- [Service Mesh Traffic Management](../skills/cloud-computing/service-mesh-traffic-management/SKILL.md)

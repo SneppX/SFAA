@@ -1,6 +1,6 @@
 # Specialist AI Agents Library
 
-Browse 100 specialist AI agent definitions for architecture, engineering, AI systems, compilers, cybersecurity, databases, DevOps, networking, operating systems, and more.
+Browse 120 specialist AI agent definitions for architecture, engineering, AI systems, compilers, cybersecurity, databases, DevOps, networking, operating systems, and more.
 
 An agent definition specifies a role, responsibilities, skill dependencies, tool boundaries, and completion expectations. A Markdown definition is not automatically executable in every AI host. All current entries are experimental pending representative task evaluation.
 
@@ -193,3 +193,17 @@ An agent definition specifies a role, responsibilities, skill dependencies, tool
 - [Network Capacity Engineer](../agents/networking/network-capacity-engineer.md)
 - [Kernel Scheduler Engineer](../agents/systems/kernel-scheduler-engineer.md)
 - [Web Caching Architect](../agents/web/web-caching-architect.md)
+
+
+## Newly added agents — milestone 7
+
+- [Distributed Tracing Engineer](../agents/engineering/distributed-tracing-engineer.md)
+- [API Versioning Architect](../agents/software/api-versioning-architect.md)
+- [Secure Update Systems Engineer](../agents/devops/secure-update-systems-engineer.md)
+- [Embedded Power Engineer](../agents/systems/embedded-power-engineer.md)
+- [Compiler Validation Engineer](../agents/compilers/compiler-validation-engineer.md)
+- [Data Contract Engineer](../agents/data/data-contract-engineer.md)
+- [API Reliability Engineer](../agents/web/api-reliability-engineer.md)
+- [Distributed Transaction Engineer](../agents/systems/distributed-transaction-engineer.md)
+- [Real-Time Systems Engineer](../agents/systems/real-time-systems-engineer.md)
+- [Service Mesh Architect](../agents/architecture/service-mesh-architect.md)
