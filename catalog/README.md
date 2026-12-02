@@ -6,7 +6,7 @@ The generated index contains stable IDs, display names, descriptions, and reposi
 
 ## Current milestone
 
-The current catalog contains 150 skills and 150 specialist agents, with 65 evaluation cases. All entries remain experimental pending task-level evaluation and review.
+The current catalog contains 150 skills and 150 specialist agents, with 65 evaluation cases. All entries remain experimental until representative host-specific behavioral evaluations and human review justify promotion. All entries remain experimental pending task-level evaluation and review.
 
 
 ## Human-readable inventories
