@@ -1,6 +1,6 @@
 # Specialist AI Agents Library
 
-Browse 120 specialist AI agent definitions for architecture, engineering, AI systems, compilers, cybersecurity, databases, DevOps, networking, operating systems, and more.
+Browse 150 specialist AI agent definitions for architecture, engineering, AI systems, compilers, cybersecurity, databases, DevOps, networking, operating systems, and more.
 
 An agent definition specifies a role, responsibilities, skill dependencies, tool boundaries, and completion expectations. A Markdown definition is not automatically executable in every AI host. All current entries are experimental pending representative task evaluation.
 
