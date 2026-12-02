@@ -61,7 +61,7 @@ def test_exact_phrase_identifier_ranks_above_longer_containing_identifier(tmp_pa
         folder = root / "skills" / "security" / skill_id
         folder.mkdir(parents=True)
         (folder / "SKILL.md").write_text(
-            f"---\\nname: {skill_id}\\ndescription: Review threats.\\nmetadata:\\n  id: {skill_id}\\n---\\nAnalyze the threat model.\\n",
+            f"---\nname: {skill_id}\ndescription: Review threats.\nmetadata:\n  id: {skill_id}\n---\nAnalyze the threat model.\n",
             encoding="utf-8",
         )
     sdk = SFAA(root)
