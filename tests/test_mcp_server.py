@@ -48,7 +48,7 @@ def test_server_exposes_tools_resources_and_prompts():
                 "get_catalog_summary",
             }
 
-            search = await client.call_tool("search_skills", {"query": "reverse engineering", "limit": 10})
+            search = await client.call_tool("search_skills", {"query": "binary", "limit": 10, "category": "reverse-engineering"})
             assert not search.is_error
             assert "binary-static-analysis" in _render(search)
 
