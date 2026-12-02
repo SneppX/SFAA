@@ -20,7 +20,7 @@
 - [x] Complete the 150/150 milestone with thirty specialist workflows, matching agents, and thirty focused evaluation cases.
 - [ ] Expand toward 200 skills and 200 agents; prioritize underrepresented categories and distinct real-world workflows.
 - [ ] Expand toward 250, then 500, then 1,000+ skills and 1,000+ agents.
-- [ ] Add semantic-overlap review; exact normalized-body duplicate detection is already available.
+- [x] Add deterministic semantic-overlap audit tooling; review candidates manually before promotion.
 
 ## Stage 4 — Ecosystem
 - [ ] Add platform adapters backed by import and behavior tests.

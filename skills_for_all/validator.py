@@ -263,15 +263,6 @@ def validate_repository(root: Path) -> dict[str, Any]:
 
     for kind in ("skills", "agents"):
         for entry in entries[kind]:
-            if re.search(r"\\bAnalyze Analyze\\b|^- Analyze and |\\bfor {2,}|\\baround {2,}", entry["body"], re.MULTILINE):
-                issues.append({
-                    "severity": "error",
-                    "path": entry["path"],
-                    "message": "contains malformed generated instruction text; rewrite the domain-specific content",
-                })
-
-    for kind in ("skills", "agents"):
-        for entry in entries[kind]:
             body = entry["body"]
             malformed_markers = ("Analyze Analyze", "- Analyze and ", "for  ", "around  ")
             if any(marker in body for marker in malformed_markers):

@@ -35,5 +35,7 @@ jobs:
         run: python -m pytest
       - name: Validate all skills, agents, and compatibility claims
         run: python -m skills_for_all validate
+      - name: Audit semantic overlap candidates
+        run: python -m skills_for_all.semantic_audit --root . --threshold 0.32 --top 30
       - name: Compile Python package
         run: python -m compileall -q skills_for_all
