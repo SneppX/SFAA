@@ -6,8 +6,10 @@ version: "1.0.0"
 status: experimental
 skills:
   required:
+    - defensive-security-review
+  optional:
     - document-workflow-automation
-  optional: []
+    - ai-agent-orchestration
 tools:
   allow:
     - repository-read

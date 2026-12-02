@@ -6,8 +6,9 @@ version: "1.0.0"
 status: experimental
 skills:
   required:
+    - ai-agent-orchestration
+  optional:
     - task-prioritization
-  optional: []
 tools:
   allow:
     - repository-read
