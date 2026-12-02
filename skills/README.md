@@ -1,6 +1,6 @@
 # AI Skills Library
 
-Browse 70 reusable AI skills for software development, systems engineering, AI and machine learning, cybersecurity, infrastructure, databases, and related technical work.
+Browse 80 reusable AI skills for software development, systems engineering, AI and machine learning, cybersecurity, infrastructure, databases, and related technical work.
 
 Each skill is a focused workflow stored in a `SKILL.md` file. Read the skill before importing it, check the host's supported skill format, and adapt tool instructions to the permissions available in your environment. All current entries are experimental pending task-level evaluation.
 
@@ -135,6 +135,19 @@ Each skill is a focused workflow stored in a `SKILL.md` file. Read the skill bef
 - [Frontend Performance Budgeting](../skills/web-development/frontend-performance-budgeting/SKILL.md)
 - [Technical Research Synthesis](../skills/research/technical-research-synthesis/SKILL.md)
 - [Machine Learning Data Drift](../skills/machine-learning/machine-learning-data-drift/SKILL.md)
+
+## Newly added skills — milestone 4
+
+- [Observability Engineering](../skills/software-engineering/observability-engineering/SKILL.md)
+- [API Contract Testing](../skills/software-engineering/api-contract-testing/SKILL.md)
+- [Infrastructure Drift Management](../skills/devops/infrastructure-drift-management/SKILL.md)
+- [GitOps Delivery](../skills/devops/gitops-delivery/SKILL.md)
+- [Database Schema Design Review](../skills/databases/database-schema-design-review/SKILL.md)
+- [ML Experiment Reproducibility](../skills/machine-learning/ml-experiment-reproducibility/SKILL.md)
+- [Numerical Stability Analysis](../skills/mathematics/numerical-stability-analysis/SKILL.md)
+- [AI Model Risk Assessment](../skills/artificial-intelligence/ai-model-risk-assessment/SKILL.md)
+- [Offline-First Mobile Architecture](../skills/mobile-development/offline-first-mobile-architecture/SKILL.md)
+- [Game Server Capacity Planning](../skills/game-development/game-server-capacity-planning/SKILL.md)
 
 ## Use and contribute
 

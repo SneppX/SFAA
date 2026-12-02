@@ -33,7 +33,7 @@ See [integration compatibility records](../integrations/compatibility.json). Do 
 
 ## Are all skills and agents production-ready?
 
-No. The current 70 skills and 70 agents are experimental. Static validation checks repository structure and metadata, but it does not prove that an entry performs well across models and hosts. Stable promotion requires representative task evaluations, documented evidence, and human review.
+No. The current 80 skills and 80 agents are experimental. Static validation checks repository structure and metadata, but it does not prove that an entry performs well across models and hosts. Stable promotion requires representative task evaluations, documented evidence, and human review.
 
 Read the [quality standards](quality-standards.md) and [evaluation process](../evaluations/README.md).
 

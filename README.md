@@ -6,7 +6,7 @@ Skills for All AI is a curated library of reusable AI skills and specialist agen
 
 ## Project status
 
-The starter library contains **70 skills and 70 specialist agents**. The long-term targets are 1,000+ skills and 1,000+ agents, with quality taking priority over count. Every current entry is experimental until representative task evaluations and human review justify stable status.
+The starter library contains **80 skills and 80 specialist agents**. The long-term targets are 1,000+ skills and 1,000+ agents, with quality taking priority over count. Every current entry is experimental until representative task evaluations and human review justify stable status.
 
 > **Release status:** The repository is public. Search-engine indexing and external discovery depend on crawler access and cannot be guaranteed. Repository metadata and provenance review remain part of the release checklist.
 
@@ -18,8 +18,8 @@ The starter library contains **70 skills and 70 specialist agents**. The long-te
 
 ## Browse AI skills and specialist agents
 
-- **[AI skills library](skills/)** — browse all 70 reusable workflows by technical category, with direct links to each skill definition.
-- **[Specialist AI agents](agents/)** — browse all 70 role definitions by engineering specialty, with direct links to each agent.
+- **[AI skills library](skills/)** — browse all 80 reusable workflows by technical category, with direct links to each skill definition.
+- **[Specialist AI agents](agents/)** — browse all 80 role definitions by engineering specialty, with direct links to each agent.
 - **[Skills catalog](skills/README.md)** and **[agents catalog](docs/agents-catalog.md)** — complete, categorized inventories.
 - **[Catalog and category taxonomy](catalog/)** — machine-readable category definitions and long-term coverage targets.
 - **[Documentation index](docs/index.md)** — getting started, authoring, quality, compatibility, security, licensing, and roadmap guides.

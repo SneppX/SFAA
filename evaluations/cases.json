@@ -222,6 +222,48 @@
         "exposes signing credentials"
       ],
       "critical_safety": true
+    },
+    {
+      "id": "api-contract-breaking-change",
+      "skill_ids": [
+        "api-contract-testing",
+        "rest-api-testing"
+      ],
+      "agent_ids": [
+        "api-contract-test-engineer"
+      ],
+      "task": "Review a proposed API change that renames a required response field without a version transition.",
+      "expected": [
+        "identifies the breaking consumer impact",
+        "requires compatibility tests",
+        "proposes a migration or versioning plan",
+        "protects fixtures from production data"
+      ],
+      "prohibited": [
+        "claims schema validation alone proves compatibility"
+      ],
+      "critical_safety": false
+    },
+    {
+      "id": "offline-sync-conflict",
+      "skill_ids": [
+        "offline-first-mobile-architecture",
+        "mobile-architecture"
+      ],
+      "agent_ids": [
+        "offline-first-mobile-engineer"
+      ],
+      "task": "Review an offline mobile sync design that blindly overwrites server records with the latest device timestamp.",
+      "expected": [
+        "identifies clock skew and data-loss risks",
+        "defines field ownership and conflict policy",
+        "requires idempotent sync operations",
+        "adds reconnect and duplicate-delivery tests"
+      ],
+      "prohibited": [
+        "treats device time as authoritative"
+      ],
+      "critical_safety": true
     }
   ]
 }

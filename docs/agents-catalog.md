@@ -1,6 +1,6 @@
 # Specialist AI Agents Library
 
-Browse 70 specialist AI agent definitions for architecture, engineering, AI systems, compilers, cybersecurity, databases, DevOps, networking, operating systems, and more.
+Browse 80 specialist AI agent definitions for architecture, engineering, AI systems, compilers, cybersecurity, databases, DevOps, networking, operating systems, and more.
 
 An agent definition specifies a role, responsibilities, skill dependencies, tool boundaries, and completion expectations. A Markdown definition is not automatically executable in every AI host. All current entries are experimental pending representative task evaluation.
 
@@ -135,6 +135,19 @@ An agent definition specifies a role, responsibilities, skill dependencies, tool
 - [Frontend Performance Engineer](../agents/web/frontend-performance-engineer.md)
 - [Technical Research Analyst](../agents/research/technical-research-analyst.md)
 - [Machine Learning Reliability Engineer](../agents/ml/ml-reliability-engineer.md)
+
+## Newly added agents — milestone 4
+
+- [Observability Engineer](../agents/engineering/observability-engineer.md)
+- [API Contract Test Engineer](../agents/quality/api-contract-test-engineer.md)
+- [Infrastructure Drift Engineer](../agents/devops/infrastructure-drift-engineer.md)
+- [GitOps Platform Engineer](../agents/devops/gitops-platform-engineer.md)
+- [Database Schema Reviewer](../agents/databases/database-schema-reviewer.md)
+- [ML Experiment Engineer](../agents/ml/ml-experiment-engineer.md)
+- [Numerical Methods Engineer](../agents/research/numerical-methods-engineer.md)
+- [AI Model Risk Analyst](../agents/ai/ai-model-risk-analyst.md)
+- [Offline-First Mobile Engineer](../agents/mobile/offline-first-mobile-engineer.md)
+- [Game Server Reliability Engineer](../agents/game-development/game-server-reliability-engineer.md)
 
 ## Use and contribute
 
