@@ -52,6 +52,10 @@
   "current_milestone": {
     "skills": 100,
     "agents": 100,
-    "status": "fifth-catalog-expansion"
+    "status": "baseline-100-complete",
+    "next_milestone": {
+      "skills": 150,
+      "agents": 150
+    }
   }
 }
