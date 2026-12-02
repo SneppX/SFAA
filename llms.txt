@@ -14,6 +14,7 @@ Skills for All AI contains 100 experimental skills and 100 experimental speciali
 - [Long-term category targets](catalog/targets.json)
 
 - [Frequently asked questions](docs/faq.md)
+- [Catalog provenance audit](docs/provenance-audit.md)
 
 ## Authoring and quality
 

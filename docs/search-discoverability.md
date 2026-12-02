@@ -55,7 +55,7 @@ Recommended repository topics (all are directly relevant; GitHub allows up to 20
 - `devops`
 - `python`
 
-The About description and topics are recommendations until their saved repository settings are independently verified. Do not set a homepage URL until a real documentation website or maintained project page exists. Do not describe the project as a marketplace or claim that all entries are production-ready.
+The About description and 15 relevant topics have been saved and verified in GitHub repository settings. Do not set a homepage URL until a real documentation website or maintained project page exists. Do not describe the project as a marketplace or claim that all entries are production-ready.
 
 ## Frequently asked questions
 
@@ -96,10 +96,10 @@ A custom GitHub social preview should be created and configured in repository se
 ## Release gates
 
 - [x] Repository visibility is Public.
-- [ ] About description and relevant topics are saved in GitHub repository settings.
+- [x] About description and relevant topics are saved in GitHub repository settings.
 - [ ] A truthful social preview image is configured.
 - [x] Public README and license files are accessible.
-- [ ] Third-party provenance and attribution review is complete.
+- [x] Catalog provenance assessment is documented in [provenance-audit.md](provenance-audit.md); future third-party submissions still require per-contribution review.
 - [ ] Search and traffic baselines are recorded after public release.
 
 SEO improves relevance and discoverability; it cannot guarantee rankings, traffic, stars, or adoption.

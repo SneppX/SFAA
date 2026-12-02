@@ -30,6 +30,7 @@ Find practical documentation for using, authoring, evaluating, and contributing 
 
 - [Security guidance](security.md)
 - [Licensing and third-party attribution](licensing.md)
+- [Catalog provenance audit](provenance-audit.md)
 - [Repository security policy](../SECURITY.md)
 - [Contribution guidelines](../CONTRIBUTING.md)
 - [Project governance](../GOVERNANCE.md)

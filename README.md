@@ -8,7 +8,7 @@ Skills for All AI is a curated library of reusable AI skills and specialist agen
 
 The starter library contains **100 skills and 100 specialist agents**. The long-term targets are 1,000+ skills and 1,000+ agents, with quality taking priority over count. Every current entry is experimental until representative task evaluations and human review justify stable status.
 
-> **Release status:** The repository is public. Search-engine indexing and external discovery depend on crawler access and cannot be guaranteed. Repository metadata and provenance review remain part of the release checklist.
+> **Release status:** The repository is public. Search-engine indexing and external discovery depend on crawler access and cannot be guaranteed. Repository metadata is configured. The current catalog's content-origin assessment is documented in [the provenance audit](docs/provenance-audit.md).
 
 - Skills follow the open [Agent Skills](https://agentskills.io/) folder convention: one directory per skill, with a `SKILL.md` file and optional supporting resources.
 - Agents are portable role definitions with explicit responsibilities, required skills, tool boundaries, and completion criteria.
