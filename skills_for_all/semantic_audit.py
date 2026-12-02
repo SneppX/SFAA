@@ -89,15 +89,14 @@ def _rank_pairs(entries: list[dict[str, Any]], threshold: float, top: int) -> li
         for right_index in range(left_index + 1, len(entries)):
             right = entries[right_index]
             score = _cosine(vectors[left_index], vectors[right_index])
-            if score >= threshold:
-                pairs.append({
-                    "left_id": left["id"],
-                    "left_path": left["path"],
-                    "right_id": right["id"],
-                    "right_path": right["path"],
-                    "similarity": round(score, 4),
-                    "review_required": True,
-                })
+            pairs.append({
+                "left_id": left["id"],
+                "left_path": left["path"],
+                "right_id": right["id"],
+                "right_path": right["path"],
+                "similarity": round(score, 4),
+                "review_required": score >= threshold,
+            })
     pairs.sort(key=lambda item: (-item["similarity"], item["left_id"], item["right_id"]))
     return pairs[:top]
 
