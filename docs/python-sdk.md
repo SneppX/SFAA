@@ -1,0 +1,49 @@
+# SFAA Python SDK and CLI
+
+## Install
+
+```bash
+python -m pip install sfaa
+```
+
+The distribution includes the canonical skills, agents, category taxonomy, schemas, and evaluation case files. Catalog reads work offline after installation.
+
+## Python API
+
+```python
+from sfaa import SFAA
+
+sfaa = SFAA()
+skills = sfaa.skills.search("kernel development", limit=10)
+agents = sfaa.agents.search("systems programming")
+skill = sfaa.skills.get("c-memory-safety")
+agent = sfaa.agents.get("systems-engineer")
+
+required = sfaa.agent_skills(agent.id)
+context = sfaa.compose_agent_context(agent.id)
+```
+
+The API provides `skills` and `agents` collections. Each supports `list(category=...)`, `search(query, limit=..., category=...)`, and `get(stable_id)`. Entries expose their ID, name, description, category, metadata, path, original Markdown content, and body.
+
+Pass a repository root to work against a checked-out catalog: `SFAA(root="./Skills-for-all-AI")`.
+
+`compose_agent_context` only retrieves and combines declared instructions. It does not execute an agent, run code, invoke tools, or grant permissions.
+
+## CLI
+
+```bash
+sfaa --version
+sfaa list skills
+sfaa list agents --category cybersecurity
+sfaa search skills "binary analysis"
+sfaa search agents "incident response"
+sfaa show skill <skill-id>
+sfaa show agent <agent-id>
+sfaa update
+sfaa update --check
+sfaa update --channel beta
+```
+
+The legacy `skills-for-all` command remains available for repository validation and reporting: `validate`, `coverage`, `dependencies`, and `evaluation-pack`.
+
+Core package support starts at Python 3.10. Optional integrations may have higher minimum Python versions. Host compatibility is documented separately from the SDK's Python compatibility.
