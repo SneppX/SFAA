@@ -66,6 +66,16 @@ def _validate_entry(path: Path, kind: str) -> dict[str, Any]:
             values = (tools or {}).get(group, [])
             if not isinstance(values, list) or any(not isinstance(value, str) for value in values):
                 raise ValueError(f"tools.{group} must be a list of strings")
+        status = metadata.get("status")
+        if status not in {"experimental", "stable", "deprecated"}:
+            raise ValueError("agent status must be experimental, stable, or deprecated")
+        allowed = (tools or {}).get("allow", [])
+        denied = (tools or {}).get("deny", [])
+        if len(allowed) != len(set(allowed)) or len(denied) != len(set(denied)):
+            raise ValueError("tools.allow and tools.deny must not contain duplicates")
+        conflicts = set(allowed) & set(denied)
+        if conflicts:
+            raise ValueError("tools cannot be both allowed and denied: " + ", ".join(sorted(conflicts)))
 
     if not isinstance(stable_id, str) or not NAME_RE.fullmatch(stable_id):
         raise ValueError("id must use lowercase kebab-case")
@@ -229,6 +239,15 @@ def validate_repository(root: Path) -> dict[str, Any]:
 
     known_skill_ids = {entry["id"] for entry in entries["skills"]}
     for agent in entries["agents"]:
+        tool_config = agent["metadata"].get("tools", {}) or {}
+        denied = set(tool_config.get("deny", []))
+        missing_denials = {"secret-access", "production-write"} - denied
+        if missing_denials:
+            issues.append({
+                "severity": "warning",
+                "path": agent["path"],
+                "message": "agent tools.deny should include: " + ", ".join(sorted(missing_denials)),
+            })
         skill_config = agent["metadata"].get("skills", {}) or {}
         for group in ("required", "optional"):
             for dependency in skill_config.get(group, []):

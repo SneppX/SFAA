@@ -26,8 +26,9 @@ def _agent(root: Path, name: str = "example-agent", required: str = "example-ski
     optional_block = f"  optional:\n    - {optional}\n" if optional else "  optional: []\n"
     path.write_text(
         f"---\nid: {name}\nname: Example Agent\ndescription: Reviews an example.\n"
+        f"status: experimental\n"
         f"skills:\n  required:\n    - {required}\n{optional_block}"
-        f"tools:\n  allow:\n    - repository-read\n  deny:\n    - secret-access\n"
+        f"tools:\n  allow:\n    - repository-read\n  deny:\n    - secret-access\n    - production-write\n"
         f"---\n# Role\nReview changes carefully.\n",
         encoding="utf-8",
     )
@@ -229,3 +230,27 @@ def test_compatibility_manifest_matches_json_schema() -> None:
     data = json.loads((root / "integrations" / "compatibility.json").read_text(encoding="utf-8"))
     schema = json.loads((root / "schemas" / "compatibility.schema.json").read_text(encoding="utf-8"))
     assert Draft202012Validator(schema).is_valid(data)
+
+
+def test_agent_requires_explicit_status(tmp_path: Path) -> None:
+    path = _agent(tmp_path)
+    path.write_text(path.read_text(encoding="utf-8").replace("status: experimental\n", ""), encoding="utf-8")
+    result = validate_repository(tmp_path)
+    assert any("agent status must be experimental, stable, or deprecated" in issue["message"] for issue in result["issues"])
+
+
+def test_agent_must_deny_secrets_and_production_writes(tmp_path: Path) -> None:
+    path = _agent(tmp_path)
+    path.write_text(path.read_text(encoding="utf-8").replace("    - production-write\n", ""), encoding="utf-8")
+    result = validate_repository(tmp_path)
+    assert any(issue["severity"] == "warning" and "tools.deny should include: production-write" in issue["message"] for issue in result["issues"])
+
+
+def test_agent_cannot_allow_and_deny_same_tool(tmp_path: Path) -> None:
+    path = _agent(tmp_path)
+    path.write_text(path.read_text(encoding="utf-8").replace(
+        "  allow:\n    - repository-read\n",
+        "  allow:\n    - repository-read\n    - secret-access\n",
+    ), encoding="utf-8")
+    result = validate_repository(tmp_path)
+    assert any("tools cannot be both allowed and denied: secret-access" in issue["message"] for issue in result["issues"])
