@@ -8,7 +8,7 @@ Run:
 python -m skills_for_all dependencies --root .
 ```
 
-The latest verified snapshot (2026-12-02) has all 161 skills linked to at least one agent, 115 skills covered by evaluation cases (71.4%), and 98 of 164 agents covered by evaluation cases (59.8%). Three productivity skills that were previously unlinked now have dedicated agents and task cases. The report includes required and optional agent-to-skill links, skill-to-case links, agent-to-case links, and explicit ID lists for uncovered entries. It is an advisory quality signal, not a score or an automatic promotion gate.
+The latest verified snapshot (2026-12-02) has all 161 skills linked to at least one agent, 114 skills covered by evaluation cases (70.8%), and 97 of 164 agents covered by evaluation cases (59.1%). Three productivity skills that were previously unlinked now have dedicated agents and task cases. The report includes required and optional agent-to-skill links, skill-to-case links, agent-to-case links, and explicit ID lists for uncovered entries. It is an advisory quality signal, not a score or an automatic promotion gate.
 
 ## Interpretation
 
