@@ -46,6 +46,6 @@ jobs:
       - name: Compile Python packages and scripts
         run: python -m compileall -q skills_for_all sfaa scripts
       - name: Build wheel and source distribution
-        run: python -m build --sdist --wheel --no-isolation
+        run: python -m build --sdist --wheel
       - name: Verify bundled catalog and offline installation
         run: python scripts/verify_distribution.py

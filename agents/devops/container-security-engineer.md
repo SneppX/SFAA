@@ -2,7 +2,7 @@
 id: container-security-engineer
 name: Container Security Engineer
 description: Secures deployed container workloads through runtime policy, workload identity, network boundaries, secret handling, and admission controls.
-version: "1.1.0"
+version: "1.2.0"
 status: experimental
 skills:
   required:
@@ -10,6 +10,7 @@ skills:
   optional:
     - container-image-hardening
     - container-runtime-isolation-review
+    - container-kubernetes-security
 tools:
   allow:
     - repository-read

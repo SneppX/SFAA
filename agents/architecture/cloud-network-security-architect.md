@@ -2,7 +2,7 @@
 id: cloud-network-security-architect
 name: Cloud Network Security Architect
 description: Designs least-privilege cloud network zones, traffic flows, and observable connectivity policies.
-version: "1.0.0"
+version: "1.1.0"
 status: experimental
 skills:
   required:
@@ -10,6 +10,8 @@ skills:
   optional:
     - cloud-architecture
     - threat-modeling
+    - cloud-security-posture-review
+    - network-security-assessment
 tools:
   allow:
     - documentation-read

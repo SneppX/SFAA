@@ -1,6 +1,6 @@
 # Catalog Coverage Snapshot
 
-Snapshot date: 2026-12-02. The repository contains 173 skills and 170 agents. Percentages measure inventory against long-term allocation targets; they do not measure quality, behavioral capability, compatibility, or stability.
+Snapshot date: 2026-12-02. The repository contains 173 skills and 170 agents across 21 skill categories. Percentages measure inventory against long-term allocation targets; they do not measure quality, behavioral capability, compatibility, or stability.
 
 ## Skills by category
 
@@ -52,6 +52,10 @@ Snapshot date: 2026-12-02. The repository contains 173 skills and 170 agents. Pe
 | automation | 14 | 20 | 70.0% |
 
 Agent family counts are derived using the explicit directory-to-family mapping in `catalog/agent-directory-map.json`. This avoids assuming that folder names and long-term family names are interchangeable.
+
+## Evaluation coverage
+
+The expanded catalog has 176 behavioral evaluation cases. All 173 skills and 170 agents are linked to at least one evaluation case, and all 173 skills are linked to at least one agent. These are coverage counts, not passing evaluation results; entries remain experimental until cases are executed and reviewed.
 
 ## Priorities for the next milestone
 
