@@ -1,5 +1,5 @@
 ---
-id: ebpf-observability-engineering
+id: ebpf-observability-engineer
 name: eBPF Observability Engineering Specialist
 description: Specialist agent for ebpf-observability-engineering, delivering domain-specific, evidence-backed engineering guidance.
 version: "1.1.0"

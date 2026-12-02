@@ -1,5 +1,5 @@
 ---
-id: model-monitoring-drift-response
+id: model-monitoring-engineer
 name: Model Monitoring and Drift Response Specialist
 description: Specialist agent for model-monitoring-drift-response, delivering domain-specific, evidence-backed engineering guidance.
 version: "1.1.0"

@@ -1,5 +1,5 @@
 ---
-id: llm-context-window-optimization
+id: llm-context-engineer
 name: LLM Context Window Optimization Specialist
 description: Specialist agent for llm-context-window-optimization, delivering domain-specific, evidence-backed engineering guidance.
 version: "1.1.0"

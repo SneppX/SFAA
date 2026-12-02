@@ -1,5 +1,5 @@
 ---
-id: numa-performance-analysis
+id: numa-performance-engineer
 name: NUMA Performance Analysis Specialist
 description: Specialist agent for numa-performance-analysis, delivering domain-specific, evidence-backed engineering guidance.
 version: "1.1.0"

@@ -1,5 +1,5 @@
 ---
-id: ml-feature-store-governance
+id: ml-feature-platform-engineer
 name: ML Feature Store Governance Specialist
 description: Specialist agent for ml-feature-store-governance, delivering domain-specific, evidence-backed engineering guidance.
 version: "1.1.0"

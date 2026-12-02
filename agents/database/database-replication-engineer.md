@@ -1,5 +1,5 @@
 ---
-id: database-replication-lag-analysis
+id: database-replication-engineer
 name: Database Replication Lag Analysis Specialist
 description: Specialist agent for database-replication-lag-analysis, delivering domain-specific, evidence-backed engineering guidance.
 version: "1.1.0"

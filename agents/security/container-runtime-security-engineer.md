@@ -1,5 +1,5 @@
 ---
-id: container-runtime-isolation-review
+id: container-runtime-security-engineer
 name: Container Runtime Isolation Review Specialist
 description: Specialist agent for container-runtime-isolation-review, delivering domain-specific, evidence-backed engineering guidance.
 version: "1.1.0"

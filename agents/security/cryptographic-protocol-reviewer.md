@@ -1,5 +1,5 @@
 ---
-id: cryptographic-protocol-review
+id: cryptographic-protocol-reviewer
 name: Cryptographic Protocol Review Specialist
 description: Specialist agent for cryptographic-protocol-review, delivering domain-specific, evidence-backed engineering guidance.
 version: "1.1.0"

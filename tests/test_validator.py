@@ -281,3 +281,30 @@ def test_validator_rejects_malformed_generated_agent_responsibilities(tmp_path: 
         and "malformed generated instruction text" in issue["message"]
         for issue in result["issues"]
     )
+
+
+def test_validator_rejects_malformed_generated_skill_instructions(tmp_path: Path) -> None:
+    _skill(tmp_path, body="Establish evidence for  NUMA locality.")
+    result = validate_repository(tmp_path)
+    assert any(
+        issue["severity"] == "error"
+        and "malformed generated instruction text" in issue["message"]
+        for issue in result["issues"]
+    )
+
+
+def test_validator_rejects_malformed_generated_agent_responsibilities(tmp_path: Path) -> None:
+    path = _agent(tmp_path)
+    path.write_text(
+        path.read_text(encoding="utf-8").replace(
+            "Review changes carefully.",
+            "Analyze Analyze memory locality.",
+        ),
+        encoding="utf-8",
+    )
+    result = validate_repository(tmp_path)
+    assert any(
+        issue["severity"] == "error"
+        and "malformed generated instruction text" in issue["message"]
+        for issue in result["issues"]
+    )

@@ -1,5 +1,5 @@
 ---
-id: cloud-disaster-recovery-engineering
+id: cloud-disaster-recovery-architect
 name: Cloud Disaster Recovery Engineering Specialist
 description: Specialist agent for cloud-disaster-recovery-engineering, delivering domain-specific, evidence-backed engineering guidance.
 version: "1.1.0"

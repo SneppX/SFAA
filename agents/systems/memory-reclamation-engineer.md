@@ -1,5 +1,5 @@
 ---
-id: secure-memory-reclamation
+id: memory-reclamation-engineer
 name: Secure Memory Reclamation Specialist
 description: Specialist agent for secure-memory-reclamation, delivering domain-specific, evidence-backed engineering guidance.
 version: "1.1.0"

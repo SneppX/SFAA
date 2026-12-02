@@ -1,5 +1,5 @@
 ---
-id: offline-sync-conflict-resolution
+id: offline-sync-engineer
 name: Offline Sync Conflict Resolution Specialist
 description: Specialist agent for offline-sync-conflict-resolution, delivering domain-specific, evidence-backed engineering guidance.
 version: "1.1.0"

@@ -1,5 +1,5 @@
 ---
-id: online-database-migration-design
+id: online-migration-architect
 name: Online Database Migration Design Specialist
 description: Specialist agent for online-database-migration-design, delivering domain-specific, evidence-backed engineering guidance.
 version: "1.1.0"

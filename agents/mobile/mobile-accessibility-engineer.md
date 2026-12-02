@@ -1,5 +1,5 @@
 ---
-id: mobile-accessibility-engineering
+id: mobile-accessibility-engineer
 name: Mobile Accessibility Engineering Specialist
 description: Specialist agent for mobile-accessibility-engineering, delivering domain-specific, evidence-backed engineering guidance.
 version: "1.1.0"

@@ -1,5 +1,5 @@
 ---
-id: database-workload-characterization
+id: database-workload-analyst
 name: Database Workload Characterization Specialist
 description: Specialist agent for database-workload-characterization, delivering domain-specific, evidence-backed engineering guidance.
 version: "1.1.0"

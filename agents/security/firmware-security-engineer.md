@@ -1,5 +1,5 @@
 ---
-id: firmware-security-review
+id: firmware-security-engineer
 name: Firmware Security Review Specialist
 description: Specialist agent for firmware-security-review, delivering domain-specific, evidence-backed engineering guidance.
 version: "1.1.0"

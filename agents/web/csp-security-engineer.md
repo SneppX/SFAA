@@ -1,5 +1,5 @@
 ---
-id: content-security-policy-engineering
+id: csp-security-engineer
 name: Content Security Policy Engineering Specialist
 description: Specialist agent for content-security-policy-engineering, delivering domain-specific, evidence-backed engineering guidance.
 version: "1.1.0"

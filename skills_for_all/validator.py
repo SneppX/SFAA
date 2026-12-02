@@ -270,6 +270,17 @@ def validate_repository(root: Path) -> dict[str, Any]:
                     "message": "contains malformed generated instruction text; rewrite the domain-specific content",
                 })
 
+    for kind in ("skills", "agents"):
+        for entry in entries[kind]:
+            body = entry["body"]
+            malformed_markers = ("Analyze Analyze", "- Analyze and ", "for  ", "around  ")
+            if any(marker in body for marker in malformed_markers):
+                issues.append({
+                    "severity": "error",
+                    "path": entry["path"],
+                    "message": "contains malformed generated instruction text; rewrite the domain-specific content",
+                })
+
     content_hashes: dict[str, str] = {}
     for kind in ("skills", "agents"):
         for entry in entries[kind]:

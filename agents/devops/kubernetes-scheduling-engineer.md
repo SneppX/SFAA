@@ -1,5 +1,5 @@
 ---
-id: kubernetes-scheduling-analysis
+id: kubernetes-scheduling-engineer
 name: Kubernetes Scheduling Analysis Specialist
 description: Specialist agent for kubernetes-scheduling-analysis, delivering domain-specific, evidence-backed engineering guidance.
 version: "1.1.0"

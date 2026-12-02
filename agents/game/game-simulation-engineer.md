@@ -1,5 +1,5 @@
 ---
-id: deterministic-game-simulation
+id: game-simulation-engineer
 name: Deterministic Game Simulation Specialist
 description: Specialist agent for deterministic-game-simulation, delivering domain-specific, evidence-backed engineering guidance.
 version: "1.1.0"

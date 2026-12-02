@@ -1,5 +1,5 @@
 ---
-id: cloud-landing-zone-governance
+id: cloud-landing-zone-architect
 name: Cloud Landing Zone Governance Specialist
 description: Specialist agent for cloud-landing-zone-governance, delivering domain-specific, evidence-backed engineering guidance.
 version: "1.1.0"

@@ -1,5 +1,5 @@
 ---
-id: virtual-memory-pressure-analysis
+id: virtual-memory-engineer
 name: Virtual Memory Pressure Analysis Specialist
 description: Specialist agent for virtual-memory-pressure-analysis, delivering domain-specific, evidence-backed engineering guidance.
 version: "1.1.0"

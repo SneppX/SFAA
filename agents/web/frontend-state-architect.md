@@ -1,5 +1,5 @@
 ---
-id: frontend-state-architecture
+id: frontend-state-architect
 name: Frontend State Architecture Specialist
 description: Specialist agent for frontend-state-architecture, delivering domain-specific, evidence-backed engineering guidance.
 version: "1.1.0"

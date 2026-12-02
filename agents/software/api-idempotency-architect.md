@@ -1,5 +1,5 @@
 ---
-id: api-idempotency-design
+id: api-idempotency-architect
 name: API Idempotency Design Specialist
 description: Specialist agent for api-idempotency-design, delivering domain-specific, evidence-backed engineering guidance.
 version: "1.1.0"

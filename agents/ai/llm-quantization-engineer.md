@@ -1,5 +1,5 @@
 ---
-id: llm-inference-quantization
+id: llm-quantization-engineer
 name: LLM Inference Quantization Specialist
 description: Specialist agent for llm-inference-quantization, delivering domain-specific, evidence-backed engineering guidance.
 version: "1.1.0"

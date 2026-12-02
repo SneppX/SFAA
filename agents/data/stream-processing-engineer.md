@@ -1,5 +1,5 @@
 ---
-id: stream-processing-reliability
+id: stream-processing-engineer
 name: Stream Processing Reliability Specialist
 description: Specialist agent for stream-processing-reliability, delivering domain-specific, evidence-backed engineering guidance.
 version: "1.1.0"

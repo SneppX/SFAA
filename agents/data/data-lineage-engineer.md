@@ -1,5 +1,5 @@
 ---
-id: data-lineage-and-provenance
+id: data-lineage-engineer
 name: Data Lineage and Provenance Specialist
 description: Specialist agent for data-lineage-and-provenance, delivering domain-specific, evidence-backed engineering guidance.
 version: "1.1.0"

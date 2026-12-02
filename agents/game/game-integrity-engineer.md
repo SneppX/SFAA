@@ -1,5 +1,5 @@
 ---
-id: game-anti-cheat-threat-modeling
+id: game-integrity-engineer
 name: Game Anti-Cheat Threat Modeling Specialist
 description: Specialist agent for game-anti-cheat-threat-modeling, delivering domain-specific, evidence-backed engineering guidance.
 version: "1.1.0"

@@ -1,5 +1,5 @@
 ---
-id: secure-boot-chain-review
+id: secure-boot-security-engineer
 name: Secure Boot Chain Review Specialist
 description: Specialist agent for secure-boot-chain-review, delivering domain-specific, evidence-backed engineering guidance.
 version: "1.1.0"

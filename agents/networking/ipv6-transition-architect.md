@@ -1,5 +1,5 @@
 ---
-id: ipv6-transition-planning
+id: ipv6-transition-architect
 name: IPv6 Transition Planning Specialist
 description: Specialist agent for ipv6-transition-planning, delivering domain-specific, evidence-backed engineering guidance.
 version: "1.1.0"
