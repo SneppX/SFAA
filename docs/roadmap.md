@@ -16,15 +16,14 @@
 - [x] Add automated skill-category and agent-family coverage reporting against long-term targets.
 
 ## Stage 3 — Scale responsibly
-- [x] Complete the initial 100/100 catalog milestone with static quality gates.
-- [x] Complete the 110/110 catalog milestone and add ten focused evaluation cases.
-- [x] Complete the 120/120 catalog milestone and add ten focused evaluation cases.
-- [x] Complete the 150/150 milestone with thirty specialist workflows, matching agents, and thirty focused evaluation cases.
-- [ ] Expand toward 200 skills and 200 agents; prioritize underrepresented categories and distinct real-world workflows.
-- [ ] Expand toward 250, then 500, then 1,000+ skills and 1,000+ agents.
+- [x] Complete the 100/100, 110/110, 120/120, and 150/150 catalog milestones.
+- [x] Expand the catalog to the current 161 skills and 164 agents.
 - [x] Add deterministic semantic-overlap audit tooling; review candidates manually before promotion.
-- [x] Review the highest-scoring skill and agent overlap candidates and document distinct task boundaries.
+- [x] Review high-scoring skill and agent overlap candidates and document distinct task boundaries.
 - [x] Add dependency-graph reporting for agent links and behavioral-evaluation coverage.
+- [ ] Expand representative behavioral evaluation coverage beyond the current snapshot: 98/161 skills (60.9%) and 81/164 agents (49.4%) are referenced by task cases.
+- [ ] Expand toward 200 skills and 200 agents only when distinct workflows, specialist agents, and useful evaluation cases justify the additions.
+- [ ] Expand toward 250, then 500, then 1,000+ skills and 1,000+ agents.
 
 ## Stage 4 — Ecosystem
 - [ ] Add platform adapters backed by import and behavior tests.
@@ -36,5 +35,6 @@
 - Treat critical safety failures as blockers.
 - Preserve provenance, licensing, attribution, and compatibility evidence for every external contribution or platform claim.
 - Prefer useful, independently actionable entries over catalog growth for its own sake.
+- Keep coverage reports and generated indexes synchronized with the actual repository inventory.
 
 Milestones are conditional on quality and maintainer capacity, not calendar promises.

@@ -1,38 +1,39 @@
 # Provenance Audit — Catalog Snapshot
 
 **Audit date:** 2026-12-02  
-**Catalog scope:** 100 skill definitions and 100 specialist agent definitions  
-**Repository:** [ammar49-cyber/Skills-for-all-AI](https://github.com/ammar49-cyber/Skills-for-all-AI)
+**Catalog snapshot:** 161 skill definitions and 164 specialist agent definitions  
+**Repository:** https://github.com/ammar49-cyber/Skills-for-all-AI
 
-## Purpose
+## Purpose and assurance level
 
-This review records the content-origin and licensing controls applied to the current catalog. It is a maintainer provenance assessment, not a legal opinion, plagiarism certification, or guarantee that every technical statement is error-free.
+This is a maintainer assessment of the repository's content-origin controls and licensing model. It is not a legal opinion, plagiarism certification, or guarantee that every technical statement is correct. The inventory counts describe the current repository snapshot; they do not mean that every entry received an individual provenance investigation.
 
 ## Findings
 
-- The skill and agent definitions are project-authored instructional material. The 50 entries added during the latest expansion were written for this repository rather than copied from external skill packs or agent repositories.
-- No third-party source-code package, image collection, dataset, model weight, or bundled documentation archive was intentionally imported as part of the catalog expansion.
-- External specifications and product documentation are linked as references where relevant; a link does not grant permission to reproduce the linked work.
-- Written skill and agent content defaults to CC BY 4.0. Original software, scripts, and tooling default to Apache-2.0. The repository keeps these licenses separate.
-- Contributors are required to identify third-party material, its source URL, license, and required attribution before submission.
+- The repository's written skill and agent definitions are maintained as project-authored instructional material.
+- The current catalog is organized as reusable skills and specialist agents, with stable identifiers and links between agents, skills, and evaluation cases.
+- No third-party source-code package, image collection, dataset, model weight, or bundled documentation archive was intentionally imported as part of the catalog work reviewed for this snapshot.
+- External specifications and product documentation are linked as references where relevant. A link does not grant permission to reproduce the linked work.
+- Written skill and agent content defaults to CC BY 4.0. Original software, scripts, and tooling default to Apache-2.0. These licenses are intentionally separate.
+- Contributors must identify third-party material, its source URL, license, required attribution, and modifications before acceptance.
 
 ## Scope and limitations
 
-The review checked the repository's licensing model, contribution requirements, catalog structure, representative skill and agent definitions, and the provenance declarations associated with the current project-authored content.
+The assessment reviewed the repository's licensing model, contribution requirements, catalog structure, provenance declarations, and representative skill and agent definitions. The catalog snapshot contains 161 skills and 164 agents.
 
-The initial catalog entries predate this audit record and do not have a separate per-entry source manifest. No third-party imported content was identified in the project-authored catalog, but this review is not an external plagiarism scan and does not establish legal clearance for material submitted by future contributors.
+The initial catalog predates this audit record and does not have a separate per-entry source manifest. This assessment did not perform an external plagiarism scan or establish legal clearance for every individual entry. No third-party imported content was identified in the project-authored material reviewed, but that finding is not a guarantee about future contributions or unreviewed historical material.
 
-The validator detects exact body duplicates after whitespace and case normalization. It does not detect semantic similarity, paraphrase reuse, or copyright infringement. Human review remains required.
+The validator detects exact body duplicates after whitespace and case normalization. It does not detect semantic similarity, paraphrase reuse, or copyright infringement. The semantic-overlap audit is a triage aid, not a copyright detector. Human review remains required.
 
 ## Required controls for future contributions
 
 1. Record the original author or contributor and confirm they have the right to submit the material.
-2. Identify any third-party text, code, diagrams, datasets, or other assets before accepting the contribution.
-3. Record source URL, original license, required attribution, and modifications for each third-party component.
+2. Identify third-party text, code, diagrams, datasets, and other assets before accepting a contribution.
+3. Record the source URL, original license, required attribution, and modifications for each third-party component.
 4. Exclude material when provenance or reuse rights are unclear or incompatible.
 5. Preserve third-party notices and licenses when redistribution requires them.
-6. Re-run validation and review after material changes; do not assume public availability means permission to relicense.
+6. Re-run validation and review after material changes; public availability does not imply permission to relicense.
 
 ## Current decision
 
-The current 100-skill and 100-agent catalog is treated as project-authored content under the repository's default content license. Future third-party contributions must carry explicit provenance and attribution records before inclusion. Revisit this audit when external assets, imported content, or substantial third-party contributions are introduced.
+The current 161-skill and 164-agent inventory remains experimental under the repository's quality policy. The default content license is CC BY 4.0 and the default software license is Apache-2.0, subject to file-specific notices and third-party terms. This audit is a documented maintainer assessment, not a substitute for per-contribution provenance review or legal advice. Revisit it whenever external assets, imported content, or substantial third-party contributions are introduced.
