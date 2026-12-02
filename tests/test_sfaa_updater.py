@@ -10,12 +10,21 @@ def _payload(releases: dict) -> dict:
         "info": {
             "name": "sfaa",
             "version": "0.2.0",
-            "project_urls": {
-                "Repository": "https://github.com/ammar49-cyber/Skills-for-all-AI"
-            },
+            "project_urls": {"Repository": updater.OFFICIAL_REPOSITORY},
         },
         "releases": releases,
     }
+
+
+def _response(payload):
+    class Response:
+        def __enter__(self):
+            return self
+        def __exit__(self, *args):
+            return None
+        def read(self, size):
+            return json.dumps(payload).encode()
+    return Response()
 
 
 def test_version_ordering_handles_stable_and_prerelease() -> None:
@@ -44,48 +53,31 @@ def test_invalid_target_version_is_rejected(monkeypatch) -> None:
 
 
 def test_beta_channel_selects_highest_semantic_version(monkeypatch) -> None:
-    payload = _payload({"0.1.0": [{}], "0.2.0b1": [{}], "0.2.0a2": [{}]})
-
-    class Response:
-        def __enter__(self):
-            return self
-        def __exit__(self, *args):
-            return None
-        def read(self, size):
-            return json.dumps(payload).encode()
-
-    monkeypatch.setattr(updater, "urlopen", lambda *args, **kwargs: Response())
+    payload = _payload({"0.1.0": [{"filename": "sfaa-0.1.0.whl"}],
+                        "0.2.0b1": [{"filename": "sfaa-0.2.0b1.whl"}],
+                        "0.2.0a2": [{"filename": "sfaa-0.2.0a2.whl"}]})
+    monkeypatch.setattr(updater, "urlopen", lambda *args, **kwargs: _response(payload))
     assert updater._latest_release("beta") == "0.2.0b1"
 
 
 def test_stable_channel_does_not_select_prerelease(monkeypatch) -> None:
-    payload = _payload({"0.2.0b1": [{}], "0.1.9": [{}]})
+    payload = _payload({"0.2.0b1": [{"filename": "sfaa-0.2.0b1.whl"}],
+                        "0.1.9": [{"filename": "sfaa-0.1.9.whl"}]})
+    monkeypatch.setattr(updater, "urlopen", lambda *args, **kwargs: _response(payload))
+    assert updater._latest_release("stable") == "0.1.9"
 
-    class Response:
-        def __enter__(self):
-            return self
-        def __exit__(self, *args):
-            return None
-        def read(self, size):
-            return json.dumps(payload).encode()
 
-    monkeypatch.setattr(updater, "urlopen", lambda *args, **kwargs: Response())
+def test_yanked_release_is_not_selected(monkeypatch) -> None:
+    payload = _payload({"0.2.0": [{"filename": "sfaa-0.2.0.whl", "yanked": True}],
+                        "0.1.9": [{"filename": "sfaa-0.1.9.whl"}]})
+    monkeypatch.setattr(updater, "urlopen", lambda *args, **kwargs: _response(payload))
     assert updater._latest_release("stable") == "0.1.9"
 
 
 def test_unrelated_pypi_project_is_rejected(monkeypatch) -> None:
-    payload = _payload({"0.2.0": [{}]})
+    payload = _payload({"0.2.0": [{"filename": "sfaa-0.2.0.whl"}]})
     payload["info"]["project_urls"]["Repository"] = "https://example.invalid/not-sfaa"
-
-    class Response:
-        def __enter__(self):
-            return self
-        def __exit__(self, *args):
-            return None
-        def read(self, size):
-            return json.dumps(payload).encode()
-
-    monkeypatch.setattr(updater, "urlopen", lambda *args, **kwargs: Response())
+    monkeypatch.setattr(updater, "urlopen", lambda *args, **kwargs: _response(payload))
     try:
         updater._latest_release("stable")
     except ValueError as exc:
@@ -96,15 +88,23 @@ def test_unrelated_pypi_project_is_rejected(monkeypatch) -> None:
 
 def test_specific_version_must_exist_in_official_release_metadata(monkeypatch) -> None:
     monkeypatch.setattr(updater, "_installed_version", lambda: "0.1.0")
-    payload = _payload({"0.2.0": [{}]})
-
-    class Response:
-        def __enter__(self):
-            return self
-        def __exit__(self, *args):
-            return None
-        def read(self, size):
-            return json.dumps(payload).encode()
-
-    monkeypatch.setattr(updater, "urlopen", lambda *args, **kwargs: Response())
+    payload = _payload({"0.2.0": [{"filename": "sfaa-0.2.0.whl"}]})
+    monkeypatch.setattr(updater, "urlopen", lambda *args, **kwargs: _response(payload))
     assert updater.update(target_version="0.9.0", check_only=True) == 1
+
+
+def test_stable_channel_rejects_prerelease_target(monkeypatch, capsys) -> None:
+    monkeypatch.setattr(updater, "_installed_version", lambda: "0.1.0")
+    assert updater.update(target_version="0.2.0b1") == 1
+    assert "prerelease" in capsys.readouterr().err
+
+
+def test_installer_commands_are_argument_arrays(monkeypatch) -> None:
+    pip = updater._installer_command("0.2.0", "pip")
+    assert pip[:3] == [updater.sys.executable, "-m", "pip"]
+    assert pip[-1] == "sfaa==0.2.0"
+    assert updater._installer_command("0.2.0", "pip", user_site=True)[-2] == "--user"
+    monkeypatch.setattr(updater.shutil, "which", lambda name: "/usr/bin/uv")
+    uv = updater._installer_command("0.2.0", "uv")
+    assert uv[:3] == ["/usr/bin/uv", "pip", "install"]
+    assert "--python" in uv
