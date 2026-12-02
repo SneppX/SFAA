@@ -21,7 +21,7 @@
 - [x] Add deterministic semantic-overlap audit tooling; review candidates manually before promotion.
 - [x] Review high-scoring skill and agent overlap candidates and document distinct task boundaries.
 - [x] Add dependency-graph reporting for agent links and behavioral-evaluation coverage.
-- [ ] Expand representative behavioral evaluation coverage beyond the current snapshot: 98/161 skills (60.9%) and 81/164 agents (49.4%) are referenced by task cases.
+- [ ] Expand representative behavioral evaluation coverage beyond the current snapshot: 115/161 skills (71.4%) and 98/164 agents (59.8%) are referenced by task cases.
 - [ ] Expand toward 200 skills and 200 agents only when distinct workflows, specialist agents, and useful evaluation cases justify the additions.
 - [ ] Expand toward 250, then 500, then 1,000+ skills and 1,000+ agents.
 
