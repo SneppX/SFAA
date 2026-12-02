@@ -57,5 +57,5 @@ def test_repository_evaluation_pack_covers_all_catalog_entries() -> None:
 
     assert Draft202012Validator(schema).is_valid(report)
     assert report["errors"] == []
-    assert report["case_count"] == 164
-    assert len({case["case_id"] for case in report["cases"]}) == 164
+    assert report["case_count"] == 176
+    assert len({case["case_id"] for case in report["cases"]}) == 176
