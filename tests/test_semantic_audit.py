@@ -54,7 +54,7 @@ def _agent(root: Path, name: str, description: str, responsibilities: str) -> No
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
         f"---\nid: {name}\nname: {name}\ndescription: {description}\n"
-        f"status: experimental\nskills:\n  required: []\ntools:\n  allow: []\n  deny: [secret-access, production-write]\n"
+        f"status: experimental\nskills:\n  required: [sample-skill]\ntools:\n  allow: []\n  deny: [secret-access, production-write]\n"
         f"---\n# Role\nOwn the specialist workflow.\n\n## Responsibilities\n{responsibilities}\n\n"
         "## Operating procedure\n1. Clarify scope.\n2. Inspect evidence.\n3. Deliver findings.\n",
         encoding="utf-8",

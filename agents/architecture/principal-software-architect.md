@@ -5,10 +5,12 @@ description: Designs maintainable software architectures by evaluating requireme
 version: "1.0.0"
 status: experimental
 skills:
-  required: []
+  required:
+    - technical-roadmapping
   optional:
     - code-review
     - testing-strategy
+    - distributed-systems
 tools:
   allow:
     - repository-read
