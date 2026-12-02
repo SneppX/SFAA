@@ -25,14 +25,16 @@ The first full-catalog scan's leading pairs were inspected at the definition lev
 |---|---|
 | `secure-boot-chain-review` / `firmware-security-review` | Keep both. Secure boot focuses on the chain of trust and measured boot; firmware review covers broader device interfaces, debug, update, DMA, and lifecycle risks. |
 | `compiler-frontends` / `language-parser-engineering` | Keep both. The former covers the full front end; the latter is a deeper parser implementation specialization. |
-| `database-query-plan-analysis` / `sql-query-optimization` | Refine boundaries. Keep plan diagnosis and broader SQL optimization distinct only if their procedures and outputs remain materially different. |
+| `database-query-plan-analysis` / `sql-query-optimization` | Keep both after sharpening the boundary: plan analysis diagnoses existing operator/cardinality bottlenecks; SQL optimization changes query shape, access patterns, and index strategy while proving semantic equivalence. |
 | `numerical-analysis` / `numerical-stability-analysis` | Keep both. General algorithm selection and convergence are broader than finite-precision stability analysis. |
-| `container-image-hardening` / `container-security` | Refine boundaries. Make image build-time hardening distinct from deployment/runtime container security controls. |
+| `container-image-hardening` / `container-security` | Keep both after sharpening the boundary: image hardening covers build artifacts and supply-chain contents; container security covers runtime/deployment identity, network, secrets, admission, and resource policy. |
 | `firmware-security-engineer` / `secure-boot-security-engineer` | Keep both with the same scope distinction as their required skills. |
-| `numerical-computing-specialist` / `numerical-methods-engineer` | Keep both only with clear broad-methods versus stability-specialist responsibilities. |
+| `numerical-computing-specialist` / `numerical-methods-engineer` | Keep both. The first covers broad algorithm selection and numerical problem solving; the second specializes in floating-point stability and error analysis. |
 | `data-contract-engineer` / `api-versioning-architect` | Keep both. Data producer/consumer semantics differ from public API compatibility and deprecation. |
-| `api-versioning-architect` / `api-reliability-engineer` | Keep both. Compatibility lifecycle differs from quotas, overload, and abuse controls. |
+| `model-serving-engineer` / `model-serving-reliability-engineer` | Keep both. The first builds inference services; the second specializes in SLOs, capacity, overload, recovery, and reliability validation. |
 | `service-mesh-architect` / `api-reliability-engineer` | Keep both. Mesh identity/traffic policy differs from API-level quota and tenant controls. |
+
+| `frontend-accessibility` / `web-accessibility-testing` | Keep both. The first guides accessible component and interaction implementation; the second defines manual/automated test methodology and defect evidence. |
 
 These are scoped editorial decisions, not proof of behavioral independence. Revisit them after representative host-specific evaluations.
 
