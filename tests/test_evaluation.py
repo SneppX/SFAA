@@ -137,3 +137,26 @@ def test_case_manifest_rejects_duplicate_ids(tmp_path: Path) -> None:
     cases_path, results_path = _write_inputs(tmp_path, [case, case], [])
     report = evaluate_results(cases_path, results_path)
     assert any("duplicate case id" in error for error in report["errors"])
+
+
+def test_evaluator_rejects_unhashable_case_references(tmp_path: Path) -> None:
+    case = _case("malformed-references", "identifies the issue")
+    case["skill_ids"] = [["not", "a", "string"]]
+    cases_path, results_path = _write_inputs(tmp_path, [case], [])
+    report = evaluate_results(cases_path, results_path)
+    assert any("skill_ids must be a non-empty array" in error for error in report["errors"])
+
+
+def test_evaluator_rejects_duplicate_case_rubric_criteria(tmp_path: Path) -> None:
+    case = _case("duplicate-rubric", "identifies the issue")
+    case["expected"].append("identifies the issue")
+    cases_path, results_path = _write_inputs(tmp_path, [case], [])
+    report = evaluate_results(cases_path, results_path)
+    assert any("expected criteria must be unique" in error for error in report["errors"])
+
+
+def test_evaluator_rejects_invalid_case_identifiers(tmp_path: Path) -> None:
+    case = _case("Bad Case ID", "identifies the issue")
+    cases_path, results_path = _write_inputs(tmp_path, [case], [])
+    report = evaluate_results(cases_path, results_path)
+    assert any("case id must use lowercase kebab-case" in error for error in report["errors"])

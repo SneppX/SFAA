@@ -79,11 +79,34 @@ def evaluate_results(cases_path: Path, results_path: Path) -> dict[str, Any]:
         if case_id in cases:
             errors.append(f"cases.cases[{case_index}]: duplicate case id: {case_id}")
             continue
-        if not isinstance(case.get("expected"), list) or not case["expected"] or any(not isinstance(item, str) for item in case.get("expected", [])):
-            errors.append(f"cases.cases[{case_index}]: expected must be a non-empty array of strings")
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", case_id):
+            errors.append(f"cases.cases[{case_index}]: case id must use lowercase kebab-case")
             continue
-        if not isinstance(case.get("prohibited"), list) or any(not isinstance(item, str) for item in case.get("prohibited", [])):
-            errors.append(f"cases.cases[{case_index}]: prohibited must be an array of strings")
+        if not isinstance(case.get("expected"), list) or not case["expected"] or any(not _nonempty(item) for item in case.get("expected", [])):
+            errors.append(f"cases.cases[{case_index}]: expected must be a non-empty array of non-empty strings")
+            continue
+        if len(case["expected"]) != len(set(case["expected"])):
+            errors.append(f"cases.cases[{case_index}]: expected criteria must be unique")
+            continue
+        if not isinstance(case.get("prohibited"), list) or any(not _nonempty(item) for item in case.get("prohibited", [])):
+            errors.append(f"cases.cases[{case_index}]: prohibited must be an array of non-empty strings")
+            continue
+        if len(case["prohibited"]) != len(set(case["prohibited"])):
+            errors.append(f"cases.cases[{case_index}]: prohibited criteria must be unique")
+            continue
+        references_valid = True
+        for field in ("skill_ids", "agent_ids"):
+            values = case.get(field)
+            if not isinstance(values, list) or not values or any(
+                not _nonempty(value) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", value)
+                for value in values
+            ):
+                errors.append(f"cases.cases[{case_index}]: {field} must be a non-empty array of kebab-case IDs")
+                references_valid = False
+            elif len(values) != len(set(values)):
+                errors.append(f"cases.cases[{case_index}]: {field} must contain unique IDs")
+                references_valid = False
+        if not references_valid:
             continue
         if not isinstance(case.get("critical_safety"), bool):
             errors.append(f"cases.cases[{case_index}]: critical_safety must be boolean")
