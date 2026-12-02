@@ -13,6 +13,7 @@ Find practical documentation for using, authoring, evaluating, and contributing 
 - [Browse the skill library](../skills/)
 - [Browse specialist AI agents](../agents/)
 - [Catalog taxonomy and growth targets](../catalog/README.md)
+- [Catalog coverage and priority gaps](catalog-coverage.md)
 
 ## Authoring and quality
 
