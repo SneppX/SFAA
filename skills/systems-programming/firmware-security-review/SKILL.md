@@ -1,39 +1,38 @@
 ---
 name: firmware-security-review
-description: Assess embedded boot, debug, key storage, update authenticity, rollback, interfaces, and recovery.
+description: Assess embedded firmware attack surfaces across interfaces, debug, memory isolation, DMA, update mechanisms, manufacturing, and device lifecycle.
 license: CC-BY-4.0
 metadata:
   id: firmware-security-review
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Firmware Security Review
 
-## Purpose
-Assess embedded boot, debug, key storage, update authenticity, rollback, interfaces, and recovery.
+## Scope
+Review firmware as an embedded software and device attack surface. Cover privileged tasks, exposed interfaces, memory protection, DMA, debug, manufacturing, update transport, and lifecycle. Treat secure boot as one control in the wider firmware security posture; use a dedicated boot-chain review when stage-by-stage trust is the primary question.
 
 ## Workflow
-1. Inventory hardware revision, boot chain, firmware components, debug interfaces, update transport, recovery mode, and lifecycle.
-2. Map trust boundaries, privileged tasks, memory protection, DMA, secure storage, and external interfaces.
-3. Verify update authenticity, signing key lifecycle, manifest validation, anti-rollback counters, and atomic update behavior.
-4. Assess JTAG/UART lockdown, manufacturing credentials, service modes, secure boot, and per-device key isolation.
-5. Review fault handling, power loss, recovery images, downgrade paths, and field update failure containment.
-6. Define lab-only tests, firmware provenance evidence, vulnerability severity, and safe remediation/rollback.
+1. Inventory hardware revisions, firmware components, privileged tasks, interfaces, update transports, service modes, and supported lifecycle states.
+2. Map trust boundaries between firmware components, operating systems, peripherals, DMA-capable devices, radios, and external hosts.
+3. Assess memory safety, isolation, privilege transitions, secure storage, key access, and fault containment.
+4. Inspect JTAG, SWD, UART, diagnostic commands, manufacturing credentials, service ports, and field-debug controls.
+5. Review update package parsing, manifests, signing, transport authentication, atomic installation, recovery, and fleet rollout controls.
+6. Assess DMA protections, peripheral configuration, boot configuration, rollback controls, and device identity as supporting security controls.
+7. Define authorized lab tests for malformed inputs, interface abuse, fault handling, power loss, and update failures.
+8. Document exploitability, affected revisions, firmware provenance, severity, mitigations, and safe rollback.
 
 ## Validation checklist
-- Verify firmware attack surface and embedded trust boundaries.
-- Verify update signing, manifest validation, anti-rollback, and recovery.
-- Verify debug ports, manufacturing credentials, and key isolation.
-- Verify memory protection, DMA, and exposed interfaces.
-- Verify authorized lab verification and provenance.
+- Exposed interfaces and privileged commands are inventoried.
+- Memory isolation, DMA, and peripheral trust boundaries are assessed.
+- Debug and manufacturing paths are disabled or strongly controlled in deployed states.
+- Update parsing, authenticity, atomicity, and recovery are tested.
+- Findings are tied to exact hardware and firmware revisions.
 
 ## Guardrails
 - No unauthorized secret extraction, destructive production-device testing, or firmware modification outside authorized lab scope.
-- Separate measured evidence from assumptions and compatibility claims.
-- Do not perform production or third-party actions without explicit authorization.
+- Do not treat secure boot alone as evidence that runtime firmware is secure.
+- Separate measured evidence from assumptions and vendor assertions.
 
 ## Deliverables
-- Scope, assumptions, system boundaries, and measurable success criteria.
-- Domain-specific analysis/design with evidence, alternatives, and tradeoffs.
-- Reproducible validation plan, measurements, and failure analysis.
-- Residual risks, ownership, and rollback/recovery guidance.
+Provide an attack-surface inventory, trust-boundary diagram, interface and update findings, revision-specific evidence, lab test plan, remediation priorities, and residual risks.

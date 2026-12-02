@@ -1,21 +1,32 @@
 ---
 name: frontend-accessibility
-description: Improve web accessibility using semantic HTML, keyboard interaction, assistive technology, and WCAG-aligned testing.
+description: Implement accessible web interfaces and reusable components using semantic HTML, keyboard behavior, focus management, accessible names, and inclusive interaction design.
 license: CC-BY-4.0
 metadata:
   id: frontend-accessibility
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Frontend Accessibility
 
-1. Identify target WCAG conformance level and supported user journeys.
-2. Use semantic elements and correct heading structure.
-3. Ensure all interactive controls work by keyboard with visible focus.
-4. Provide accessible names, labels, status announcements, and error descriptions.
-5. Check color contrast, zoom, reflow, reduced motion, and target size.
-6. Test representative flows with screen readers and automated tools.
-7. Prefer native HTML semantics over unnecessary ARIA.
-8. Re-test after visual or interaction changes.
+## Scope
+Guide implementation of accessible UI components, layouts, and interaction states. Focus on design and engineering decisions that make interfaces usable with keyboards, screen readers, zoom, and varied input preferences. Use the dedicated accessibility-testing workflow for a formal audit matrix and defect reporting.
 
-Automated scanners find only a subset of issues; include manual keyboard and assistive-technology checks.
+## Workflow
+1. Identify the user task, target WCAG conformance level, supported browsers, and assistive-technology constraints.
+2. Prefer native semantic HTML elements and meaningful document structure over custom ARIA widgets.
+3. Implement keyboard operation, logical focus order, visible focus, focus restoration, and predictable shortcuts.
+4. Provide accessible names, labels, descriptions, status messages, and actionable form errors.
+5. Implement correct states and relationships for disclosure, tabs, dialogs, menus, validation, and asynchronous updates.
+6. Support text resizing, reflow, contrast, reduced motion, target size, and non-color cues.
+7. Use ARIA only when native semantics are insufficient; keep accessible state synchronized with actual UI state.
+8. Add component-level accessibility tests and verify representative user journeys with keyboard and assistive technology.
+9. Document known platform differences and ensure accessibility is retained during visual and interaction changes.
+
+## Guardrails
+- Do not use ARIA to compensate for incorrect native semantics.
+- Do not remove focus indicators or trap focus outside a correctly managed modal interaction.
+- Automated checks are useful but do not establish conformance.
+
+## Deliverables
+Provide component semantics, keyboard interaction model, accessible naming/state strategy, responsive behavior, implementation notes, and focused regression tests.

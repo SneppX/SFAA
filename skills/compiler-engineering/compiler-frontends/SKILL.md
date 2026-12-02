@@ -1,25 +1,30 @@
 ---
 name: compiler-frontends
-description: Design compiler front ends including lexical analysis, parsing, diagnostics, AST construction, and source location tracking.
+description: Design complete compiler front ends from lexical analysis and parsing through AST construction, source mapping, name resolution, and semantic diagnostics.
 license: CC-BY-4.0
 metadata:
   id: compiler-frontends
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Compiler Front-End Engineering
 
-## Workflow
+## Scope
+Own the compiler's source-to-semantic-representation boundary. This includes lexing, parsing, AST design, source mapping, diagnostics, name resolution, and handoff to type checking or intermediate representation. For parser algorithm design and hostile-input behavior in depth, use the dedicated language-parser engineering workflow.
 
-1. Specify the language grammar and lexical rules.
-2. Define token kinds and preserve source spans for diagnostics.
-3. Choose a parser strategy appropriate to grammar complexity.
-4. Build an AST that represents semantic constructs rather than parser implementation details.
-5. Design error recovery so one malformed construct does not hide all later diagnostics.
-6. Separate parsing from name resolution and type checking.
-7. Test valid programs, malformed input, precedence, associativity, and ambiguous constructs.
-8. Add golden tests for diagnostics and source locations.
+## Workflow
+1. Specify language syntax, lexical rules, module boundaries, declarations, and semantic constructs.
+2. Define token kinds, trivia handling, source spans, file identity, and Unicode position conventions.
+3. Select a parser strategy that fits grammar complexity and expected language evolution.
+4. Build an AST that represents language constructs rather than parser implementation details.
+5. Define diagnostic codes, source ranges, notes, recovery behavior, and stable formatting.
+6. Separate syntax construction, symbol collection, name resolution, type checking, and lowering.
+7. Preserve source provenance through desugaring and transformations needed by diagnostics or tooling.
+8. Test valid programs, malformed input, precedence, associativity, declarations, scopes, modules, and source locations.
+9. Add golden diagnostics, incremental-edit cases where relevant, and compatibility tests for language changes.
 
 ## Quality rules
+Keep grammar, AST, semantic analysis, and lowering boundaries explicit. Avoid ad hoc string splitting for real grammars. Do not let parser recovery silently produce semantically misleading trees.
 
-Avoid ad hoc string splitting for real grammars. Keep grammar, parser, AST, and semantic analysis boundaries explicit.
+## Deliverables
+Provide grammar and lexer decisions, parser integration, AST and source-map model, diagnostic contract, semantic phase boundaries, recovery behavior, and a representative regression suite.
