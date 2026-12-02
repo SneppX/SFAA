@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent directory family mapping",
+  "type": "object",
+  "required": ["schema_version", "directories"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "directories": {
+      "type": "object",
+      "additionalProperties": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"}
+    }
+  },
+  "additionalProperties": false
+}

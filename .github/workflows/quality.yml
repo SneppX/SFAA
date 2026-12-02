@@ -37,5 +37,7 @@ jobs:
         run: python -m skills_for_all validate
       - name: Audit semantic overlap candidates
         run: python -m skills_for_all.semantic_audit --root . --threshold 0.24 --top 30
+      - name: Report catalog category coverage
+        run: python -m skills_for_all coverage --root .
       - name: Compile Python package
         run: python -m compileall -q skills_for_all

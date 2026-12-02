@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "directories": {
+    "ai": "ai-and-ml",
+    "architecture": "architecture-and-technical-leadership",
+    "business": "business",
+    "compilers": "compiler-and-language",
+    "cybersecurity": "cybersecurity",
+    "data": "software-engineering",
+    "database": "database",
+    "databases": "database",
+    "devops": "devops",
+    "documentation": "documentation",
+    "engineering": "software-engineering",
+    "game": "game",
+    "game-development": "game",
+    "ml": "ai-and-ml",
+    "mobile": "mobile",
+    "networking": "cloud-and-infrastructure",
+    "quality": "qa-and-testing",
+    "research": "research",
+    "security": "cybersecurity",
+    "software": "software-engineering",
+    "systems": "systems-and-kernel",
+    "web": "web"
+  }
+}

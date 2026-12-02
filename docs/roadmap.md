@@ -13,6 +13,7 @@
 - [x] Add starter coverage for systems, compiler, AI, cybersecurity, database, infrastructure, web, mobile, and game development.
 - [ ] Evaluate representative tasks and promote only reviewed entries to stable.
 - [x] Add a structured host/model evaluation result schema and conservative human-review scorer; keep promotion manual.
+- [x] Add automated skill-category and agent-family coverage reporting against long-term targets.
 
 ## Stage 3 — Scale responsibly
 - [x] Complete the initial 100/100 catalog milestone with static quality gates.

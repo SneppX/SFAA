@@ -6,6 +6,7 @@ import argparse
 import json
 from pathlib import Path
 
+from skills_for_all.coverage import coverage_report
 from skills_for_all.evaluation import evaluate_results
 from skills_for_all.validator import validate_repository
 
@@ -13,7 +14,7 @@ from skills_for_all.validator import validate_repository
 def main() -> int:
     parser = argparse.ArgumentParser(prog="skills-for-all")
     parser.add_argument(
-        "command", choices=("validate", "catalog", "evaluate"), nargs="?", default="validate"
+        "command", choices=("validate", "catalog", "evaluate", "coverage"), nargs="?", default="validate"
     )
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument(
@@ -32,6 +33,13 @@ def main() -> int:
 
     if args.json and args.command != "validate":
         parser.error("--json is only supported with the validate command")
+
+    if args.command == "coverage":
+        if args.strict:
+            parser.error("--strict is not supported with coverage")
+        report = coverage_report(args.root)
+        print(json.dumps(report, indent=2, sort_keys=True))
+        return 1 if report["errors"] else 0
 
     if args.command == "evaluate":
         if args.results is None:
