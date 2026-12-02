@@ -18,7 +18,8 @@ def test_website_catalog_builds_from_canonical_content(tmp_path: Path) -> None:
     )
     payload = json.loads(output.read_text(encoding="utf-8"))
     assert payload["schema_version"] == 1
-    assert payload["skills"] == 173
-    assert payload["agents"] == 170
+    assert payload["skills"] == sum(entry["kind"] == "skill" for entry in payload["entries"])
+    assert payload["agents"] == sum(entry["kind"] == "agent" for entry in payload["entries"])
+    assert payload["categories"] == 21
     assert any(entry["id"] == "binary-static-analysis" for entry in payload["entries"])
     assert "Generated 343 catalog records" in result.stdout

@@ -31,8 +31,8 @@ def main(argv: list[str] | None = None) -> int:
     show.add_argument("entry_id")
 
     updater = commands.add_parser("update", help="Check for and install SFAA updates")
-    updater.add_argument("--check", action="store_true", help="Check without installing")
-    updater.add_argument("--channel", choices=("stable", "beta"), default="stable")
+    updater.add_argument("--check", "--no-install", dest="check", action="store_true", help="Check without installing")
+    updater.add_argument("--channel", choices=("stable", "beta"), default="stable", help="Release channel (default: stable)")
     updater.add_argument("--version", dest="target_version", help="Install a specific published version")
 
     commands.add_parser("version", help="Display the installed version")

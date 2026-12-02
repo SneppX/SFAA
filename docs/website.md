@@ -1,21 +1,37 @@
-# Official SFAA Website
+# SFAA website architecture
 
-The website is the public discovery and documentation interface for Skills for All AI. The repository remains the canonical source for skill and agent definitions.
+The static website in `website/` is the public discovery, documentation, and
+release interface. The Git repository remains the canonical source of skill and
+agent definitions.
 
-## Initial architecture
+## Build inputs and generated data
 
-- Static HTML, CSS, and small progressive-enhancement scripts.
-- No mandatory backend, database, analytics, or paid API.
-- Responsive layouts and accessible navigation.
-- Search-engine metadata, canonical URLs, sitemap, robots policy, and Open Graph metadata.
-- Catalog pages generated from canonical repository data in a future build step.
-- Version-aware documentation and verified release links.
-- Free static hosting such as GitHub Pages or Cloudflare Pages.
+Run:
 
-## Planned pages
+```bash
+python scripts/build_website_catalog.py --root . --output website/data/catalog.json
+```
 
-Home, skills explorer, agents explorer, category landing pages, cybersecurity, reverse engineering, skill detail, agent detail, documentation, Python SDK, CLI, MCP integrations, compatibility, evaluations, releases, roadmap, contributing, security, licensing, and about.
+The generated JSON index contains catalog records and current skill, agent, and
+category totals. The homepage reads those totals at runtime instead of relying
+on manually maintained counts. The catalog explorer uses the same generated
+index.
 
-## Deployment policy
+## Pages
 
-Website source is not evidence of a live deployment. Configure a hosting provider before enabling deployment automation. Validate links, accessibility, metadata, mobile layout, and generated catalog freshness before public launch.
+- `index.html`: project overview and current catalog totals.
+- `catalog.html`: client-side catalog search and filters.
+- `mcp.html`: local MCP installation and security boundaries.
+- `releases.html`: release notes and assets loaded from the official GitHub
+  Releases API.
+
+Release metadata is rendered with DOM text APIs, not HTML injection. Asset
+links are limited to HTTPS GitHub download hosts. If GitHub is unavailable, the
+release page provides a canonical repository link and an explicit fallback.
+
+## Deployment
+
+The site is static and requires no database, server runtime, analytics, or paid
+service. Generate the catalog index before deployment. The configured canonical
+URL currently targets GitHub Pages; source files do not prove that Pages is
+enabled or that a deployment is live.

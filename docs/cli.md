@@ -1,0 +1,31 @@
+# SFAA CLI reference
+
+The `sfaa` command is installed with the Python distribution.
+
+## Catalog
+
+- `sfaa --version` — print the installed package version.
+- `sfaa version` — print version information.
+- `sfaa list skills` — list skills.
+- `sfaa list agents` — list specialist agents.
+- `sfaa search skills "kernel development"` — search skills.
+- `sfaa search agents "reverse engineering"` — search agents.
+- `sfaa show skill <skill-id>` — print a complete skill definition.
+- `sfaa show agent <agent-id>` — print a complete agent definition.
+
+Search supports `--limit` and `--category`.
+
+## MCP
+
+Install the optional extra with `python -m pip install "sfaa[mcp]"`, then run
+`sfaa mcp serve`. See [the MCP guide](mcp.md) for transports and host setup.
+
+## Updates
+
+- `sfaa update` — check the stable channel and automatically update when possible.
+- `sfaa update --check` — check without installing.
+- `sfaa update --no-install` — alias for `--check`.
+- `sfaa update --channel beta` — check stable and prerelease versions.
+- `sfaa update --version 0.2.1` — request a specific published version.
+
+See [the update manager guide](updating.md) for installation and security behavior.
