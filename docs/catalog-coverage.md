@@ -1,6 +1,6 @@
 # Catalog Coverage Snapshot
 
-<text>Snapshot date: 2026-12-02. The repository contains 150 skills and 150 agents. Percentages measure inventory against long-term allocation targets; they do not measure quality, behavioral capability, compatibility, or stability.</text>
+Snapshot date: 2026-12-02. The repository contains 150 skills and 150 agents. Percentages measure inventory against long-term allocation targets; they do not measure quality, behavioral capability, compatibility, or stability.
 
 ## Skills by category
 
