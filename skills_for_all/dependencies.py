@@ -5,7 +5,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
-from skills_for_all.validator import validate_repository
+from skills_for_all.validator import _read_entry, validate_repository
 
 
 def _coverage(total: int, covered: int) -> dict[str, Any]:
@@ -22,6 +22,7 @@ def dependency_report(root: Path) -> dict[str, Any]:
     Uncovered entries are reported as quality gaps, not validation errors:
     an entry can be useful before a matching behavioral case is authored.
     """
+    root = root.resolve()
     validation = validate_repository(root)
     errors = [
         f"{issue['path']}: {issue['message']}"
@@ -37,7 +38,8 @@ def dependency_report(root: Path) -> dict[str, Any]:
     required_links = 0
     optional_links = 0
     for agent in validation["agent_entries"]:
-        skill_config = agent["metadata"].get("skills", {}) or {}
+        metadata, _ = _read_entry(root / agent["path"])
+        skill_config = metadata.get("skills", {}) or {}
         for skill_id in skill_config.get("required", []):
             agent_links[skill_id].add(agent["id"])
             required_links += 1
