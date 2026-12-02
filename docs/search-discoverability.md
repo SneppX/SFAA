@@ -4,7 +4,7 @@ This document defines how Skills for All AI should be presented and discovered w
 
 ## Current search status
 
-The GitHub repository is private. Public search engines and unauthenticated visitors cannot discover its contents as a public project while that remains true. Repository metadata and content can be prepared in advance, but public indexing cannot be completed until visibility is changed to Public.
+The GitHub repository is public. Its contents are now accessible to unauthenticated visitors and eligible crawlers. Public visibility does not guarantee indexing, ranking, or traffic; search engines control their own crawl and indexing schedules and policies.
 
 The website is intentionally deferred. Therefore, this phase covers GitHub repository discovery and documentation quality, not full website SEO. A future website will need its own page titles, meta descriptions, canonical URLs, sitemap, robots policy, structured data, and social metadata.
 
@@ -55,7 +55,7 @@ Recommended repository topics (all are directly relevant; GitHub allows up to 20
 - `devops`
 - `python`
 
-Do not set a homepage URL until a real documentation website or maintained project page exists. Do not describe the project as a marketplace or claim that all entries are production-ready.
+The About description and topics are recommendations until their saved repository settings are independently verified. Do not set a homepage URL until a real documentation website or maintained project page exists. Do not describe the project as a marketplace or claim that all entries are production-ready.
 
 ## Frequently asked questions
 
@@ -95,10 +95,10 @@ A custom GitHub social preview should be created and configured in repository se
 
 ## Release gates
 
-- [ ] Repository visibility is Public.
+- [x] Repository visibility is Public.
 - [ ] About description and relevant topics are saved in GitHub repository settings.
 - [ ] A truthful social preview image is configured.
-- [ ] Public README, license display, and clone access are verified.
+- [x] Public README and license files are accessible.
 - [ ] Third-party provenance and attribution review is complete.
 - [ ] Search and traffic baselines are recorded after public release.
 
