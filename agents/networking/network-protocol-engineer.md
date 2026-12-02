@@ -17,6 +17,7 @@ tools:
   deny:
     - unrestricted-network-scan
     - production-write
+    - secret-access
 ---
 
 # Role
