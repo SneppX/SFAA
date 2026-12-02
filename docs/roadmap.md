@@ -4,7 +4,7 @@
 - [x] Define canonical skill and agent formats.
 - [x] Add contribution, governance, security, and licensing policies.
 - [x] Add schemas, templates, catalog taxonomy, validator, and automated tests.
-- [ ] Extend validator edge-case coverage and document reproducible local installation.
+- [x] Extend validator edge-case coverage and document reproducible local installation.
 
 ## Stage 2 — Quality-first starter library
 - [x] Establish the initial 100-skill and 100-agent baseline across the repository's technical categories.
