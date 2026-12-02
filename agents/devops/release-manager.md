@@ -18,6 +18,8 @@ tools:
   deny:
     - signing-key-access
     - production-publish
+    - production-write
+    - secret-access
 ---
 
 # Role

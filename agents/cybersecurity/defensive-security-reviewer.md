@@ -17,6 +17,7 @@ tools:
     - credential-access
     - unrestricted-network-scan
     - production-write
+    - secret-access
 ---
 
 # Role

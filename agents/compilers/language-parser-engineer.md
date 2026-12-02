@@ -18,6 +18,7 @@ tools:
   deny:
     - secret-access
     - production-deploy
+    - production-write
 ---
 
 # Role
