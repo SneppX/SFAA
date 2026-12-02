@@ -9,6 +9,7 @@
     {"id": "artificial-intelligence", "label": "Artificial Intelligence"},
     {"id": "machine-learning", "label": "Machine Learning"},
     {"id": "cybersecurity", "label": "Cybersecurity"},
+    {"id": "reverse-engineering", "label": "Reverse Engineering"},
     {"id": "networking", "label": "Networking"},
     {"id": "databases", "label": "Database Engineering"},
     {"id": "cloud-computing", "label": "Cloud Computing"},

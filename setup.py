@@ -25,6 +25,10 @@ class build_py(_build_py):
                     dirs_exist_ok=True,
                     ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
                 )
+        for name in ("LICENSE", "LICENSE-CONTENT"):
+            source = ROOT / name
+            if source.is_file():
+                shutil.copy2(source, destination / name)
 
     def get_outputs(self, include_bytecode=1):
         outputs = list(super().get_outputs(include_bytecode))

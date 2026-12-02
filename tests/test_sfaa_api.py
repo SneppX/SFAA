@@ -53,3 +53,16 @@ def test_unknown_entry_and_invalid_search_are_rejected(tmp_path: Path) -> None:
 def test_missing_catalog_is_explicit(tmp_path: Path) -> None:
     with pytest.raises(FileNotFoundError):
         SFAA(tmp_path)
+
+
+def test_exact_phrase_identifier_ranks_above_longer_containing_identifier(tmp_path: Path) -> None:
+    root = _repository(tmp_path)
+    for skill_id in ("threat-modeling", "game-anti-cheat-threat-modeling"):
+        folder = root / "skills" / "security" / skill_id
+        folder.mkdir(parents=True)
+        (folder / "SKILL.md").write_text(
+            f"---\nname: {skill_id}\ndescription: Review threats.\nmetadata:\n  id: {skill_id}\n---\nAnalyze the threat model.\n",
+            encoding="utf-8",
+        )
+    sdk = SFAA(root)
+    assert sdk.skills.search("threat modeling")[0].id == "threat-modeling"

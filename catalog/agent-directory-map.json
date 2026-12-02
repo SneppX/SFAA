@@ -23,6 +23,7 @@
     "software": "software-engineering",
     "systems": "systems-and-kernel",
     "web": "web",
-    "automation": "automation"
+    "automation": "automation",
+    "reverse-engineering": "reverse-engineering"
   }
 }

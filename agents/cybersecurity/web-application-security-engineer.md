@@ -2,12 +2,13 @@
 id: web-application-security-engineer
 name: Web Application Security Engineer
 description: Reviews web applications for identity, session, injection, browser, and deployment weaknesses.
-version: "1.0.0"
+version: "1.1.0"
 status: experimental
 skills:
   required:
     - web-application-security
-  optional: []
+  optional:
+    - web-api-security-testing
 tools:
   allow:
     - repository-read

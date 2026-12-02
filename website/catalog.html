@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Search the Skills for All AI catalog of reusable skills and specialist agents across cybersecurity, reverse engineering, systems programming, and AI.">
+<meta name="theme-color" content="#0b1020">
+<link rel="canonical" href="https://ammar49-cyber.github.io/Skills-for-all-AI/catalog.html">
+<title>Explore the Catalog — SFAA</title>
+<link rel="stylesheet" href="assets/styles.css"><link rel="stylesheet" href="catalog.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="./"><span class="brand-mark">S</span>SFAA</a><nav aria-label="Main navigation"><a href="./">Home</a><a href="#catalog">Catalog</a><a href="https://github.com/ammar49-cyber/Skills-for-all-AI">GitHub ↗</a></nav></header>
+<main class="catalog-main" id="catalog">
+<section class="catalog-hero"><div class="eyebrow">DISCOVER THE LIBRARY</div><h1>Find your next<br><span>specialist workflow.</span></h1><p>Search reusable skills and agent definitions from the canonical SFAA repository.</p></section>
+<section class="catalog-controls" aria-label="Catalog search and filters">
+<label for="catalog-search">Search the catalog</label>
+<input id="catalog-search" type="search" placeholder="Try binary analysis, malware triage, kernel engineering…" autocomplete="off">
+<div class="catalog-filters"><select id="catalog-kind" aria-label="Resource type"><option value="all">All resources</option><option value="skill">Skills</option><option value="agent">Agents</option></select><select id="catalog-category" aria-label="Category"><option value="all">All categories</option></select></div>
+<div class="catalog-summary"><span id="catalog-count" aria-live="polite">Loading catalog…</span><span>Search runs locally in your browser.</span></div>
+</section>
+<section id="catalog-results" class="catalog-results" aria-live="polite"><p class="catalog-empty">Loading catalog data…</p></section>
+</main>
+<footer><a class="brand" href="./"><span class="brand-mark">S</span>SFAA</a><span>Canonical definitions remain in the GitHub repository.</span><a href="https://github.com/ammar49-cyber/Skills-for-all-AI">Source ↗</a></footer>
+<script src="catalog.js" defer></script>
+</body></html>

@@ -2,13 +2,14 @@
 id: network-protocol-engineer
 name: Network Protocol Engineer
 description: Designs and reviews application protocols with robust framing, versioning, interoperability, and security properties.
-version: "1.0.0"
+version: "1.1.0"
 status: experimental
 skills:
   required:
     - protocol-design
   optional:
     - testing-strategy
+    - protocol-reverse-engineering
 tools:
   allow:
     - repository-read

@@ -115,12 +115,14 @@ class _Collection:
         if not 1 <= limit <= 200:
             raise ValueError("limit must be between 1 and 200.")
         terms = query.casefold().split()
+        normalized_query = "-".join(re.findall(r"[a-z0-9]+", query.casefold()))
         matches: list[tuple[int, CatalogEntry]] = []
         for entry in self._entries():
             if category and entry.category != category:
                 continue
             haystack = " ".join((entry.id, entry.name, entry.description, entry.content)).casefold()
-            score = sum(3 if term in entry.name.casefold() else 2 if term in entry.id else 1 for term in terms if term in haystack)
+            phrase_score = 100 if entry.id == normalized_query else 50 if normalized_query in entry.id else 0
+            score = phrase_score + sum(3 if term in entry.name.casefold() else 2 if term in entry.id else 1 for term in terms if term in haystack)
             if score == len(terms):
                 matches.append((score, entry))
             elif all(term in haystack for term in terms):
