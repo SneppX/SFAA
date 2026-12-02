@@ -1,6 +1,6 @@
 # AI Skills Library
 
-Browse 50 reusable AI skills for software development, systems engineering, AI and machine learning, cybersecurity, infrastructure, databases, and related technical work.
+Browse 60 reusable AI skills for software development, systems engineering, AI and machine learning, cybersecurity, infrastructure, databases, and related technical work.
 
 Each skill is a focused workflow stored in a `SKILL.md` file. Read the skill before importing it, check the host's supported skill format, and adapt tool instructions to the permissions available in your environment. All current entries are experimental pending task-level evaluation.
 
@@ -109,6 +109,19 @@ Each skill is a focused workflow stored in a `SKILL.md` file. Read the skill bef
 ### Web Development
 
 - [Frontend Accessibility](../skills/web-development/frontend-accessibility/SKILL.md)
+
+## Newly added skills
+
+- [Cloud Cost Optimization](../skills/cloud-computing/cloud-cost-optimization/SKILL.md)
+- [Data Quality Engineering](../skills/data-science/data-quality-engineering/SKILL.md)
+- [Product Discovery](../skills/business/product-discovery/SKILL.md)
+- [Technical Roadmapping](../skills/business/technical-roadmapping/SKILL.md)
+- [Kernel Concurrency Analysis](../skills/operating-systems/kernel-concurrency-analysis/SKILL.md)
+- [Intermediate Representation Design](../skills/compiler-engineering/intermediate-representation-design/SKILL.md)
+- [Language Parser Engineering](../skills/programming-languages/language-parser-engineering/SKILL.md)
+- [API Authentication Design](../skills/web-development/api-authentication-design/SKILL.md)
+- [Mobile Release Engineering](../skills/mobile-development/mobile-release-engineering/SKILL.md)
+- [Game Networking](../skills/game-development/game-networking/SKILL.md)
 
 ## Use and contribute
 

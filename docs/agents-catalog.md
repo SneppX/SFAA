@@ -1,6 +1,6 @@
 # Specialist AI Agents Library
 
-Browse 50 specialist AI agent definitions for architecture, engineering, AI systems, compilers, cybersecurity, databases, DevOps, networking, operating systems, and more.
+Browse 60 specialist AI agent definitions for architecture, engineering, AI systems, compilers, cybersecurity, databases, DevOps, networking, operating systems, and more.
 
 An agent definition specifies a role, responsibilities, skill dependencies, tool boundaries, and completion expectations. A Markdown definition is not automatically executable in every AI host. All current entries are experimental pending representative task evaluation.
 
@@ -109,6 +109,19 @@ An agent definition specifies a role, responsibilities, skill dependencies, tool
 ### Web
 
 - [Accessibility Engineer](../agents/web/accessibility-engineer.md)
+
+## Newly added agents
+
+- [Cloud Cost Optimization Architect](../agents/architecture/cloud-cost-optimization-architect.md)
+- [Data Quality Engineer](../agents/data/data-quality-engineer.md)
+- [Product Discovery Lead](../agents/business/product-discovery-lead.md)
+- [Technical Program Manager](../agents/business/technical-program-manager.md)
+- [Kernel Concurrency Engineer](../agents/systems/kernel-concurrency-engineer.md)
+- [Intermediate Representation Engineer](../agents/compilers/intermediate-representation-engineer.md)
+- [Language Parser Engineer](../agents/compilers/language-parser-engineer.md)
+- [API Authentication Engineer](../agents/web/api-authentication-engineer.md)
+- [Mobile Release Engineer](../agents/mobile/mobile-release-engineer.md)
+- [Game Network Engineer](../agents/game-development/game-network-engineer.md)
 
 ## Use and contribute
 
