@@ -2,7 +2,7 @@
 
 > A curated repository of reusable AI skills and specialist agent definitions for coding assistants, LLM workflows, and technical engineering work.
 
-Skills for All AI contains 100 experimental skills and 100 experimental specialist agents. Entries are organized by technical category. Experimental status means that static repository validation has passed, but broad host-level behavioral evaluation has not yet justified stable promotion.
+Skills for All AI currently contains 161 experimental skills and 164 experimental specialist agents. Entries are organized by technical category and linked through stable identifiers. Experimental status means that static repository validation has passed, but broad host-level behavioral evaluation has not yet justified stable promotion.
 
 ## Primary navigation
 
@@ -12,9 +12,10 @@ Skills for All AI contains 100 experimental skills and 100 experimental speciali
 - [Documentation index](docs/index.md)
 - [Machine-readable category taxonomy](catalog/categories.json)
 - [Long-term category targets](catalog/targets.json)
-
-- [Frequently asked questions](docs/faq.md)
-- [Catalog provenance audit](docs/provenance-audit.md)
+- [Catalog coverage report](docs/catalog-coverage.md)
+- [Skill-agent and evaluation coverage](docs/dependency-coverage.md)
+- [Catalog milestones](docs/catalog-milestones.md)
+- [Project roadmap](docs/roadmap.md)
 
 ## Authoring and quality
 
@@ -22,16 +23,20 @@ Skills for All AI contains 100 experimental skills and 100 experimental speciali
 - [Skill authoring](docs/skill-authoring.md)
 - [Agent authoring](docs/agent-authoring.md)
 - [Quality standards and status levels](docs/quality-standards.md)
+- [Semantic-overlap review](docs/semantic-overlap-review.md)
 - [Compatibility policy](docs/compatibility.md)
 - [Evaluation cases and process](evaluations/README.md)
+- [Evaluation result records](evaluations/results/README.md)
 
 ## Security, licensing, and governance
 
 - [Security policy](SECURITY.md)
 - [Security guidance](docs/security.md)
+- [Catalog provenance audit](docs/provenance-audit.md)
 - [Content license: CC BY 4.0](LICENSE-CONTENT)
 - [Software license: Apache-2.0](LICENSE)
 - [Third-party attribution and contribution rules](CONTRIBUTING.md)
+- [Licensing guide](docs/licensing.md)
 - [Governance](GOVERNANCE.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)
 
