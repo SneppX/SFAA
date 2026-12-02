@@ -1,6 +1,6 @@
 # Specialist AI Agents Library
 
-Browse 60 specialist AI agent definitions for architecture, engineering, AI systems, compilers, cybersecurity, databases, DevOps, networking, operating systems, and more.
+Browse 70 specialist AI agent definitions for architecture, engineering, AI systems, compilers, cybersecurity, databases, DevOps, networking, operating systems, and more.
 
 An agent definition specifies a role, responsibilities, skill dependencies, tool boundaries, and completion expectations. A Markdown definition is not automatically executable in every AI host. All current entries are experimental pending representative task evaluation.
 
@@ -122,6 +122,19 @@ An agent definition specifies a role, responsibilities, skill dependencies, tool
 - [API Authentication Engineer](../agents/web/api-authentication-engineer.md)
 - [Mobile Release Engineer](../agents/mobile/mobile-release-engineer.md)
 - [Game Network Engineer](../agents/game-development/game-network-engineer.md)
+
+## Newly added agents — milestone 3
+
+- [Network Protocol Fuzzing Engineer](../agents/networking/network-protocol-fuzzing-engineer.md)
+- [Database Performance Engineer](../agents/databases/database-performance-engineer.md)
+- [Model Serving Reliability Engineer](../agents/ai/model-serving-reliability-engineer.md)
+- [Container Hardening Engineer](../agents/devops/container-hardening-engineer.md)
+- [Software Supply Chain Engineer](../agents/devops/software-supply-chain-engineer.md)
+- [Privacy Engineer](../agents/cybersecurity/privacy-engineer.md)
+- [Embedded Debugging Engineer](../agents/systems/embedded-debugging-engineer.md)
+- [Frontend Performance Engineer](../agents/web/frontend-performance-engineer.md)
+- [Technical Research Analyst](../agents/research/technical-research-analyst.md)
+- [Machine Learning Reliability Engineer](../agents/ml/ml-reliability-engineer.md)
 
 ## Use and contribute
 

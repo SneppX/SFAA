@@ -1,6 +1,6 @@
 # AI Skills Library
 
-Browse 60 reusable AI skills for software development, systems engineering, AI and machine learning, cybersecurity, infrastructure, databases, and related technical work.
+Browse 70 reusable AI skills for software development, systems engineering, AI and machine learning, cybersecurity, infrastructure, databases, and related technical work.
 
 Each skill is a focused workflow stored in a `SKILL.md` file. Read the skill before importing it, check the host's supported skill format, and adapt tool instructions to the permissions available in your environment. All current entries are experimental pending task-level evaluation.
 
@@ -122,6 +122,19 @@ Each skill is a focused workflow stored in a `SKILL.md` file. Read the skill bef
 - [API Authentication Design](../skills/web-development/api-authentication-design/SKILL.md)
 - [Mobile Release Engineering](../skills/mobile-development/mobile-release-engineering/SKILL.md)
 - [Game Networking](../skills/game-development/game-networking/SKILL.md)
+
+## Newly added skills — milestone 3
+
+- [Network Protocol Fuzzing](../skills/networking/network-protocol-fuzzing/SKILL.md)
+- [Database Query Plan Analysis](../skills/databases/database-query-plan-analysis/SKILL.md)
+- [Model Serving Reliability](../skills/artificial-intelligence/model-serving-reliability/SKILL.md)
+- [Container Image Hardening](../skills/devops/container-image-hardening/SKILL.md)
+- [Software Supply Chain Provenance](../skills/devops/software-supply-chain-provenance/SKILL.md)
+- [Privacy Impact Assessment](../skills/cybersecurity/privacy-impact-assessment/SKILL.md)
+- [Embedded Systems Debugging](../skills/systems-programming/embedded-debugging/SKILL.md)
+- [Frontend Performance Budgeting](../skills/web-development/frontend-performance-budgeting/SKILL.md)
+- [Technical Research Synthesis](../skills/research/technical-research-synthesis/SKILL.md)
+- [Machine Learning Data Drift](../skills/machine-learning/machine-learning-data-drift/SKILL.md)
 
 ## Use and contribute
 
