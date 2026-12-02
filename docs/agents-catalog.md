@@ -1,6 +1,6 @@
 # Specialist AI Agents Library
 
-Browse 80 specialist AI agent definitions for architecture, engineering, AI systems, compilers, cybersecurity, databases, DevOps, networking, operating systems, and more.
+Browse 100 specialist AI agent definitions for architecture, engineering, AI systems, compilers, cybersecurity, databases, DevOps, networking, operating systems, and more.
 
 An agent definition specifies a role, responsibilities, skill dependencies, tool boundaries, and completion expectations. A Markdown definition is not automatically executable in every AI host. All current entries are experimental pending representative task evaluation.
 
@@ -148,6 +148,29 @@ An agent definition specifies a role, responsibilities, skill dependencies, tool
 - [AI Model Risk Analyst](../agents/ai/ai-model-risk-analyst.md)
 - [Offline-First Mobile Engineer](../agents/mobile/offline-first-mobile-engineer.md)
 - [Game Server Reliability Engineer](../agents/game-development/game-server-reliability-engineer.md)
+
+## Newly added agents — milestone 5
+
+- [Codebase Migration Architect](../agents/engineering/codebase-migration-architect.md)
+- [Dependency Maintenance Engineer](../agents/devops/dependency-maintenance-engineer.md)
+- [Incident Postmortem Facilitator](../agents/engineering/incident-postmortem-facilitator.md)
+- [Memory Allocator Engineer](../agents/systems/memory-allocator-engineer.md)
+- [Filesystem Recovery Engineer](../agents/systems/filesystem-recovery-engineer.md)
+- [Compiler Debug Information Engineer](../agents/compilers/compiler-debug-info-engineer.md)
+- [Language Module System Engineer](../agents/compilers/language-module-system-engineer.md)
+- [Secrets Management Engineer](../agents/cybersecurity/secrets-management-engineer.md)
+- [Security Forensics Analyst](../agents/cybersecurity/security-forensics-analyst.md)
+- [Distributed Database Engineer](../agents/databases/distributed-database-engineer.md)
+- [Cloud Network Security Architect](../agents/architecture/cloud-network-security-architect.md)
+- [Release Rollback Engineer](../agents/devops/release-rollback-engineer.md)
+- [Web Accessibility Test Engineer](../agents/web/web-accessibility-test-engineer.md)
+- [Mobile App Security Engineer](../agents/mobile/mobile-app-security-engineer.md)
+- [Network Traffic Analyst](../agents/networking/network-traffic-analyst.md)
+- [Benchmark Methodology Researcher](../agents/research/benchmark-methodology-researcher.md)
+- [ML Robustness Engineer](../agents/ml/ml-robustness-engineer.md)
+- [AI Agent Safety Engineer](../agents/ai/ai-agent-safety-engineer.md)
+- [Pricing Experiment Analyst](../agents/business/pricing-experiment-analyst.md)
+- [Game Client Security Engineer](../agents/game-development/game-client-security-engineer.md)
 
 ## Use and contribute
 

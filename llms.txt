@@ -2,7 +2,7 @@
 
 > A curated repository of reusable AI skills and specialist agent definitions for coding assistants, LLM workflows, and technical engineering work.
 
-Skills for All AI contains 80 experimental skills and 80 experimental specialist agents. Entries are organized by technical category. Experimental status means that static repository validation has passed, but broad host-level behavioral evaluation has not yet justified stable promotion.
+Skills for All AI contains 100 experimental skills and 100 experimental specialist agents. Entries are organized by technical category. Experimental status means that static repository validation has passed, but broad host-level behavioral evaluation has not yet justified stable promotion.
 
 ## Primary navigation
 

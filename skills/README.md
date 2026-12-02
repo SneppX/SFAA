@@ -1,6 +1,6 @@
 # AI Skills Library
 
-Browse 80 reusable AI skills for software development, systems engineering, AI and machine learning, cybersecurity, infrastructure, databases, and related technical work.
+Browse 100 reusable AI skills for software development, systems engineering, AI and machine learning, cybersecurity, infrastructure, databases, and related technical work.
 
 Each skill is a focused workflow stored in a `SKILL.md` file. Read the skill before importing it, check the host's supported skill format, and adapt tool instructions to the permissions available in your environment. All current entries are experimental pending task-level evaluation.
 
@@ -148,6 +148,29 @@ Each skill is a focused workflow stored in a `SKILL.md` file. Read the skill bef
 - [AI Model Risk Assessment](../skills/artificial-intelligence/ai-model-risk-assessment/SKILL.md)
 - [Offline-First Mobile Architecture](../skills/mobile-development/offline-first-mobile-architecture/SKILL.md)
 - [Game Server Capacity Planning](../skills/game-development/game-server-capacity-planning/SKILL.md)
+
+## Newly added skills — milestone 5
+
+- [Codebase Migration Planning](../skills/software-engineering/codebase-migration-planning/SKILL.md)
+- [Dependency Upgrade Management](../skills/software-engineering/dependency-upgrade-management/SKILL.md)
+- [Incident Postmortem](../skills/software-engineering/incident-postmortem/SKILL.md)
+- [Memory Allocator Design](../skills/systems-programming/memory-allocator-design/SKILL.md)
+- [Filesystem Crash Consistency](../skills/operating-systems/filesystem-crash-consistency/SKILL.md)
+- [Compiler Debug Information](../skills/compiler-engineering/compiler-debug-information/SKILL.md)
+- [Language Module System Design](../skills/programming-languages/language-module-system-design/SKILL.md)
+- [Secure Secret Management](../skills/cybersecurity/secure-secret-management/SKILL.md)
+- [Security Incident Forensics](../skills/cybersecurity/security-incident-forensics/SKILL.md)
+- [Distributed Database Consistency](../skills/databases/distributed-database-consistency/SKILL.md)
+- [Cloud Network Segmentation](../skills/cloud-computing/cloud-network-segmentation/SKILL.md)
+- [Release Rollback Engineering](../skills/devops/release-rollback-engineering/SKILL.md)
+- [Web Accessibility Testing](../skills/web-development/web-accessibility-testing/SKILL.md)
+- [Mobile App Security](../skills/mobile-development/mobile-app-security/SKILL.md)
+- [Network Traffic Analysis](../skills/networking/network-traffic-analysis/SKILL.md)
+- [Benchmark Methodology](../skills/research/benchmark-methodology/SKILL.md)
+- [Model Evaluation Robustness](../skills/machine-learning/model-evaluation-robustness/SKILL.md)
+- [AI Agent Tool Safety](../skills/artificial-intelligence/ai-agent-tool-safety/SKILL.md)
+- [Pricing Experiment Design](../skills/business/pricing-experiment-design/SKILL.md)
+- [Game Client Security](../skills/game-development/game-client-security/SKILL.md)
 
 ## Use and contribute
 
