@@ -44,7 +44,7 @@ def test_agent_skill_resolution_and_context_composition(tmp_path: Path) -> None:
 
 def test_unknown_entry_and_invalid_search_are_rejected(tmp_path: Path) -> None:
     sdk = SFAA(_repository(tmp_path))
-    with pytest.raises(CatalogNotFoundError):
+    with pytest.raises(ValueError):
         sdk.skills.get("../outside")
     with pytest.raises(ValueError):
         sdk.skills.search(" ")

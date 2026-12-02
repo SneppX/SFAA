@@ -140,6 +140,10 @@ class SFAA:
     def __init__(self, root: str | Path | None = None) -> None:
         if root is None:
             candidate = Path(__file__).resolve().parent / "data"
+            if not (candidate / "skills").is_dir() or not (candidate / "agents").is_dir():
+                source_root = Path(__file__).resolve().parent.parent
+                if (source_root / "skills").is_dir() and (source_root / "agents").is_dir():
+                    candidate = source_root
         else:
             candidate = Path(root).expanduser().resolve()
             if (candidate / "skills").is_dir() and (candidate / "agents").is_dir():
