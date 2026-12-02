@@ -32,7 +32,7 @@ Scores are ranking signals only. They are not proof of duplication or equivalenc
 
 ## Remediation from review
 
-The `accessibility-engineer` agent previously described itself as an accessibility evaluator while requiring the implementation-oriented `frontend-accessibility` skill. Its role, responsibilities, outputs, and optional testing dependency are now aligned with implementation. Formal audits remain the responsibility of `web-accessibility-test-engineer`. A dedicated implementation evaluation case was added.
+The `accessibility-engineer` agent previously described itself as an accessibility evaluator while requiring the implementation-oriented `frontend-accessibility` skill. Its role, responsibilities, outputs, and optional testing dependency are now aligned with implementation. Formal audits remain the responsibility of `web-accessibility-test-engineer`. A dedicated implementation evaluation case was added. Focused cases now also cover parser recovery, database plan diagnosis, semantic-preserving SQL optimization, inference-service implementation, serving reliability, and manual accessibility testing, exercising the highest-overlap boundaries.
 
 No entries were merged or deleted: the reviewed pairs have complementary task boundaries. All entries remain experimental pending host-specific behavioral evaluations and human approval.
 
