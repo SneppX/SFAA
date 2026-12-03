@@ -18,4 +18,4 @@ The current catalog snapshot (2026-12-03) contains 194 skills, 183 agents, and 1
 
 A skill may legitimately have multiple agent consumers, and a single evaluation case may cover multiple related entries. Do not force one-to-one mappings or create shallow cases merely to increase percentages.
 
-CI prints the report on Python 3.10, 3.12, and 3.13. Coverage gaps do not fail validation; malformed references continue to fail the repository validator.
+CI prints the report on Python 3.10, 3.12, and 3.13. A repository-level regression test now fails if any skill lacks an agent link or evaluation case, or any agent lacks an evaluation case. These gates enforce catalog linkage and case-definition coverage—not behavioral pass rates.

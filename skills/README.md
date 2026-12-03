@@ -1,6 +1,6 @@
 # AI Skills Library
 
-Browse 194 reusable AI skills for software development, systems engineering, AI and machine learning, cybersecurity, infrastructure, databases, and related technical work.
+Browse 200 reusable AI skills for software development, systems engineering, AI and machine learning, cybersecurity, infrastructure, databases, and related technical work.
 
 Each skill is a focused workflow stored in a `SKILL.md` file. Read the skill before importing it, check the host's supported skill format, and adapt tool instructions to the permissions available in your environment. All current entries are experimental pending task-level evaluation.
 
@@ -302,3 +302,16 @@ Each skill is a focused workflow stored in a `SKILL.md` file. Read the skill bef
 - [WebAssembly Binary Analysis](reverse-engineering/wasm-binary-analysis/SKILL.md)
 - [File Format Reconstruction](reverse-engineering/file-format-reconstruction/SKILL.md)
 - [Windows Internals Binary Analysis](reverse-engineering/windows-internals-binary-analysis/SKILL.md)
+
+
+### Additional cybersecurity workflows — milestone 9
+
+- [Windows Event Log Forensics](cybersecurity/windows-event-log-forensics/SKILL.md)
+- [Cloud Workload Identity Assessment](cybersecurity/cloud-workload-identity-assessment/SKILL.md)
+- [Linux Kernel Module Security Review](cybersecurity/linux-kernel-module-security-review/SKILL.md)
+
+### Additional reverse-engineering workflows — milestone 9
+
+- [Kernel Driver Reverse Engineering](reverse-engineering/kernel-driver-reverse-engineering/SKILL.md)
+- [Firmware Boot Chain Reconstruction](reverse-engineering/firmware-boot-chain-reconstruction/SKILL.md)
+- [Network Protocol State-Machine Reconstruction](reverse-engineering/network-protocol-state-machine-reconstruction/SKILL.md)

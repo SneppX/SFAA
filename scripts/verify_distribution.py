@@ -11,8 +11,8 @@ import zipfile
 from pathlib import Path
 
 
-EXPECTED_SKILLS = 194
-EXPECTED_AGENTS = 183
+EXPECTED_SKILLS = 200
+EXPECTED_AGENTS = 193
 
 
 def main() -> int:

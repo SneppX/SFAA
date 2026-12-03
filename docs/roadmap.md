@@ -17,7 +17,7 @@ SFAA develops in quality-gated releases. Catalog counts are descriptive snapshot
 - [x] Add a package build hook for bundling canonical catalog data.
 - [x] Add the first `sfaa update` implementation for pip-managed installations.
 - [x] Add initial static website source and SEO foundations.
-- [ ] Verify clean wheel and sdist contents, including all catalog resources.
+- [x] Verify clean wheel and sdist contents, including all catalog resources, on Python 3.10, 3.12, and 3.13.
 - [x] Add the read-only MCP server using the official SDK, with tool, resource, prompt, and security-boundary tests.
 - [x] Add explicit portable Markdown export for skills, agents, and composed agent context, with overwrite and symlink protections.
 - [ ] Add host-native adapters and evidence-based compatibility records.
@@ -34,7 +34,7 @@ SFAA develops in quality-gated releases. Catalog counts are descriptive snapshot
 - 194 skill definitions and 183 specialist-agent definitions.
 - 190 behavioral evaluation cases.
 - Cybersecurity and reverse-engineering are active expansion areas; catalog entries remain experimental.
-- Package, MCP, and website source exist; clean artifact verification and public deployment still require successful CI and deployment evidence.
+- Package, MCP, and website source exist; wheel/sdist and offline catalog checks pass in CI. Public website deployment remains unverified.
 
 ## Quality gates
 

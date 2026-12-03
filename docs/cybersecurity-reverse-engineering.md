@@ -67,11 +67,13 @@ until representative task evaluation and human review support stronger claims.
 
 ## Specialist agents
 
-New agents cover API authorization, cloud identity, Linux host hardening, Windows
-domain security, container image auditing, software supply-chain security,
-cryptographic implementation review, IoT device assessment, assembly analysis,
-executable format forensics, debugger-assisted reverse engineering, binary
-diffing, and Android native analysis.
+Specialist agents cover API authorization, cloud and workload identity, Linux
+host and kernel-module security, Windows domain and event-log forensics, memory
+forensics, network defense, vulnerability root-cause analysis, container image
+and software supply-chain auditing, cryptographic implementation, IoT security,
+assembly and kernel-driver analysis, firmware boot-chain reconstruction,
+protocol state-machine analysis, dynamic instrumentation, executable forensics,
+binary diffing, and Android native analysis.
 
 ## Safety boundaries
 

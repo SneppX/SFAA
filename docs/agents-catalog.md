@@ -1,6 +1,6 @@
 # Specialist AI Agents Library
 
-Browse 183 specialist AI agent definitions for architecture, engineering, AI systems, compilers, cybersecurity, databases, DevOps, networking, operating systems, and more.
+Browse 193 specialist AI agent definitions for architecture, engineering, AI systems, compilers, cybersecurity, databases, DevOps, networking, operating systems, and more.
 
 An agent definition specifies a role, responsibilities, skill dependencies, tool boundaries, and completion expectations. A Markdown definition is not automatically executable in every AI host. All current entries are experimental pending representative task evaluation.
 
@@ -288,3 +288,20 @@ An agent definition specifies a role, responsibilities, skill dependencies, tool
 - [Debugger-Assisted Reverse Engineer](../agents/reverse-engineering/debugger-assisted-reverse-engineer.md)
 - [Binary Diff Analysis Specialist](../agents/reverse-engineering/binary-diff-analysis-specialist.md)
 - [Android Native Reverse Engineering Specialist](../agents/reverse-engineering/android-native-reverse-engineering-specialist.md)
+
+
+## Additional cybersecurity specialists — milestone 9
+
+- [Windows Event Forensics Analyst](../agents/cybersecurity/windows-event-forensics-analyst.md)
+- [Cloud Workload Identity Specialist](../agents/cybersecurity/cloud-workload-identity-specialist.md)
+- [Memory Forensics Analyst](../agents/cybersecurity/memory-forensics-analyst.md)
+- [Linux Kernel Module Security Reviewer](../agents/cybersecurity/linux-kernel-module-security-reviewer.md)
+- [Vulnerability Root Cause Analyst](../agents/cybersecurity/vulnerability-root-cause-analyst.md)
+- [Network Defense Assessment Analyst](../agents/cybersecurity/network-defense-assessment-analyst.md)
+
+## Additional reverse-engineering specialists — milestone 9
+
+- [Kernel Driver Reverse Engineer](../agents/reverse-engineering/kernel-driver-reverse-engineer.md)
+- [Firmware Boot Chain Analyst](../agents/reverse-engineering/firmware-boot-chain-analyst.md)
+- [Protocol State Machine Analyst](../agents/reverse-engineering/protocol-state-machine-analyst.md)
+- [Dynamic Instrumentation Specialist](../agents/reverse-engineering/dynamic-instrumentation-specialist.md)
