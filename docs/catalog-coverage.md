@@ -1,6 +1,6 @@
 # Catalog Coverage Snapshot
 
-Snapshot date: 2026-12-02. The repository contains 173 skills and 170 agents across 21 skill categories. Percentages measure inventory against long-term allocation targets; they do not measure quality, behavioral capability, compatibility, or stability.
+Snapshot date: 2026-12-03. The repository contains 194 skills and 183 agents across 21 skill categories. Percentages measure inventory against long-term allocation targets; they do not measure quality, behavioral capability, compatibility, or stability.
 
 ## Skills by category
 
@@ -55,13 +55,13 @@ Agent family counts are derived using the explicit directory-to-family mapping i
 
 ## Evaluation coverage
 
-The expanded catalog has 176 behavioral evaluation cases. All 173 skills and 170 agents are linked to at least one evaluation case, and all 173 skills are linked to at least one agent. These are coverage counts, not passing evaluation results; entries remain experimental until cases are executed and reviewed.
+The expanded catalog has 190 behavioral evaluation cases. All 194 skills and 183 agents are linked to at least one evaluation case, and all 194 skills are linked to at least one agent. These are coverage counts, not passing evaluation results; entries remain experimental until cases are executed and reviewed.
 
 ## Priorities for the next milestone
 
 The most underrepresented skill categories are reverse engineering (4/60), programming languages (4/40), machine learning (6/60), mathematics (3/30), and artificial intelligence (10/90). The largest agent gaps are QA/testing (2/45), documentation (1/20), cloud/infrastructure (7/70), reverse engineering (2/50), and cybersecurity (16/110).
 
-The automation family and productivity skills have grown substantially in the latest 173/170 expansion, so the next additions should not over-index on that area. Prioritize underrepresented categories only when a proposed workflow has a clear independent task boundary, useful deliverables, safe operating constraints, and a representative evaluation case.
+The automation family and productivity skills have grown substantially in the latest 194/183 expansion, so the next additions should not over-index on that area. Prioritize underrepresented categories only when a proposed workflow has a clear independent task boundary, useful deliverables, safe operating constraints, and a representative evaluation case.
 
 ## Keeping this report current
 

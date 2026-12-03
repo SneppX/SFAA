@@ -114,7 +114,12 @@ def _installation_context() -> tuple[metadata.Distribution, str, bool]:
     direct_url = distribution.read_text("direct_url.json")
     if direct_url:
         direct_data = json.loads(direct_url)
-        if direct_data.get("dir_info", {}).get("editable"):
+        if not isinstance(direct_data, dict):
+            raise RuntimeError("Installation metadata is malformed; refusing to update.")
+        directory_info = direct_data.get("dir_info", {})
+        if not isinstance(directory_info, dict):
+            raise RuntimeError("Installation metadata is malformed; refusing to update.")
+        if directory_info.get("editable"):
             raise RuntimeError("Automatic updates are disabled for editable development installations.")
 
     installer = (distribution.read_text("INSTALLER") or "").strip().casefold()
@@ -199,8 +204,14 @@ def update(
         print(f"Unable to check SFAA updates: {exc}", file=sys.stderr)
         return 1
 
-    if latest_key <= current_key:
+    if latest_key == current_key:
         print("Your SFAA is already up to date.")
+        return 0
+    if latest_key < current_key:
+        if target_version is not None:
+            print("Refusing to downgrade SFAA.", file=sys.stderr)
+            return 2
+        print("Installed SFAA is newer than the latest release in this channel; no downgrade was performed.")
         return 0
 
     print(f"A new SFAA release is available: {latest}")

@@ -108,3 +108,26 @@ def test_installer_commands_are_argument_arrays(monkeypatch) -> None:
     uv = updater._installer_command("0.2.0", "uv")
     assert uv[:3] == ["/usr/bin/uv", "pip", "install"]
     assert "--python" in uv
+
+def test_explicit_older_version_refuses_downgrade(monkeypatch, capsys) -> None:
+    monkeypatch.setattr(updater, "_installed_version", lambda: "0.2.0")
+    payload = _payload({"0.1.9": [{"filename": "sfaa-0.1.9.whl"}]})
+    monkeypatch.setattr(updater, "_release_payload", lambda: payload)
+    assert updater.update(target_version="0.1.9", check_only=True) == 2
+    assert "Refusing to downgrade" in capsys.readouterr().err
+
+
+def test_malformed_direct_url_metadata_is_refused(monkeypatch) -> None:
+    class Distribution:
+        def read_text(self, name):
+            return "[]" if name == "direct_url.json" else "pip"
+        def locate_file(self, value):
+            return updater.Path("/venv/lib/python/site-packages")
+
+    monkeypatch.setattr(updater.metadata, "distribution", lambda name: Distribution())
+    try:
+        updater._installation_context()
+    except RuntimeError as exc:
+        assert "malformed" in str(exc)
+    else:
+        raise AssertionError("malformed direct_url metadata was accepted")

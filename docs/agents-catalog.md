@@ -1,6 +1,6 @@
 # Specialist AI Agents Library
 
-Browse 170 specialist AI agent definitions for architecture, engineering, AI systems, compilers, cybersecurity, databases, DevOps, networking, operating systems, and more.
+Browse 183 specialist AI agent definitions for architecture, engineering, AI systems, compilers, cybersecurity, databases, DevOps, networking, operating systems, and more.
 
 An agent definition specifies a role, responsibilities, skill dependencies, tool boundaries, and completion expectations. A Markdown definition is not automatically executable in every AI host. All current entries are experimental pending representative task evaluation.
 
@@ -268,3 +268,23 @@ An agent definition specifies a role, responsibilities, skill dependencies, tool
 - [Digital Forensics Investigator](../agents/cybersecurity/digital-forensics-investigator.md)
 - [Reverse Engineering Specialist](../agents/reverse-engineering/reverse-engineering-specialist.md)
 - [Firmware Reverse Engineer](../agents/reverse-engineering/firmware-reverse-engineer.md)
+
+
+## Additional cybersecurity specialists
+
+- [API Authorization Assessor](../agents/cybersecurity/api-authorization-assessor.md)
+- [Cloud Identity Security Analyst](../agents/cybersecurity/cloud-identity-security-analyst.md)
+- [Linux Host Hardening Specialist](../agents/cybersecurity/linux-host-hardening-specialist.md)
+- [Windows Domain Security Analyst](../agents/cybersecurity/windows-domain-security-analyst.md)
+- [Container Image Security Auditor](../agents/cybersecurity/container-image-security-auditor.md)
+- [Software Supply-Chain Security Auditor](../agents/cybersecurity/software-supply-chain-security-auditor.md)
+- [Cryptographic Implementation Reviewer](../agents/cybersecurity/cryptographic-implementation-reviewer.md)
+- [IoT Device Security Assessor](../agents/cybersecurity/iot-device-security-assessor.md)
+
+## Additional reverse-engineering specialists
+
+- [Assembly Analysis Specialist](../agents/reverse-engineering/assembly-analysis-specialist.md)
+- [Executable Format Forensics Analyst](../agents/reverse-engineering/executable-format-forensics-analyst.md)
+- [Debugger-Assisted Reverse Engineer](../agents/reverse-engineering/debugger-assisted-reverse-engineer.md)
+- [Binary Diff Analysis Specialist](../agents/reverse-engineering/binary-diff-analysis-specialist.md)
+- [Android Native Reverse Engineering Specialist](../agents/reverse-engineering/android-native-reverse-engineering-specialist.md)

@@ -28,4 +28,4 @@ Install the optional extra with `python -m pip install "sfaa[mcp]"`, then run
 - `sfaa update --channel beta` — check stable and prerelease versions.
 - `sfaa update --version 0.2.1` — request a specific published version.
 
-See [the update manager guide](updating.md) for installation and security behavior.
+See [the update manager guide](update-manager.md) for installation and security behavior.

@@ -6,7 +6,7 @@ The generated index contains stable IDs, display names, descriptions, and reposi
 
 ## Current milestone
 
-The current catalog contains 161 skills and 161 specialist agents, with 77 evaluation cases. All entries remain experimental until representative host-specific behavioral evaluations and human review justify promotion.
+The current catalog contains 194 skills and 183 specialist agents, with 190 behavioral evaluation cases. Counts describe inventory and case definitions, not behavioral pass rates. All entries remain experimental until representative host-specific behavioral evaluations and human review justify promotion.
 
 
 ## Coverage

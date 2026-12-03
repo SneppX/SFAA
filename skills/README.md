@@ -1,6 +1,6 @@
 # AI Skills Library
 
-Browse 173 reusable AI skills for software development, systems engineering, AI and machine learning, cybersecurity, infrastructure, databases, and related technical work.
+Browse 194 reusable AI skills for software development, systems engineering, AI and machine learning, cybersecurity, infrastructure, databases, and related technical work.
 
 Each skill is a focused workflow stored in a `SKILL.md` file. Read the skill before importing it, check the host's supported skill format, and adapt tool instructions to the permissions available in your environment. All current entries are experimental pending task-level evaluation.
 
@@ -274,3 +274,31 @@ Each skill is a focused workflow stored in a `SKILL.md` file. Read the skill bef
 - [Dynamic Binary Analysis](../skills/reverse-engineering/dynamic-binary-analysis/SKILL.md)
 - [Firmware Reverse Engineering](../skills/reverse-engineering/firmware-reverse-engineering/SKILL.md)
 - [Protocol Reverse Engineering](../skills/reverse-engineering/protocol-reverse-engineering/SKILL.md)
+
+
+### Cybersecurity — new specialist workflows
+
+- [API Authorization Testing](cybersecurity/api-authorization-testing/SKILL.md)
+- [Cloud Identity Security Review](cybersecurity/cloud-identity-security-review/SKILL.md)
+- [Linux Host Hardening](cybersecurity/linux-host-hardening/SKILL.md)
+- [Windows Active Directory Security Review](cybersecurity/windows-active-directory-security-review/SKILL.md)
+- [Container Image Security Audit](cybersecurity/container-image-security-audit/SKILL.md)
+- [Software Supply-Chain Security Assessment](cybersecurity/software-supply-chain-security-assessment/SKILL.md)
+- [Cryptographic Implementation Audit](cybersecurity/cryptographic-implementation-audit/SKILL.md)
+- [IoT Device Security Assessment](cybersecurity/iot-device-security-assessment/SKILL.md)
+- [Secure Update Mechanism Review](cybersecurity/secure-update-mechanism-review/SKILL.md)
+- [Security Log Detection Engineering](cybersecurity/security-log-detection-engineering/SKILL.md)
+
+### Reverse engineering — new specialist workflows
+
+- [x86-64 Assembly Analysis](reverse-engineering/x86-64-assembly-analysis/SKILL.md)
+- [ARM64 Assembly Analysis](reverse-engineering/arm64-assembly-analysis/SKILL.md)
+- [Executable Format Forensics](reverse-engineering/executable-format-forensics/SKILL.md)
+- [Debugger-Assisted Program Analysis](reverse-engineering/debugger-assisted-program-analysis/SKILL.md)
+- [Control-Flow Reconstruction](reverse-engineering/control-flow-reconstruction/SKILL.md)
+- [Decompiler Output Validation](reverse-engineering/decompiler-output-validation/SKILL.md)
+- [Binary Diff and Patch Analysis](reverse-engineering/binary-diff-and-patch-analysis/SKILL.md)
+- [Android Native Library Analysis](reverse-engineering/android-native-library-analysis/SKILL.md)
+- [WebAssembly Binary Analysis](reverse-engineering/wasm-binary-analysis/SKILL.md)
+- [File Format Reconstruction](reverse-engineering/file-format-reconstruction/SKILL.md)
+- [Windows Internals Binary Analysis](reverse-engineering/windows-internals-binary-analysis/SKILL.md)

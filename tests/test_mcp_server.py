@@ -74,15 +74,15 @@ def test_server_exposes_tools_resources_and_prompts():
 
             summary = await client.call_tool("get_catalog_summary", {})
             assert not summary.is_error
-            assert "173" in _render(summary)
-            assert "170" in _render(summary)
+            assert "194" in _render(summary)
+            assert "183" in _render(summary)
 
             categories = await client.call_tool("list_categories", {})
             assert not categories.is_error
             assert "reverse-engineering" in _render(categories)
 
             catalog_resource = await client.read_resource("sfaa://catalog")
-            assert "173" in _render(catalog_resource)
+            assert "194" in _render(catalog_resource)
 
             skill_resource = await client.read_resource("sfaa://skills/binary-static-analysis")
             assert "Binary Static Analysis" in _render(skill_resource)

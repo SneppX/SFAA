@@ -1,1 +1,114 @@
-const elements={search:document.querySelector("#catalog-search"),kind:document.querySelector("#catalog-kind"),category:document.querySelector("#catalog-category"),count:document.querySelector("#catalog-count"),results:document.querySelector("#catalog-results")};const state={entries:[],query:"",kind:"all",category:"all"};const sourceBase="https://github.com/ammar49-cyber/Skills-for-all-AI/blob/main/";function render(){const query=state.query.trim().toLocaleLowerCase();const matches=state.entries.filter(entry=>(state.kind==="all"||entry.kind===state.kind)&&(state.category==="all"||entry.category===state.category)&&(!query||[entry.id,entry.name,entry.description,entry.category].join(" ").toLocaleLowerCase().includes(query)));elements.count.textContent=matches.length.toLocaleString()+" matching resources";elements.results.replaceChildren();if(!matches.length){const empty=document.createElement("p");empty.className="catalog-empty";empty.textContent="No matching entries. Try a broader search.";elements.results.append(empty);return}for(const entry of matches.slice(0,120)){const card=document.createElement("article");card.className="catalog-card";const head=document.createElement("div");head.className="catalog-card-head";const title=document.createElement("h2");title.textContent=entry.name;const type=document.createElement("span");type.className="catalog-type";type.textContent=entry.kind;head.append(title,type);const category=document.createElement("div");category.className="catalog-category";category.textContent=entry.category.replaceAll("-"," ");const description=document.createElement("p");description.textContent=entry.description;const link=document.createElement("a");link.href=sourceBase+entry.path;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Open source definition ↗";card.append(head,category,description,link);elements.results.append(card)}}elements.search.addEventListener("input",()=>{state.query=elements.search.value;render()});elements.kind.addEventListener("change",()=>{state.kind=elements.kind.value;render()});elements.category.addEventListener("change",()=>{state.category=elements.category.value;render()});fetch("data/catalog.json").then(response=>{if(!response.ok)throw new Error("Catalog index not found");return response.json()}).then(data=>{if(data.schema_version!==1||!Array.isArray(data.entries))throw new Error("Unsupported catalog index");state.entries=data.entries;for(const value of [...new Set(state.entries.map(entry=>entry.category))].sort()){const option=document.createElement("option");option.value=value;option.textContent=value.replaceAll("-"," ");elements.category.append(option)}render()}).catch(error=>{elements.count.textContent="Catalog unavailable";elements.results.textContent="The generated catalog index is not available yet. Browse the canonical repository instead.";});
+"use strict";
+
+const elements = {
+  search: document.querySelector("#catalog-search"),
+  kind: document.querySelector("#catalog-kind"),
+  category: document.querySelector("#catalog-category"),
+  count: document.querySelector("#catalog-count"),
+  results: document.querySelector("#catalog-results")
+};
+const state = { entries: [], query: "", kind: "all", category: "all" };
+const sourceBase = "https://github.com/ammar49-cyber/Skills-for-all-AI/blob/main/";
+
+function safeSourceUrl(path) {
+  if (typeof path !== "string" || path.includes("\\") || path.startsWith("/")) return null;
+  const parts = path.split("/");
+  if (parts.some(part => !part || part === "." || part === "..")) return null;
+  if (!/^(skills|agents)\/[a-z0-9_-]+(?:\/[a-zA-Z0-9_-]+)*\.md$/.test(path)) return null;
+  return new URL(path, sourceBase).href;
+}
+
+function validEntry(entry) {
+  return entry && typeof entry === "object" &&
+    (entry.kind === "skill" || entry.kind === "agent") &&
+    ["id", "name", "description", "category"].every(key =>
+      typeof entry[key] === "string" && entry[key].length > 0
+    ) && safeSourceUrl(entry.path) !== null;
+}
+
+function createText(tag, className, value) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  node.textContent = value;
+  return node;
+}
+
+function render() {
+  const query = state.query.trim().toLowerCase();
+  const matches = state.entries.filter(entry =>
+    (state.kind === "all" || entry.kind === state.kind) &&
+    (state.category === "all" || entry.category === state.category) &&
+    (!query || [entry.id, entry.name, entry.description, entry.category]
+      .join(" ").toLowerCase().includes(query))
+  );
+
+  const visible = matches.slice(0, 120);
+  elements.count.textContent = matches.length.toLocaleString() +
+    (matches.length > visible.length
+      ? " matching resources (showing first 120)"
+      : " matching resources");
+  elements.results.replaceChildren();
+
+  if (!visible.length) {
+    elements.results.append(createText("p", "catalog-empty", "No matching entries. Try a broader search."));
+    return;
+  }
+
+  for (const entry of visible) {
+    const card = document.createElement("article");
+    card.className = "catalog-card";
+    const head = document.createElement("div");
+    head.className = "catalog-card-head";
+    head.append(
+      createText("h2", "", entry.name),
+      createText("span", "catalog-type", entry.kind)
+    );
+    const category = createText("div", "catalog-category", entry.category.replaceAll("-", " "));
+    const description = createText("p", "", entry.description);
+    const link = document.createElement("a");
+    link.href = safeSourceUrl(entry.path);
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Open source definition ↗";
+    card.append(head, category, description, link);
+    elements.results.append(card);
+  }
+}
+
+elements.search.addEventListener("input", () => {
+  state.query = elements.search.value;
+  render();
+});
+elements.kind.addEventListener("change", () => {
+  state.kind = elements.kind.value;
+  render();
+});
+elements.category.addEventListener("change", () => {
+  state.category = elements.category.value;
+  render();
+});
+
+fetch("data/catalog.json", { headers: { Accept: "application/json" } })
+  .then(response => {
+    if (!response.ok) throw new Error("Catalog index not found");
+    return response.json();
+  })
+  .then(data => {
+    if (data.schema_version !== 1 || !Array.isArray(data.entries) ||
+        !data.entries.every(validEntry)) {
+      throw new Error("Unsupported or malformed catalog index");
+    }
+    state.entries = data.entries;
+    for (const value of [...new Set(state.entries.map(entry => entry.category))].sort()) {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = value.replaceAll("-", " ");
+      elements.category.append(option);
+    }
+    render();
+  })
+  .catch(() => {
+    elements.count.textContent = "Catalog unavailable";
+    elements.results.textContent =
+      "The generated catalog index is not available yet. Browse the canonical repository instead.";
+  });

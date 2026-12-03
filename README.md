@@ -6,7 +6,7 @@ Skills for All AI is an open catalog and developer toolkit for reusable AI skill
 
 ## Project status
 
-The current repository catalog contains **173 skills and 170 specialist agents**. Entries remain experimental until representative task evaluations and human review justify a stronger status. Quality takes priority over catalog size.
+The current repository catalog contains **194 skills and 183 specialist agents**. Entries remain experimental until representative task evaluations and human review justify a stronger status. Quality takes priority over catalog size.
 
 ## Install the Python package
 
@@ -44,13 +44,12 @@ See [Python SDK and CLI documentation](docs/python-sdk.md) and [update manager d
 - [Cybersecurity catalog](skills/cybersecurity/).
 - [Reverse-engineering catalog](skills/reverse-engineering/).
 - [Cybersecurity and reverse-engineering expansion](docs/cybersecurity-reverse-engineering.md).
-- [Reverse-engineering coverage plan](docs/cybersecurity-reverse-engineering.md).
 - [Machine-readable categories](catalog/categories.json).
 - [Evaluation cases](evaluations/cases.json).
 
 ## Website
 
-The official static website source lives in [website/](website/), with a searchable [catalog explorer](website/catalog.html). It is designed as a static, zero-backend project and can be deployed to a free static host after repository Pages or hosting settings are configured. Deployment is not claimed until the public site is verified.
+The official static website source lives in [website/](website/), with a searchable [catalog explorer](website/catalog.html) and [release history](website/releases.html). It is designed as a static, zero-backend project and can be deployed to a free static host after repository Pages or hosting settings are configured. Deployment is not claimed until the public site is verified.
 
 ## Repository layout
 

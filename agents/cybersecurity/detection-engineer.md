@@ -8,6 +8,7 @@ skills:
   required:
     - detection-engineering
   optional:
+    - security-log-detection-engineering
     - incident-response
 tools:
   allow:

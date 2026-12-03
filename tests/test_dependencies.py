@@ -62,3 +62,12 @@ def test_dependency_report_handles_empty_repository(tmp_path: Path) -> None:
     assert report["errors"] == []
     assert report["inventory"] == {"skills": 0, "agents": 0, "evaluation_cases": 0}
     assert report["skill_agent_coverage"]["coverage_percent"] == 100.0
+
+
+def test_repository_catalog_has_complete_skill_agent_and_evaluation_coverage() -> None:
+    root = Path(__file__).resolve().parents[1]
+    report = dependency_report(root)
+    assert report["errors"] == []
+    assert report["skill_agent_coverage"]["unlinked_skill_ids"] == []
+    assert report["skill_evaluation_coverage"]["skills_without_evaluation_cases"] == []
+    assert report["agent_evaluation_coverage"]["agents_without_evaluation_cases"] == []

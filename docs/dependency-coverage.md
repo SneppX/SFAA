@@ -8,7 +8,7 @@ Run:
 python -m skills_for_all dependencies --root .
 ```
 
-The latest verified snapshot (2026-12-02) has all 161 skills linked to at least one agent, 161 skills covered by evaluation cases (100.0%), and 164 of 164 agents covered by evaluation cases (100.0%). Three productivity skills that were previously unlinked now have dedicated agents and task cases. The report includes required and optional agent-to-skill links, skill-to-case links, agent-to-case links, and explicit ID lists for uncovered entries. It is an advisory coverage signal, not a behavioral pass rate or an automatic promotion gate. Every entry now has at least one case definition, but host/model execution and human-reviewed result manifests are still required before any status promotion.
+The current catalog snapshot (2026-12-03) contains 194 skills, 183 agents, and 190 evaluation cases. The latest verified CI report shows 194/194 skills linked to agents (100%), 194/194 skills covered by evaluation cases (100%), and 183/183 agents covered by evaluation cases (100%). These are definition/linkage coverage figures, not behavioral pass rates; host/model execution and human-reviewed result manifests are still required before any status promotion. The report includes required and optional agent-to-skill links, skill-to-case links, agent-to-case links, and explicit ID lists for uncovered entries. It is an advisory coverage signal, not a behavioral pass rate or an automatic promotion gate. Every entry now has at least one case definition, but host/model execution and human-reviewed result manifests are still required before any status promotion.
 
 ## Interpretation
 

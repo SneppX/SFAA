@@ -18,15 +18,22 @@ SFAA develops in quality-gated releases. Catalog counts are descriptive snapshot
 - [x] Add the first `sfaa update` implementation for pip-managed installations.
 - [x] Add initial static website source and SEO foundations.
 - [ ] Verify clean wheel and sdist contents, including all catalog resources.
-- [ ] Add MCP server using the official SDK and protocol-level tests.
+- [x] Add the read-only MCP server using the official SDK, with tool, resource, prompt, and security-boundary tests.
 - [ ] Add native host exporters and evidence-based compatibility records.
-- [ ] Expand cybersecurity, malware research, digital forensics, and reverse-engineering coverage.
-- [ ] Add specialist agents with explicit skill dependencies and safe tool boundaries.
-- [ ] Expand behavioral evaluations for every new skill and agent.
-- [ ] Generate website catalog pages from canonical catalog data.
+- [x] Add an initial focused expansion of cybersecurity and reverse-engineering skills; deeper malware research and digital-forensics coverage remains ongoing.
+- [x] Add the initial specialist agents with explicit skill dependencies and safe tool boundaries.
+- [x] Add representative behavioral evaluation cases for the initial expansion; executing cases across hosts and models remains outstanding.
+- [x] Generate the searchable website catalog index from canonical catalog data.
 - [ ] Configure and verify free static website deployment.
-- [ ] Add release metadata, artifact hashes, provenance, and update regression tests.
+- [ ] Add release artifact hashes, provenance, and signed update verification; initial update regression tests are present.
 - [ ] Verify PyPI distribution name availability before any publication.
+
+## Current catalog snapshot (2026-12-03)
+
+- 194 skill definitions and 183 specialist-agent definitions.
+- 190 behavioral evaluation cases.
+- Cybersecurity and reverse-engineering are active expansion areas; catalog entries remain experimental.
+- Package, MCP, and website source exist; clean artifact verification and public deployment still require successful CI and deployment evidence.
 
 ## Quality gates
 

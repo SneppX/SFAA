@@ -41,6 +41,7 @@ sfaa show skill <skill-id>
 sfaa show agent <agent-id>
 sfaa update
 sfaa update --check
+sfaa update --no-install
 sfaa update --channel beta
 ```
 

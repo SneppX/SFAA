@@ -1,15 +1,30 @@
 # SFAA Website
 
-Initial static website source. It uses HTML and CSS without a runtime backend.
+The website is a static HTML, CSS, and JavaScript application with no server
+runtime, database, analytics, or paid-service dependency.
 
-Open `index.html` in a browser or serve this directory with a static file server.
+## Local preview
 
-Configure GitHub Pages or another free static host before enabling deployment automation. The canonical URL in the metadata must be updated if the final hosting URL differs. Source code is not evidence of a live deployment.
+From the repository root, generate the catalog index:
 
-The current landing page displays a repository catalog snapshot. The searchable catalog explorer is available in catalog.html. Generate its index from canonical catalog data before hosting.
+```bash
+python scripts/build_website_catalog.py --root . --output website/data/catalog.json
+```
 
+Then serve the `website/` directory with any static HTTP server or open
+`index.html` directly. The catalog explorer uses the generated local JSON
+index. The release page reads public release metadata from the canonical GitHub
+repository and shows an explicit fallback when that service is unavailable.
 
-Generate the catalog index with `python scripts/build_website_catalog.py --root . --output website/data/catalog.json`.
+## Pages
 
+- `index.html`: overview, engineering domains, and live catalog counts.
+- `catalog.html`: searchable skill and agent catalog.
+- `mcp.html`: MCP installation and security guidance.
+- `releases.html`: release history and release assets.
 
-The searchable catalog explorer is catalog.html; its generated index is created by scripts/build_website_catalog.py. The optional MCP integration guide is mcp.html.
+## Deployment
+
+GitHub Pages or another free static host can serve this directory. Configure
+the hosting source and verify the deployed URL before describing the website
+as live. Update canonical URLs and the sitemap if the hosting URL changes.
