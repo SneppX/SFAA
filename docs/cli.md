@@ -15,6 +15,16 @@ The `sfaa` command is installed with the Python distribution.
 
 Search supports `--limit` and `--category`.
 
+## Portable exports
+
+- `sfaa export skill <skill-id> --output ./agent-context` — export one skill to `skills/<id>/SKILL.md`.
+- `sfaa export agent <agent-id> --output ./agent-context` — export one agent definition.
+- `sfaa export agent <agent-id> --include-skills --output ./agent-context` — export the agent and its declared skills.
+- `sfaa export context <agent-id> --output ./agent-context` — export the composed agent and required skill instructions as one Markdown file.
+- Add `--force` only when an existing export should be replaced.
+
+Exports are portable Markdown files. They do not modify host configuration, execute agents, or grant tools. Existing files are preserved unless `--force` is supplied; symbolic-link output paths are refused.
+
 ## MCP
 
 Install the optional extra with `python -m pip install "sfaa[mcp]"`, then run

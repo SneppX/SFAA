@@ -35,6 +35,26 @@ def main(argv: list[str] | None = None) -> int:
     updater.add_argument("--channel", choices=("stable", "beta"), default="stable", help="Release channel (default: stable)")
     updater.add_argument("--version", dest="target_version", help="Install a specific published version")
 
+    export = commands.add_parser("export", help="Export portable Markdown for agent hosts")
+    export_commands = export.add_subparsers(dest="export_kind")
+
+    export_skill_parser = export_commands.add_parser("skill", help="Export one skill")
+    export_skill_parser.add_argument("entry_id")
+    export_skill_parser.add_argument("--output", required=True, help="Destination directory")
+    export_skill_parser.add_argument("--force", action="store_true", help="Replace an existing export")
+
+    export_agent_parser = export_commands.add_parser("agent", help="Export one specialist agent")
+    export_agent_parser.add_argument("entry_id")
+    export_agent_parser.add_argument("--output", required=True, help="Destination directory")
+    export_agent_parser.add_argument("--include-skills", action="store_true", help="Also export its declared skills")
+    export_agent_parser.add_argument("--force", action="store_true", help="Replace existing exports")
+
+    export_context_parser = export_commands.add_parser("context", help="Export composed agent context")
+    export_context_parser.add_argument("entry_id")
+    export_context_parser.add_argument("--output", required=True, help="Destination directory")
+    export_context_parser.add_argument("--include-optional", action="store_true", help="Include optional skills")
+    export_context_parser.add_argument("--force", action="store_true", help="Replace an existing export")
+
     commands.add_parser("version", help="Display the installed version")
 
     mcp = commands.add_parser("mcp", help="Run the optional Model Context Protocol server")
@@ -51,6 +71,31 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.command == "update":
         return update(check_only=args.check, channel=args.channel, target_version=args.target_version)
+    if args.command == "export":
+        if args.export_kind is None:
+            export.print_help()
+            return 0
+        from .export import export_agent, export_agent_context, export_skill
+        sdk = SFAA()
+        try:
+            if args.export_kind == "skill":
+                outputs = [export_skill(sdk, args.entry_id, args.output, overwrite=args.force)]
+            elif args.export_kind == "agent":
+                outputs = export_agent(
+                    sdk, args.entry_id, args.output,
+                    include_skills=args.include_skills, overwrite=args.force,
+                )
+            else:
+                outputs = [export_agent_context(
+                    sdk, args.entry_id, args.output,
+                    include_optional=args.include_optional, overwrite=args.force,
+                )]
+        except (OSError, ValueError, LookupError) as exc:
+            print(f"SFAA export error: {exc}", file=sys.stderr)
+            return 2
+        for output in outputs:
+            print(output)
+        return 0
     if args.command == "mcp":
         if args.mcp_command != "serve":
             mcp.print_help()

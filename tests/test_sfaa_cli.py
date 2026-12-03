@@ -28,3 +28,17 @@ def test_update_no_install_alias_maps_to_check_only(monkeypatch):
     monkeypatch.setattr("sfaa.cli.update", fake_update)
     assert main(["update", "--no-install"]) == 0
     assert captured["check_only"] is True
+
+
+def test_export_command_writes_portable_skill_markdown(tmp_path):
+    assert main([
+        "export", "skill", "binary-static-analysis", "--output", str(tmp_path)
+    ]) == 0
+    exported = tmp_path / "skills" / "binary-static-analysis" / "SKILL.md"
+    assert exported.is_file()
+    assert "Binary Static Analysis" in exported.read_text(encoding="utf-8")
+
+
+def test_export_command_help_does_not_require_an_export_kind(capsys):
+    assert main(["export"]) == 0
+    assert "skill" in capsys.readouterr().out

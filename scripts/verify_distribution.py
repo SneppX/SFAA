@@ -26,7 +26,7 @@ def main() -> int:
         skills = [name for name in names if "/data/skills/" in name and name.endswith("/SKILL.md")]
         agents = [name for name in names if "/data/agents/" in name and name.endswith(".md")]
         required = [
-            "sfaa/__init__.py", "sfaa/api.py", "sfaa/cli.py",
+            "sfaa/__init__.py", "sfaa/api.py", "sfaa/cli.py", "sfaa/export.py",
             "sfaa/data/catalog/categories.json", "sfaa/data/LICENSE",
             "sfaa/data/LICENSE-CONTENT",
         ]

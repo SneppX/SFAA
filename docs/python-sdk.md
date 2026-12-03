@@ -45,6 +45,21 @@ sfaa update --no-install
 sfaa update --channel beta
 ```
 
+## Portable Markdown exports
+
+The SDK includes explicit export helpers:
+
+```python
+from sfaa import SFAA, export_skill, export_agent, export_agent_context
+
+catalog = SFAA()
+export_skill(catalog, "binary-static-analysis", "./agent-context")
+export_agent(catalog, "reverse-engineering-specialist", "./agent-context", include_skills=True)
+export_agent_context(catalog, "reverse-engineering-specialist", "./agent-context")
+```
+
+The CLI offers the same operations through `sfaa export skill`, `sfaa export agent`, and `sfaa export context`. Output uses a portable Markdown directory layout; it does not install host-specific configuration or execute agent instructions. Existing files are not overwritten unless explicitly requested.
+
 The legacy `skills-for-all` command remains available for repository validation and reporting: `validate`, `coverage`, `dependencies`, and `evaluation-pack`.
 
 Core package support starts at Python 3.10. Optional integrations may have higher minimum Python versions. Host compatibility is documented separately from the SDK's Python compatibility.

@@ -14,7 +14,7 @@ The current repository catalog contains **194 skills and 183 specialist agents**
 python -m pip install sfaa
 ```
 
-The `sfaa` distribution bundles the catalog for offline access after installation. The existing `skills-for-all` command and `skills_for_all` Python tooling remain available as compatibility interfaces.
+The `sfaa` distribution bundles the catalog for offline access after installation. Portable Markdown exports let you move selected skills, agents, or composed context into your own agent workspace without automatic host changes. The existing `skills-for-all` command and `skills_for_all` Python tooling remain available as compatibility interfaces.
 
 ## Quick start
 
@@ -32,6 +32,8 @@ sfaa --version
 sfaa list skills --category cybersecurity
 sfaa search agents "malware analysis"
 sfaa show skill <skill-id>
+sfaa export skill binary-static-analysis --output ./agent-context
+sfaa export agent reverse-engineering-specialist --include-skills --output ./agent-context
 sfaa update
 ```
 
