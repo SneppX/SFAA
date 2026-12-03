@@ -1,5 +1,5 @@
 ---
-name: Cloud Workload Identity Assessment
+name: cloud-workload-identity-assessment
 description: Reviews workload identity federation, service identities, token trust conditions, and least-privilege boundaries in authorized cloud environments.
 license: CC-BY-4.0
 metadata:

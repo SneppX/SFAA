@@ -1,5 +1,5 @@
 ---
-name: Windows Event Log Forensics
+name: windows-event-log-forensics
 description: Preserves, parses, correlates, and reports authorized Windows event-log evidence for incident triage and timeline reconstruction.
 license: CC-BY-4.0
 metadata:

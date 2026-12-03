@@ -1,5 +1,5 @@
 ---
-name: Linux Kernel Module Security Review
+name: linux-kernel-module-security-review
 description: Reviews Linux kernel modules for memory safety, concurrency, interface exposure, privilege boundaries, and safe lifecycle behavior.
 license: CC-BY-4.0
 metadata:

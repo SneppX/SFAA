@@ -1,5 +1,5 @@
 ---
-name: Kernel Driver Reverse Engineering
+name: kernel-driver-reverse-engineering
 description: Reconstructs authorized kernel-driver interfaces, control flow, data structures, and lifecycle behavior from binaries and symbols.
 license: CC-BY-4.0
 metadata:

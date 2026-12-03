@@ -1,5 +1,5 @@
 ---
-name: Network Protocol State-Machine Reconstruction
+name: network-protocol-state-machine-reconstruction
 description: Reconstructs protocol states, message transitions, and parser behavior from authorized specifications, source, and captured test traffic.
 license: CC-BY-4.0
 metadata:

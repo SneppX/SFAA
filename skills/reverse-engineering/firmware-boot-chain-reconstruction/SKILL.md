@@ -1,5 +1,5 @@
 ---
-name: Firmware Boot Chain Reconstruction
+name: firmware-boot-chain-reconstruction
 description: Reconstructs authorized device boot stages, image formats, trust transitions, and recovery behavior from firmware artifacts and documentation.
 license: CC-BY-4.0
 metadata:
