@@ -5,3 +5,19 @@ Canonical source formats aim for portability, not universal runtime support. Com
 Distinguish format compatibility from successful import and behavioral evaluation. Platform adapters must not broaden permissions or silently remove safety constraints. If a host cannot represent a field, document the loss.
 
 Initial integration targets are ChatGPT, Codex, Claude, GitHub Copilot, OpenCode, Cursor, and generic Markdown workflows. Add adapters only after checking current official documentation.
+
+
+## SFAA MCP integration status
+
+| Layer | Status |
+|---|---|
+| MCP protocol implementation | Tested with the official Python SDK in-memory client |
+| Python 3.11+ MCP server startup | Covered by repository CI |
+| Claude Desktop and Cursor examples | Configuration templates; runtime not independently verified |
+| VS Code/Copilot, Cline, and OpenCode examples | Configuration syntax checked against official host documentation on 2026-12-03; runtime not independently verified |
+| Host-specific tools/resources/prompts behavior | Not claimed unless tested on that exact host and version |
+
+A client may support MCP tools without exposing resources or prompts. The SFAA
+server's protocol capabilities do not imply that every host supports every
+capability. Runtime compatibility records must include the exact host version,
+transport, tested feature set, date, and a reproducible low-impact test.

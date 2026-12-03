@@ -13,3 +13,15 @@ does not alter an AI host's settings, activate skills, or grant tool
 permissions. Host-native adapters will be added only after their formats and
 supported capabilities have been checked against current official host
 documentation and tested.
+
+
+## MCP host configuration templates
+
+The [MCP guide](../docs/mcp.md) includes local STDIO examples for Claude
+Desktop-style clients, Cursor-style clients, VS Code/Copilot, Cline, and
+OpenCode. Host-native formats differ; do not reuse a JSON block across hosts
+without checking the current official configuration reference.
+
+Configuration examples are not runtime certification. SFAA currently tests
+the server through the official MCP SDK client, not through every desktop or
+editor host.

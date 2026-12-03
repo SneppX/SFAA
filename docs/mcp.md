@@ -84,11 +84,15 @@ These are configuration templates. Host-specific configuration keys and MCP feat
 }
 ~~~
 
-### VS Code MCP configuration template
+### VS Code and GitHub Copilot native configuration
+
+For the current Copilot harness, use the native `mcpServers` format in a
+workspace-root `.mcp.json` or the Copilot user configuration
+(`~/.copilot/mcp-config.json`):
 
 ~~~json
 {
-  "servers": {
+  "mcpServers": {
     "sfaa": {
       "type": "stdio",
       "command": "sfaa",
@@ -96,6 +100,56 @@ These are configuration templates. Host-specific configuration keys and MCP feat
     }
   }
 }
+~~~
+
+Do not confuse this with the deprecated editor-managed `servers` format.
+
+### Cline configuration
+
+Add this entry to Cline's `cline_mcp_settings.json` under `mcpServers`:
+
+~~~json
+{
+  "mcpServers": {
+    "sfaa": {
+      "command": "sfaa",
+      "args": ["mcp", "serve", "--transport", "stdio"],
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}
+~~~
+
+Cline's CLI can also register the local server:
+
+~~~bash
+cline mcp add sfaa --yes -- sfaa mcp serve --transport stdio
+~~~
+
+### OpenCode configuration
+
+Add the server under `mcp.servers` in `opencode.json` or
+`opencode.jsonc`:
+
+~~~json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "sfaa": {
+        "type": "local",
+        "command": ["sfaa", "mcp", "serve", "--transport", "stdio"]
+      }
+    }
+  }
+}
+~~~
+
+Or register it with the OpenCode CLI:
+
+~~~bash
+opencode mcp add sfaa -- sfaa mcp serve --transport stdio
 ~~~
 
 ## Security model
@@ -112,3 +166,19 @@ These are configuration templates. Host-specific configuration keys and MCP feat
 ## Compatibility status
 
 The MCP server is tested through the official SDK's in-memory client on supported Python versions. This verifies protocol-level tools, resources, and prompts. It does not claim that every AI host has been tested, nor that every host supports all three MCP capabilities.
+
+
+## Host configuration references
+
+The examples above are configuration templates, not proof of runtime
+interoperability. Host settings and MCP feature support change independently.
+Check the host's official documentation before copying a configuration:
+
+- [VS Code MCP server setup](https://code.visualstudio.com/docs/agent-customization/mcp-servers)
+- [VS Code and Copilot MCP configuration reference](https://code.visualstudio.com/docs/agents/reference/mcp-configuration)
+- [Cline MCP documentation](https://github.com/cline/cline/blob/main/docs/mcp/mcp-overview.mdx)
+- [OpenCode MCP server documentation](https://opencode.ai/docs/mcp-servers/)
+
+After adding the server, verify that the host lists SFAA's tools and perform a
+low-impact read-only tool call. A successful process launch alone is not
+evidence that tools, resources, or prompts are all supported by that client.
