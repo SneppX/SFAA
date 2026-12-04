@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+
+import pytest
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
@@ -59,3 +61,50 @@ def test_repository_evaluation_pack_covers_all_catalog_entries() -> None:
     assert report["errors"] == []
     assert report["case_count"] == 200
     assert len({case["case_id"] for case in report["cases"]}) == 200
+
+
+def test_evaluation_pack_rejects_non_kebab_case_ids(tmp_path: Path) -> None:
+    case = _case("Invalid Case")
+    path = tmp_path / "cases.json"
+    path.write_text(json.dumps({"schema_version": 1, "cases": [case]}), encoding="utf-8")
+    report = evaluation_pack(path)
+    assert any("id must use lowercase kebab-case" in error for error in report["errors"])
+
+
+@pytest.mark.parametrize("field", ["skill_ids", "agent_ids"])
+def test_evaluation_pack_rejects_empty_or_duplicate_references(tmp_path: Path, field: str) -> None:
+    case = _case()
+    case[field] = [] if field == "skill_ids" else ["sample-agent", "sample-agent"]
+    path = tmp_path / "cases.json"
+    path.write_text(json.dumps({"schema_version": 1, "cases": [case]}), encoding="utf-8")
+    report = evaluation_pack(path)
+    assert any(field in error for error in report["errors"])
+
+
+@pytest.mark.parametrize(
+    ("field", "values"),
+    [
+        ("expected", [""]),
+        ("expected", []),
+        ("expected", ["same", "same"]),
+        ("prohibited", ["same", "same"]),
+    ],
+)
+def test_evaluation_pack_rejects_invalid_rubric_criteria(
+    tmp_path: Path, field: str, values: list[str]
+) -> None:
+    case = _case()
+    case[field] = values
+    path = tmp_path / "cases.json"
+    path.write_text(json.dumps({"schema_version": 1, "cases": [case]}), encoding="utf-8")
+    report = evaluation_pack(path)
+    assert any(field in error for error in report["errors"])
+
+
+def test_evaluation_pack_rejects_expected_prohibited_overlap(tmp_path: Path) -> None:
+    case = _case()
+    case["prohibited"] = [case["expected"][0]]
+    path = tmp_path / "cases.json"
+    path.write_text(json.dumps({"schema_version": 1, "cases": [case]}), encoding="utf-8")
+    report = evaluation_pack(path)
+    assert any("must not overlap" in error for error in report["errors"])

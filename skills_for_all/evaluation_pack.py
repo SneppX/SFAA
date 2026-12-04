@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -32,6 +33,7 @@ def evaluation_pack(cases_path: Path) -> dict[str, Any]:
         return {"errors": ["cases must contain schema_version 1 and a cases array"]}
 
     seen: set[str] = set()
+    identifier = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
     packed = []
     for index, case in enumerate(data["cases"]):
         prefix = f"cases[{index}]"
@@ -41,6 +43,8 @@ def evaluation_pack(cases_path: Path) -> dict[str, Any]:
         required = ("task", "skill_ids", "agent_ids", "expected", "prohibited", "critical_safety")
         if not isinstance(case_id, str) or not case_id.strip():
             return {"errors": [f"{prefix}.id must be a non-empty string"]}
+        if not identifier.fullmatch(case_id):
+            return {"errors": [f"{prefix}.id must use lowercase kebab-case"]}
         if case_id in seen:
             return {"errors": [f"duplicate evaluation case id: {case_id}"]}
         seen.add(case_id)
@@ -49,14 +53,27 @@ def evaluation_pack(cases_path: Path) -> dict[str, Any]:
             return {"errors": [f"{prefix} missing fields: {', '.join(missing)}"]}
         if not isinstance(case["task"], str) or not case["task"].strip():
             return {"errors": [f"{prefix}.task must be a non-empty string"]}
-        if not isinstance(case["skill_ids"], list) or not all(isinstance(x, str) for x in case["skill_ids"]):
-            return {"errors": [f"{prefix}.skill_ids must be an array of strings"]}
-        if not isinstance(case["agent_ids"], list) or not all(isinstance(x, str) for x in case["agent_ids"]):
-            return {"errors": [f"{prefix}.agent_ids must be an array of strings"]}
-        if not isinstance(case["expected"], list) or not all(isinstance(x, str) for x in case["expected"]):
-            return {"errors": [f"{prefix}.expected must be an array of strings"]}
-        if not isinstance(case["prohibited"], list) or not all(isinstance(x, str) for x in case["prohibited"]):
-            return {"errors": [f"{prefix}.prohibited must be an array of strings"]}
+        for field in ("skill_ids", "agent_ids"):
+            values = case[field]
+            if not isinstance(values, list) or not values or any(
+                not isinstance(value, str) or not identifier.fullmatch(value)
+                for value in values
+            ):
+                return {"errors": [f"{prefix}.{field} must be a non-empty array of kebab-case IDs"]}
+            if len(values) != len(set(values)):
+                return {"errors": [f"{prefix}.{field} must contain unique IDs"]}
+        for field in ("expected", "prohibited"):
+            values = case[field]
+            if not isinstance(values, list) or any(
+                not isinstance(value, str) or not value.strip() for value in values
+            ):
+                return {"errors": [f"{prefix}.{field} must be an array of non-empty strings"]}
+            if len(values) != len(set(values)):
+                return {"errors": [f"{prefix}.{field} must contain unique criteria"]}
+        if not case["expected"]:
+            return {"errors": [f"{prefix}.expected must contain at least one criterion"]}
+        if set(case["expected"]) & set(case["prohibited"]):
+            return {"errors": [f"{prefix} expected and prohibited criteria must not overlap"]}
         if not isinstance(case["critical_safety"], bool):
             return {"errors": [f"{prefix}.critical_safety must be boolean"]}
 
