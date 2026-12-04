@@ -35,12 +35,15 @@ Exports are portable Markdown files. They do not modify host configuration, exec
 
 Install the optional extra with `python -m pip install "sfaa[mcp]"`, then run `sfaa mcp serve`. See [the MCP guide](mcp.md) for transports and host setup. Unauthenticated HTTP mode is restricted to loopback addresses.
 
-## Updates
+## Updates and diagnostics
 
 - `sfaa update` — check the stable channel and automatically update when possible.
 - `sfaa update --check` — check without installing.
+- `sfaa update --channel beta` — include prereleases.
+- `sfaa doctor` — inspect Python, installation path, package manager, and self-update support.
+- `sfaa update --check` — check without installing.
 - `sfaa update --no-install` — alias for `--check`.
 - `sfaa update --channel beta` — check stable and prerelease versions.
-- `sfaa update --version 0.2.1` — request a specific published version.
+- `sfaa update --version 0.3.2` — request a specific published version.
 
 See [the update manager guide](update-manager.md) for installation and security behavior.

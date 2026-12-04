@@ -44,6 +44,10 @@ matches = catalog.skills.search("reverse engineering", limit=10)
 for entry in matches:
     print(entry.id, entry.name)</code></pre>
     <p>The catalog is bundled in the wheel and source distribution. Search and retrieval work offline after installation.</p>
+    <h2>Keep SFAA updated</h2>
+    <pre><code>sfaa update
+sfaa doctor</code></pre>
+    <p><code>sfaa update</code> checks the latest stable PyPI release and installs it when a newer version is available. It reports both versions when already current. <code>sfaa doctor</code> displays your Python environment and whether automatic updates are supported. System-wide updates require a writable installation; externally managed environments are left untouched.</p>
     <p><a href="https://pypi.org/project/sfaa/">Open the PyPI project page ↗</a></p>
     <h2>Optional MCP integration</h2>
     <pre><code>python -m pip install "sfaa[mcp]"

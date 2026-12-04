@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.2 — 2026-12-04
+
+This release improves the self-update experience and adds local installation diagnostics.
+
+### Added
+
+- Added `sfaa doctor` to report the installed version, Python interpreter, installation path, package manager, environment type, and self-update support.
+- Added explicit installed/latest version reporting to `sfaa update`.
+- Added five-minute timeout handling and wheel-only self-updates to reduce install hangs and avoid source-build execution.
+- Added support for writable system-wide pip/uv installations while refusing externally managed and read-only environments.
+- Expanded updater, diagnostics, and installed-console-script regression coverage.
+
 ## 0.3.1 — 2026-12-04
 
 This maintenance release repairs and expands the installed SFAA command-line interface and strengthens cross-platform release verification.

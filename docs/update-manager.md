@@ -3,11 +3,13 @@
 `sfaa update` checks the official `sfaa` distribution metadata on PyPI and
 compares the newest compatible version with the installed version.
 
-When current, it prints:
+When current, it prints the installed and latest versions before confirming:
 
 ```text
 Checking for SFAA updates...
-Your SFAA is already up to date.
+Installed version: 0.3.2
+Latest stable version: 0.3.2
+SFAA is already up to date.
 ```
 
 ## Commands
@@ -23,11 +25,13 @@ Your SFAA is already up to date.
 - pip-managed virtual environments.
 - uv-managed virtual environments when the `uv` executable is available.
 - pip-managed user-site installations.
+- Writable system-wide pip or uv installations, provided the environment is not externally managed.
 
-System-wide installations, externally managed Python environments, editable
-development installs, unknown installers, and unsupported contexts are refused
-rather than modified. Use the package manager or environment manager that owns
-those installations.
+Externally managed Python environments, editable development installs, unknown
+installers, read-only system installations, and unsupported contexts are refused
+rather than modified. Run `sfaa doctor` to inspect the local installation and
+see why automatic updates are unavailable. Use the package manager or environment
+manager that owns unsupported installations.
 
 ## Security contract
 
@@ -38,6 +42,8 @@ those installations.
 - Never downgrade automatically.
 - Never run downloaded installer scripts or shell commands supplied by metadata.
 - Invoke pip or uv using fixed argument arrays without shell interpolation.
+- Require prebuilt wheels (`--only-binary :all:`) to avoid running source-build backends during self-update.
+- Apply a five-minute package-manager timeout.
 - Refuse unsupported environments instead of guessing the package manager.
 - Verify the installed distribution version after installation.
 - Never modify catalog files or user project directories.

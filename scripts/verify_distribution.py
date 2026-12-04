@@ -97,6 +97,7 @@ def main() -> int:
             ["show", "agent", "reverse-engineering-specialist", "--json"],
             ["categories", "--json"],
             ["stats", "--json"],
+            ["doctor"],
             ["mcp"],
         ]
         for command in smoke_commands:
@@ -169,6 +170,7 @@ def main() -> int:
             ["show", "agent", "reverse-engineering-specialist", "--json"],
             ["categories", "--json"],
             ["stats", "--json"],
+            ["doctor"],
             ["mcp"],
         ]
         for command in entrypoint_commands:
@@ -188,7 +190,7 @@ def main() -> int:
 
     print(
         f"Verified {wheels[0].name}: {EXPECTED_SKILLS} skills, {EXPECTED_AGENTS} agents; "
-        "offline SDK, module CLI, installed console script, exports, and source archive checks passed."
+        "offline SDK, module CLI, doctor diagnostics, installed console script, exports, and source archive checks passed."
     )
     return 0
 
