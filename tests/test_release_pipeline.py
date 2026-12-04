@@ -10,6 +10,8 @@ def test_release_workflow_uses_oidc_and_least_privilege() -> None:
     assert "id-token: write" in workflow
     assert "packages: write" in workflow
     assert "PYPI_API_TOKEN" not in workflow
+    assert "\\${{" not in workflow
+    assert "\\${" not in workflow
     assert "startsWith(github.ref, 'refs/tags/v')" in workflow
     assert "git merge-base --is-ancestor" in workflow
     assert "docker build --pull --tag sfaa-release-check ." in workflow
