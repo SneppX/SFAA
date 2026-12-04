@@ -7,7 +7,8 @@ const elements = {
   count: document.querySelector("#catalog-count"),
   results: document.querySelector("#catalog-results")
 };
-const state = { entries: [], query: "", kind: "all", category: "all" };
+const PAGE_SIZE = 60;
+const state = { entries: [], query: "", kind: "all", category: "all", visibleLimit: PAGE_SIZE };
 const sourceBase = "https://github.com/ammar49-cyber/Skills-for-all-AI/blob/main/";
 
 function safeSourceUrl(path) {
@@ -42,10 +43,10 @@ function render() {
       .join(" ").toLowerCase().includes(query))
   );
 
-  const visible = matches.slice(0, 120);
+  const visible = matches.slice(0, state.visibleLimit);
   elements.count.textContent = matches.length.toLocaleString() +
     (matches.length > visible.length
-      ? " matching resources (showing first 120)"
+      ? ` matching resources (showing ${visible.length})`
       : " matching resources");
   elements.results.replaceChildren();
 
@@ -73,20 +74,41 @@ function render() {
     card.append(head, category, description, link);
     elements.results.append(card);
   }
+
+  if (matches.length > visible.length) {
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "catalog-load-more";
+    more.textContent = `Load ${Math.min(PAGE_SIZE, matches.length - visible.length)} more`;
+    more.addEventListener("click", () => {
+      state.visibleLimit = Math.min(matches.length, state.visibleLimit + PAGE_SIZE);
+      render();
+    });
+    elements.results.append(more);
+  }
 }
 
 elements.search.addEventListener("input", () => {
   state.query = elements.search.value;
+  state.visibleLimit = PAGE_SIZE;
   render();
 });
 elements.kind.addEventListener("change", () => {
   state.kind = elements.kind.value;
+  state.visibleLimit = PAGE_SIZE;
   render();
 });
 elements.category.addEventListener("change", () => {
   state.category = elements.category.value;
+  state.visibleLimit = PAGE_SIZE;
   render();
 });
+
+const requestedKind = new URLSearchParams(window.location.search).get("kind");
+if (requestedKind === "skill" || requestedKind === "agent") {
+  state.kind = requestedKind;
+  elements.kind.value = requestedKind;
+}
 
 fetch("data/catalog.json", { headers: { Accept: "application/json" } })
   .then(response => {

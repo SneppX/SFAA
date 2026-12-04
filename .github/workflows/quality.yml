@@ -41,6 +41,8 @@ jobs:
         run: python -m pytest
       - name: Verify static website and generated catalog
         run: python scripts/verify_website.py --root .
+      - name: Check website JavaScript syntax
+        run: node --check website/home.js && node --check website/catalog.js && node --check website/releases.js
       - name: Validate all skills, agents, and compatibility claims
         run: python -m skills_for_all validate
       - name: Audit semantic overlap candidates
