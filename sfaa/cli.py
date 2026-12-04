@@ -128,7 +128,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     for entry in entries:
-        print(f"{entry.id}\\t{entry.name}\\t[{entry.category}]\\t{entry.description}")
+        print(f"{entry.id}\t{entry.name}\t[{entry.category}]\t{entry.description}")
     print(f"{len(entries)} result(s).", file=sys.stderr)
     return 0
 
