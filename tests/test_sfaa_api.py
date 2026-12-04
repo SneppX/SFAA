@@ -142,7 +142,7 @@ def test_catalog_list_reports_malformed_entries_instead_of_silently_skipping(tmp
     root = _repository(tmp_path)
     broken = root / "skills" / "systems" / "broken" / "SKILL.md"
     broken.parent.mkdir()
-    broken.write_text("---\\nname: [broken\\ndescription: invalid\\n---\\nbody\\n", encoding="utf-8")
+    broken.write_text("---\nname: [broken\ndescription: invalid\n---\nbody\n", encoding="utf-8")
     with pytest.raises(CatalogFormatError, match="Invalid skill entry"):
         SFAA(root).skills.list()
 
@@ -151,8 +151,8 @@ def test_catalog_rejects_non_mapping_skill_metadata(tmp_path: Path) -> None:
     root = _repository(tmp_path)
     skill = root / "skills" / "systems" / "memory-safety" / "SKILL.md"
     skill.write_text(
-        "---\\nname: memory-safety\\ndescription: Review memory safety.\\n"
-        "metadata: invalid\\n---\\nBody.\\n",
+        "---\nname: memory-safety\ndescription: Review memory safety.\n"
+        "metadata: invalid\n---\nBody.\n",
         encoding="utf-8",
     )
     with pytest.raises(CatalogFormatError, match="metadata must be a mapping"):
@@ -164,8 +164,8 @@ def test_catalog_rejects_duplicate_skill_ids(tmp_path: Path) -> None:
     duplicate = root / "skills" / "systems" / "duplicate" / "SKILL.md"
     duplicate.parent.mkdir()
     duplicate.write_text(
-        "---\\nname: duplicate\\ndescription: Duplicate ID.\\n"
-        "metadata:\\n  id: memory-safety\\n---\\nBody.\\n",
+        "---\nname: duplicate\ndescription: Duplicate ID.\n"
+        "metadata:\n  id: memory-safety\n---\nBody.\n",
         encoding="utf-8",
     )
     with pytest.raises(CatalogFormatError, match="duplicate skill ID"):
