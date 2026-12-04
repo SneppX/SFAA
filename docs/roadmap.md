@@ -7,6 +7,7 @@ SFAA develops in quality-gated releases. Catalog counts are descriptive snapshot
 - [x] Canonical skill and agent Markdown formats.
 - [x] Repository validator, taxonomy, templates, and schemas.
 - [x] Dependency and evaluation reporting.
+- [x] Deterministic evaluation-pack export with strict identifier, reference, and rubric validation.
 - [x] Semantic-overlap audit.
 - [x] Security, contribution, governance, and licensing policies.
 
@@ -29,12 +30,15 @@ SFAA develops in quality-gated releases. Catalog counts are descriptive snapshot
 - [ ] Add release artifact hashes, provenance, and signed update verification; initial update regression tests are present.
 - [ ] Verify PyPI distribution name availability before any publication.
 
-## Current catalog snapshot (2026-12-03)
+## Current catalog snapshot (2026-12-04)
 
-- 194 skill definitions and 183 specialist-agent definitions.
-- 190 behavioral evaluation cases.
+- 200 skill definitions and 193 specialist-agent definitions.
+- 200 behavioral evaluation cases.
 - Cybersecurity and reverse-engineering are active expansion areas; catalog entries remain experimental.
-- Package, MCP, and website source exist; wheel/sdist and offline catalog checks pass in CI. Public website deployment remains unverified.
+- Package, MCP, and website source exist; wheel/sdist and offline catalog checks pass in CI.
+- The evaluation harness validates human-reviewed result manifests and deterministic prompt packs; no model-host behavioral runs have been recorded as verified evidence yet.
+- MCP protocol behavior is tested with the official SDK client. Host configuration examples exist, but native host import and runtime behavior are not certified.
+- Public website deployment remains unverified.
 
 ## Quality gates
 
