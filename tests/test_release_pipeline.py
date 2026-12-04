@@ -37,6 +37,14 @@ def test_tagged_release_creates_github_release_with_validated_assets() -> None:
     assert "dist/*" in workflow
 
 
+def test_release_job_checks_out_git_before_verifying_tag() -> None:
+    workflow = (ROOT / ".github" / "workflows" / "publish.yml").read_text(encoding="utf-8")
+    release_job = workflow.split("  create-github-release:", 1)[1]
+    assert "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683" in release_job
+    assert release_job.index("Check out the tagged source") < release_job.index("gh release create")
+    assert "fetch-depth: 0" in release_job
+
+
 def test_release_page_uses_only_canonical_sneppx_urls() -> None:
     page = (ROOT / "website" / "releases.html").read_text(encoding="utf-8")
     assert "https://sneppx.github.io/SFAA/releases.html" in page
