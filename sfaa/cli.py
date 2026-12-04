@@ -63,6 +63,13 @@ def main(argv: list[str] | None = None) -> int:
     export_copilot_parser.add_argument("--include-optional", action="store_true")
     export_copilot_parser.add_argument("--force", action="store_true")
 
+    export_copilot_skill_parser = export_commands.add_parser(
+        "copilot-skill", help="Export a GitHub Copilot project Agent Skill"
+    )
+    export_copilot_skill_parser.add_argument("entry_id")
+    export_copilot_skill_parser.add_argument("--output", required=True, help="Destination repository root")
+    export_copilot_skill_parser.add_argument("--force", action="store_true")
+
     commands.add_parser("version", help="Display the installed version")
 
     mcp = commands.add_parser("mcp", help="Run the optional Model Context Protocol server")
@@ -83,7 +90,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.export_kind is None:
             export.print_help()
             return 0
-        from .export import export_agent, export_agent_context, export_copilot_agent, export_skill
+        from .export import export_agent, export_agent_context, export_copilot_agent, export_copilot_skill, export_skill
         sdk = SFAA()
         try:
             if args.export_kind == "skill":
@@ -98,10 +105,14 @@ def main(argv: list[str] | None = None) -> int:
                     sdk, args.entry_id, args.output,
                     include_optional=args.include_optional, overwrite=args.force,
                 )]
-            else:
+            elif args.export_kind == "copilot-agent":
                 outputs = [export_copilot_agent(
                     sdk, args.entry_id, args.output,
                     include_optional=args.include_optional, overwrite=args.force,
+                )]
+            else:
+                outputs = [export_copilot_skill(
+                    sdk, args.entry_id, args.output, overwrite=args.force,
                 )]
         except (OSError, ValueError, LookupError) as exc:
             print(f"SFAA export error: {exc}", file=sys.stderr)

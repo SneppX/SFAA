@@ -6,7 +6,9 @@ import pytest
 
 import yaml
 
-from sfaa import SFAA, export_agent, export_agent_context, export_copilot_agent, export_skill
+import yaml
+
+from sfaa import SFAA, export_agent, export_agent_context, export_copilot_agent, export_copilot_skill, export_skill
 
 
 def _repository(root: Path) -> Path:
@@ -134,3 +136,86 @@ def test_copilot_agent_export_rejects_prompt_over_host_limit(tmp_path: Path) -> 
     sdk = SFAA(root)
     with pytest.raises(ValueError, match="30,000-character limit"):
         export_copilot_agent(sdk, "systems-engineer", tmp_path / "out")
+
+
+
+def test_copilot_agent_export_uses_native_layout_and_disables_tools(tmp_path: Path) -> None:
+    sdk = SFAA(_repository(tmp_path / "repo"))
+    output = export_copilot_agent(sdk, "systems-engineer", tmp_path / "out")
+    assert output == tmp_path / "out" / ".github" / "agents" / "systems-engineer.agent.md"
+    text = output.read_text(encoding="utf-8")
+    _, frontmatter, prompt = text.split("---", 2)
+    metadata = yaml.safe_load(frontmatter)
+    assert metadata == {
+        "name": "Systems Engineer",
+        "description": "Builds reliable systems.",
+        "target": "github-copilot",
+        "tools": [],
+    }
+    assert "Design and verify systems." in prompt
+    assert "Review bounds and ownership." in prompt
+    assert "Build deterministic regression tests." not in prompt
+
+
+def test_copilot_agent_export_can_include_optional_skills(tmp_path: Path) -> None:
+    sdk = SFAA(_repository(tmp_path / "repo"))
+    output = export_copilot_agent(
+        sdk, "systems-engineer", tmp_path / "out", include_optional=True
+    )
+    assert "Build deterministic regression tests." in output.read_text(encoding="utf-8")
+
+
+def test_copilot_agent_export_rejects_prompt_over_host_limit(tmp_path: Path) -> None:
+    root = _repository(tmp_path / "repo")
+    agent_path = root / "agents" / "systems" / "systems-engineer.md"
+    agent_path.write_text(
+        agent_path.read_text(encoding="utf-8") + ("x" * 30_001),
+        encoding="utf-8",
+    )
+    sdk = SFAA(root)
+    with pytest.raises(ValueError, match="30,000-character limit"):
+        export_copilot_agent(sdk, "systems-engineer", tmp_path / "out")
+
+
+def test_copilot_skill_export_uses_native_layout_and_minimal_frontmatter(tmp_path: Path) -> None:
+    sdk = SFAA(_repository(tmp_path / "repo"))
+    output = export_copilot_skill(sdk, "memory-safety", tmp_path / "out")
+    assert output == tmp_path / "out" / ".github" / "skills" / "memory-safety" / "SKILL.md"
+    text = output.read_text(encoding="utf-8")
+    _, frontmatter, body = text.split("---", 2)
+    metadata = yaml.safe_load(frontmatter)
+    assert metadata == {
+        "name": "memory-safety",
+        "description": "A focused workflow.",
+    }
+    assert "Review bounds and ownership." in body
+    assert "metadata:" not in frontmatter
+
+
+def test_copilot_skill_export_preserves_license_metadata(tmp_path: Path) -> None:
+    root = _repository(tmp_path / "repo")
+    skill_path = root / "skills" / "systems" / "memory-safety" / "SKILL.md"
+    skill_path.write_text(
+        skill_path.read_text(encoding="utf-8").replace(
+            "description: A focused workflow.",
+            "description: A focused workflow.\nlicense: CC-BY-4.0",
+        ),
+        encoding="utf-8",
+    )
+    output = export_copilot_skill(SFAA(root), "memory-safety", tmp_path / "out")
+    _, frontmatter, _ = output.read_text(encoding="utf-8").split("---", 2)
+    assert yaml.safe_load(frontmatter)["license"] == "CC-BY-4.0"
+
+
+def test_copilot_skill_export_enforces_host_metadata_limits(tmp_path: Path) -> None:
+    root = _repository(tmp_path / "repo")
+    skill_path = root / "skills" / "systems" / "memory-safety" / "SKILL.md"
+    skill_path.write_text(
+        skill_path.read_text(encoding="utf-8").replace(
+            "description: A focused workflow.",
+            "description: " + ("x" * 1025),
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="1,024 characters"):
+        export_copilot_skill(SFAA(root), "memory-safety", tmp_path / "out")

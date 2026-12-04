@@ -172,3 +172,39 @@ def export_copilot_agent(
         content,
         overwrite=overwrite,
     )
+
+
+
+def export_copilot_skill(
+    sdk: SFAA,
+    skill_id: str,
+    output_dir: str | Path,
+    *,
+    overwrite: bool = False,
+) -> Path:
+    """Export one skill using GitHub Copilot's project Agent Skills layout."""
+    skill = sdk.skills.get(skill_id)
+    if len(skill.id) > 64:
+        raise ValueError("GitHub Copilot skill names must not exceed 64 characters.")
+    if len(skill.description) > 1024:
+        raise ValueError("GitHub Copilot skill descriptions must not exceed 1,024 characters.")
+    frontmatter_data = {
+        "name": skill.id,
+        "description": skill.description,
+    }
+    license_name = skill.metadata.get("license")
+    if isinstance(license_name, str) and license_name.strip():
+        frontmatter_data["license"] = license_name
+    frontmatter = yaml.safe_dump(
+        frontmatter_data,
+        allow_unicode=True,
+        sort_keys=False,
+        default_flow_style=False,
+    ).rstrip()
+    content = f"---\n{frontmatter}\n---\n\n{skill.body}\n"
+    return _write_export(
+        output_dir,
+        Path(".github") / "skills" / skill.id / "SKILL.md",
+        content,
+        overwrite=overwrite,
+    )

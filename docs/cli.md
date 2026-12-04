@@ -21,6 +21,7 @@ Search supports `--limit` and `--category`.
 - `sfaa export agent <agent-id> --output ./agent-context` — export one agent definition.
 - `sfaa export agent <agent-id> --include-skills --output ./agent-context` — export the agent and its declared skills.
 - `sfaa export context <agent-id> --output ./agent-context` — export the composed agent and required skill instructions as one Markdown file.
+- `sfaa export copilot-skill <skill-id> --output <repository-root>` — generate a GitHub Copilot project skill at `.github/skills/<id>/SKILL.md`, without pre-approving tools.
 - `sfaa export copilot-agent <agent-id> --output <repository-root>` — generate a GitHub Copilot custom-agent profile at `.github/agents/<id>.agent.md`. It disables all tools by default; review and configure host tools explicitly.
 - Add `--force` only when an existing export should be replaced.
 

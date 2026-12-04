@@ -72,3 +72,22 @@ def test_export_copilot_agent_command_disables_host_tools_by_default(tmp_path, c
     assert output.is_file()
     assert "tools: []" in output.read_text(encoding="utf-8")
     assert str(output) in capsys.readouterr().out
+
+
+def test_export_copilot_agent_command_disables_host_tools_by_default(tmp_path, capsys):
+    assert main([
+        "export", "copilot-agent", "ai-agent-safety-engineer", "--output", str(tmp_path)
+    ]) == 0
+    output = tmp_path / ".github" / "agents" / "ai-agent-safety-engineer.agent.md"
+    assert output.is_file()
+    assert "tools: []" in output.read_text(encoding="utf-8")
+    assert str(output) in capsys.readouterr().out
+
+
+def test_export_copilot_skill_command_writes_project_skill(tmp_path, capsys):
+    assert main([
+        "export", "copilot-skill", "binary-static-analysis", "--output", str(tmp_path)
+    ]) == 0
+    output = tmp_path / ".github" / "skills" / "binary-static-analysis" / "SKILL.md"
+    assert output.is_file()
+    assert str(output) in capsys.readouterr().out
