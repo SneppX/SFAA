@@ -42,3 +42,7 @@ Boot-stage diagram, image/partition inventory, trust-chain map, version and roll
 ## Quality checks
 
 Every stage and trust transition must be supported by image evidence, documentation, or controlled observation. Clearly distinguish verified behavior from inferred boot flow.
+
+## Boundary with secure boot chain review
+
+This workflow reconstructs what firmware artifacts contain and how boot stages and image components are arranged. It does not certify cryptographic trust, key lifecycle, measured boot, attestation, or anti-rollback correctness. Use `secure-boot-chain-review` for the stage-by-stage security assessment of those properties.

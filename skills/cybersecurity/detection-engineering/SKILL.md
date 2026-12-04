@@ -26,3 +26,7 @@ Provide the threat hypothesis, query, data requirements, test cases, false-posit
 
 ## Safety boundaries
 Use synthetic or approved telemetry. Do not collect unnecessary personal data or create destructive test activity in production.
+
+## Boundary with security log detection engineering
+
+This workflow owns the broader detection lifecycle: threat hypothesis, telemetry requirements, detection coverage, test strategy, response ownership, rollout, and drift monitoring across telemetry types. Use `security-log-detection-engineering` when the primary task is authoring and validating SIEM/log queries, event normalization, correlation windows, and log-specific tuning.

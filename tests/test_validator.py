@@ -351,3 +351,20 @@ def test_missing_secret_or_production_write_denial_is_blocking(tmp_path: Path) -
         and "agent tools.deny must include: secret-access" in issue["message"]
         for issue in issues
     )
+
+
+def test_validator_rejects_generic_agent_role_boilerplate(tmp_path: Path) -> None:
+    path = _agent(tmp_path)
+    path.write_text(
+        path.read_text(encoding="utf-8").replace(
+            "Review changes carefully.",
+            "Act as a specialist in example agent. Work only within a clearly authorized scope.",
+        ),
+        encoding="utf-8",
+    )
+    result = validate_repository(tmp_path)
+    assert any(
+        issue["severity"] == "error"
+        and "generic role boilerplate" in issue["message"]
+        for issue in result["issues"]
+    )

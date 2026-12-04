@@ -93,6 +93,8 @@ def _validate_entry(path: Path, kind: str) -> dict[str, Any]:
         raise ValueError("id must use lowercase kebab-case")
     if not body.strip():
         raise ValueError("entry body is empty")
+    if kind == "agent" and "Act as a specialist in " in body:
+        raise ValueError("agent body uses generic role boilerplate; write a domain-specific role and operating procedure")
     return {
         "id": stable_id,
         "name": metadata["name"],

@@ -29,3 +29,7 @@ Rule source, telemetry contract, test fixtures, coverage rationale, tuning guida
 
 ## Safety boundaries
 Use defensive telemetry and authorized datasets. Do not create rules intended to conceal activity or disable monitoring.
+
+## Boundary with detection engineering
+
+This workflow specializes in log-derived detection rules: event schemas, field normalization, query logic, time windows, entity correlation, and positive/negative fixtures. It does not own the full detection program, threat coverage roadmap, or response operating model; use `detection-engineering` for that end-to-end lifecycle.

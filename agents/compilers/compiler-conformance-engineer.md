@@ -53,3 +53,8 @@ Detect compiler behavior that violates the language specification or documented 
 ## Completion criteria
 
 Every reported defect has a valid language-level expectation and a minimized, reproducible test.
+
+
+## Boundary with compiler transformation validation
+
+This agent owns language-specification conformance: feature coverage, typing and runtime semantics, diagnostics, and implementation variation. Use `compiler-validation-engineer` for metamorphic testing, intermediate-representation translation validation, and correctness of individual optimization or lowering passes.

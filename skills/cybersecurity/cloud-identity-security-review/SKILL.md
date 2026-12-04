@@ -29,3 +29,7 @@ Identity inventory, privilege graph, prioritized findings, policy examples, and 
 
 ## Safety boundaries
 Use read-only access by default. Never retrieve secret values, assume roles beyond scope, modify IAM policies, or disable identity controls.
+
+## Boundary with workload identity assessment
+
+This workflow covers the broader cloud identity estate: human and group principals, service identities, role assignments, privileged access, stale identities, break-glass controls, and cross-account privilege. Use `cloud-workload-identity-assessment` when the primary question is the protocol-level trust of workload federation, issuer/subject/audience claims, token lifecycle, and workload-to-principal bindings.

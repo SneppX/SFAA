@@ -52,3 +52,7 @@ Never collect token contents, private keys, or secret values. Do not assume unap
 ## Quality checks
 
 Recommendations must identify the exact trust condition or permission involved and preserve required workload behavior. Separate confirmed effective access from hypothetical privilege paths.
+
+## Boundary with cloud identity security review
+
+This workflow is specifically about machine/workload identity: federation providers, managed identities, service accounts, token claims and lifetimes, and workload-to-principal bindings. It does not replace an estate-wide review of human identities, privileged role governance, MFA, access reviews, or break-glass controls; use `cloud-identity-security-review` for that broader IAM assessment.

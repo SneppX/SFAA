@@ -29,3 +29,7 @@ Attack-surface map, firmware/update findings, interface inventory, evidence, and
 
 ## Safety boundaries
 Only assess devices in scope. Do not disrupt safety-critical functions, interfere with public radio services, or connect test devices to production systems.
+
+## Boundary with firmware security review
+
+This workflow assesses the complete IoT device lifecycle, including hardware, physical interfaces, provisioning, identity, communications, update mechanisms, cloud dependencies, and safety constraints. Use `firmware-security-review` when the primary target is embedded firmware internals such as memory isolation, DMA, debug paths, privileged tasks, and firmware update-client implementation.

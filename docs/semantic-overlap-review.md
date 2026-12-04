@@ -1,40 +1,57 @@
 # Manual Semantic-Overlap Review
 
-Review date: 2026-12-02.
+Review date: 2026-12-04.
 
 ## Automated triage snapshot
 
-The deterministic TF-IDF cosine audit scanned 161 skills and 164 agents. It compared 12,880 skill pairs and 13,366 agent pairs at a 0.24 review threshold.
+The deterministic TF-IDF cosine audit scanned **220 skills and 220 agents** and compared **24,090 pairs in each collection** at a 0.24 review threshold.
 
-- Skill pairs above threshold: 1.
-- Agent pairs above threshold: 0.
-- The highest skill score was 0.2501 for `compiler-frontends` and `language-parser-engineering`.
-- The highest agent score was 0.2335 for `cryptographic-protocol-reviewer` and `api-idempotency-architect`, below the review threshold. No agent pair currently crosses the 0.24 threshold. The previously flagged firmware/secure-boot pair fell below threshold after its responsibility boundary was tightened.
+- Four skill pairs entered the high-priority review queue.
+- Twenty-seven agent pairs entered the high-priority review queue.
+- Highest skill scores: `cloud-identity-security-review` / `cloud-workload-identity-assessment` (0.2667), `secure-boot-chain-review` / `firmware-boot-chain-reconstruction` (0.2536), `detection-engineering` / `security-log-detection-engineering` (0.2497), and `iot-device-security-assessment` / `firmware-security-review` (0.2484).
+- Highest agent score: `detection-engineer` / `reverse-engineering-specialist` (0.7619).
 
-Scores are ranking signals only. They are not proof of duplication or equivalence.
+Scores are ranking signals, not proof of duplication. Repeated generic role boilerplate can dominate lexical similarity even when frontmatter dependencies and intended tasks differ. Every flagged pair must be reviewed for task scope, required skills, inputs, outputs, and completion criteria before any merge or deletion.
 
 ## Reviewed skill pairs
 
 | Pair | Similarity | Decision | Boundary |
 |---|---:|---|---|
-| `compiler-frontends` / `language-parser-engineering` | 0.2501 | Keep both | Compiler front-end covers the source-to-semantic-representation pipeline, including AST design, name resolution, diagnostics, and phase handoff. Parser engineering specializes in grammar ambiguity, parser strategy, bounded recovery, complexity, and adversarial input. The skill descriptions explicitly cross-reference the other workflow. |
-| `frontend-accessibility` / `web-accessibility-testing` | 0.2274 | Keep both | The first implements accessible components and interaction behavior; the second audits conformance and produces repeatable automated/manual defect evidence. |
-| `database-query-plan-analysis` / `sql-query-optimization` | 0.2123 | Keep both | The first diagnoses existing execution plans and isolates bottlenecks; the second changes SQL/access patterns and validates semantic equivalence and workload effects. |
-| `model-serving` / `model-serving-reliability` | 0.2067 | Keep both | The first owns model packaging, runtime integration, and inference API behavior; the second owns SLOs, capacity envelopes, overload protection, observability, resilience, and recovery. |
+| `cloud-identity-security-review` / `cloud-workload-identity-assessment` | 0.2667 | Keep both; boundaries made explicit | The first covers estate-wide IAM: human/group/service principals, role assignments, privileged access, stale identities, and break-glass controls. The second focuses on workload federation, issuer/subject/audience claims, token lifecycle, and workload-to-principal bindings. |
+| `secure-boot-chain-review` / `firmware-boot-chain-reconstruction` | 0.2536 | Keep both; boundaries made explicit | Secure-boot review verifies cryptographic trust transitions, signing authority, anti-rollback, measured boot, and attestation. Reconstruction maps image layout and boot-stage sequence from artifacts; reconstruction is evidence input, not security certification. |
+| `detection-engineering` / `security-log-detection-engineering` | 0.2497 | Keep both; boundaries made explicit | Detection engineering owns hypothesis, telemetry contracts, cross-source coverage, validation, rollout, and drift. Security-log detection specializes in event schemas, SIEM queries, correlation windows, and log-specific tuning. |
+| `iot-device-security-assessment` / `firmware-security-review` | 0.2484 | Keep both; boundaries made explicit | IoT assessment covers the whole device lifecycle, hardware, provisioning, interfaces, communications, updates, external services, and safety. Firmware review focuses on embedded software internals, memory isolation, DMA, debug, privileged tasks, and update-client implementation. |
+| `compiler-frontends` / `language-parser-engineering` | 0.2501 (prior snapshot) | Keep both | Compiler front-end covers source-to-semantic-representation phases; parser engineering specializes in grammar ambiguity, parser strategy, recovery, complexity, and adversarial inputs. |
 
 ## Reviewed agent boundaries
 
-| Pair | Similarity | Decision | Boundary |
-|---|---:|---|---|
-| `firmware-security-engineer` / `secure-boot-security-engineer` | 0.2249 | Keep both; boundary refined | Firmware security owns runtime attack surfaces, exposed interfaces, debug/manufacturing paths, memory isolation, DMA, and update-client integration. Secure-boot review owns the hardware root of trust, boot-stage verification, signing authorities, key lifecycle, measured boot, attestation, and anti-rollback policy. The firmware agent now explicitly excludes those boot-chain responsibilities and delegates them. |
-| `cryptographic-protocol-reviewer` / `api-idempotency-architect` | 0.2335 | Keep both | Protocol review analyzes cryptographic roles, states, message binding, replay, downgrade, and key derivation. API idempotency designs request identity, duplicate execution, atomic effects, and retry semantics. |
-| `numa-performance-engineer` / `virtual-memory-engineer` | 0.2328 | Keep both | NUMA analysis addresses CPU/memory locality and remote access; virtual-memory analysis addresses reclaim, page faults, pressure stalls, swap, and working-set behavior. |
+The 27-pair queue was inspected for repeated templates and task overlap. Six legacy agents used the same generic role paragraph, generic responsibilities, and generic output contract. Those definitions have been rewritten with domain-specific procedures, evidence requirements, and completion criteria:
 
-## Remediation from review
+- `detection-engineer`: defensive detection lifecycle and telemetry-quality validation.
+- `reverse-engineering-specialist`: binary format, control-flow, data-flow, and controlled dynamic reconstruction.
+- `malware-analysis-specialist`: isolated malware triage, static analysis, sandbox behavior, and defensive indicators.
+- `vulnerability-researcher`: bounded fuzzing, crash minimization, root-cause analysis, and responsible disclosure.
+- `firmware-reverse-engineer`: firmware image, partition, filesystem, and component reconstruction.
+- `digital-forensics-investigator`: acquisition integrity, chain of custody, timeline reconstruction, and evidence reporting.
 
-The `accessibility-engineer` agent previously described itself as an accessibility evaluator while requiring the implementation-oriented `frontend-accessibility` skill. Its role, responsibilities, outputs, and optional testing dependency are now aligned with implementation. Formal audits remain the responsibility of `web-accessibility-test-engineer`. A dedicated implementation evaluation case was added. Focused cases now also cover parser recovery, database plan diagnosis, semantic-preserving SQL optimization, inference-service implementation, serving reliability, and manual accessibility testing, exercising the highest-overlap boundaries.
+Other high-scoring pairs were retained because their scopes are complementary rather than duplicates:
 
-No entries were merged or deleted: the reviewed pairs have complementary task boundaries. All entries remain experimental pending host-specific behavioral evaluations and human approval.
+| Pair | Decision | Boundary |
+|---|---|---|
+| `container-image-security-auditor` / `container-hardening-engineer` | Keep both | Audit and risk evidence versus implementation of image and runtime hardening. |
+| `cloud-workload-identity-specialist` / `cloud-identity-federation-engineer` | Keep both | Read-only identity assessment versus staged federation implementation and negative token-exchange testing. |
+| `linux-kernel-module-security-reviewer` / `linux-kernel-engineer` | Keep both | Security review of module boundaries versus kernel implementation and regression engineering. |
+| `compiler-conformance-engineer` / `compiler-validation-engineer` | Keep both; boundary refined | Normative language and diagnostic conformance versus metamorphic and translation validation of compiler transformations and optimization passes. |
+| `cryptographic-implementation-reviewer` / `cryptography-integration-engineer` | Keep both | Reviewing cryptographic implementation assumptions versus integrating established libraries and protocols. |
+| `cloud-network-security-architect` / `cloud-network-resilience-engineer` | Keep both | Segmentation and least-privilege traffic policy versus routing, DNS, failure-domain, and recovery behavior. |
+| `numa-performance-engineer` / `virtual-memory-engineer` | Keep both | CPU/memory locality and remote access versus reclaim, page faults, pressure stalls, swap, and working-set behavior. |
+| `cryptographic-protocol-reviewer` / `api-idempotency-architect` | Keep both | Protocol state, replay, downgrade, and key derivation versus request identity, duplicate execution, atomic effects, and retry semantics. |
+
+## Validator hardening
+
+The repository validator now rejects the known generic agent-role placeholder phrase. This prevents the same generic boilerplate from being reintroduced as a new specialist definition. The regression test verifies that a generic role is rejected while domain-specific agent bodies remain valid.
+
+No catalog entries were merged or deleted. All entries remain experimental pending representative host-specific behavioral evaluations and human review.
 
 ## Repeat the audit
 

@@ -36,3 +36,7 @@ Analyze whether each boot stage authenticates the next stage and whether trust r
 
 ## Deliverables
 Provide a boot trust graph, stage-by-stage verification table, key lifecycle findings, rollback and recovery analysis, attestation assessment, reproducible lab test plan, and prioritized residual risks.
+
+## Boundary with firmware boot reconstruction
+
+This review evaluates the security properties of each trust transition: authentication decisions, signing authority, key lifecycle, rollback policy, measured boot, attestation, and recovery trust. Use `firmware-boot-chain-reconstruction` to reconstruct image layout and boot-stage sequence from artifacts; reconstruction evidence supports this review but is not itself proof that the chain of trust is secure.

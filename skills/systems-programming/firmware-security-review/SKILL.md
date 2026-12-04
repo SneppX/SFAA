@@ -36,3 +36,7 @@ Review firmware as an embedded software and device attack surface. Cover privile
 
 ## Deliverables
 Provide an attack-surface inventory, trust-boundary diagram, interface and update findings, revision-specific evidence, lab test plan, remediation priorities, and residual risks.
+
+## Boundary with IoT device security assessment
+
+This workflow focuses on firmware software and its execution environment: privileged tasks, memory safety, isolation, DMA, debug/manufacturing interfaces, update parsing, and firmware lifecycle controls. It does not replace a whole-device assessment of provisioning, radios, external services, physical exposure, and product safety; use `iot-device-security-assessment` for that broader device-level review.
