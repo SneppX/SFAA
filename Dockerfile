@@ -2,7 +2,7 @@ FROM python:3.12-slim
 
 LABEL org.opencontainers.image.title="Skills for All AI"
 LABEL org.opencontainers.image.description="Offline SFAA catalog and command-line interface"
-LABEL org.opencontainers.image.source="https://github.com/ammar49-cyber/Skills-for-all-AI"
+LABEL org.opencontainers.image.source="https://github.com/SneppX/SFAA"
 LABEL org.opencontainers.image.licenses="Apache-2.0 AND CC-BY-4.0"
 
 ENV PYTHONDONTWRITEBYTECODE=1 \

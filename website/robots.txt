@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ammar49-cyber.github.io/Skills-for-all-AI/sitemap.xml
+Sitemap: https://sneppx.github.io/SFAA/sitemap.xml

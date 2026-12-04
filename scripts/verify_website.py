@@ -107,8 +107,8 @@ def verify(root: Path) -> list[str]:
         namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
         urls = {node.text for node in tree.findall(".//sm:loc", namespace)}
         expected = {
-            "https://ammar49-cyber.github.io/Skills-for-all-AI/",
-            *(f"https://ammar49-cyber.github.io/Skills-for-all-AI/{page}" for page in pages[1:5]),
+            "https://sneppx.github.io/SFAA/",
+            *(f"https://sneppx.github.io/SFAA/{page}" for page in pages[1:5]),
         }
         if not expected.issubset(urls):
             errors.append("Sitemap is missing one or more canonical website pages")
@@ -116,7 +116,7 @@ def verify(root: Path) -> list[str]:
         errors.append(f"Invalid sitemap.xml: {exc}")
 
     robots = site / "robots.txt"
-    if not robots.is_file() or "Sitemap: https://ammar49-cyber.github.io/Skills-for-all-AI/sitemap.xml" not in robots.read_text(encoding="utf-8"):
+    if not robots.is_file() or "Sitemap: https://sneppx.github.io/SFAA/sitemap.xml" not in robots.read_text(encoding="utf-8"):
         errors.append("robots.txt is missing the canonical sitemap declaration")
     return errors
 

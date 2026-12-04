@@ -39,7 +39,7 @@ A manual run on \`main\` publishes the version declared in \`pyproject.toml\`. D
 
 The first successful GHCR push creates the package at:
 
-\`https://github.com/ammar49-cyber/Skills-for-all-AI/pkgs/container/skills-for-all-ai\`
+\`https://github.com/ammar49-cyber/Skills-for-all-AI/pkgs/container/sfaa\`
 
 GitHub may create a new container package as private. To make anonymous pulls possible, open the package page, choose **Package settings**, and change visibility to **Public**. Public GHCR images can then be pulled without authentication.
 

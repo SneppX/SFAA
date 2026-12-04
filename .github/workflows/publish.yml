@@ -104,8 +104,12 @@ jobs:
               info = project.get("info", {})
               urls = info.get("project_urls") or {}
               repository = urls.get("Repository") or urls.get("Source") or urls.get("Homepage")
-              expected = "https://github.com/ammar49-cyber/Skills-for-all-AI"
-              if not isinstance(repository, str) or repository.rstrip("/").casefold() != expected.casefold():
+              expected_repositories = {
+                  "https://github.com/SneppX/SFAA",
+                  # Retain the pre-transfer URL as a verified historical identity.
+                  "https://github.com/ammar49-cyber/Skills-for-all-AI",
+              }
+              if not isinstance(repository, str) or repository.rstrip("/").casefold() not in {item.casefold() for item in expected_repositories}:
                   raise SystemExit("The PyPI name 'sfaa' is already associated with a different project; refusing to publish.")
               release_files = project.get("releases", {}).get(os.environ["RELEASE_VERSION"], [])
               if isinstance(release_files, list) and any(

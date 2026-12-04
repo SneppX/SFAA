@@ -32,10 +32,10 @@ dev = ["pytest>=8.0", "jsonschema>=4.22", "build>=1.2", "twine>=5.1"]
 mcp = ["mcp>=2.0,<3; python_version >= '3.11'"]
 
 [project.urls]
-Homepage = "https://github.com/ammar49-cyber/Skills-for-all-AI"
-Repository = "https://github.com/ammar49-cyber/Skills-for-all-AI"
-Documentation = "https://github.com/ammar49-cyber/Skills-for-all-AI/tree/main/docs"
-Issues = "https://github.com/ammar49-cyber/Skills-for-all-AI/issues"
+Homepage = "https://github.com/SneppX/SFAA"
+Repository = "https://github.com/SneppX/SFAA"
+Documentation = "https://github.com/SneppX/SFAA/tree/main/docs"
+Issues = "https://github.com/SneppX/SFAA/issues"
 
 [project.scripts]
 sfaa = "sfaa.cli:main"

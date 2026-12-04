@@ -64,7 +64,7 @@ The CLI retrieves and exports instructions; it does not execute agents or grant 
 - [Installation guide](https://ammar49-cyber.github.io/Skills-for-all-AI/install.html)
 - [MCP integration](https://ammar49-cyber.github.io/Skills-for-all-AI/mcp.html)
 - [Release history](https://github.com/ammar49-cyber/Skills-for-all-AI/releases)
-- [GitHub Container Registry](https://github.com/ammar49-cyber/Skills-for-all-AI/pkgs/container/skills-for-all-ai)
+- [GitHub Container Registry](https://github.com/ammar49-cyber/Skills-for-all-AI/pkgs/container/sfaa)
 - [Python SDK documentation](docs/python-sdk.md)
 - [Quality standards](docs/quality-standards.md)
 - [Licensing and provenance](docs/licensing.md)

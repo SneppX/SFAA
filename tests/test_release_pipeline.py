@@ -18,7 +18,7 @@ def test_release_workflow_uses_oidc_and_least_privilege() -> None:
 def test_container_image_uses_unprivileged_cli_runtime() -> None:
     dockerfile = (ROOT / "Dockerfile").read_text(encoding="utf-8")
     assert "FROM python:3.12-slim" in dockerfile
-    assert 'LABEL org.opencontainers.image.source="https://github.com/ammar49-cyber/Skills-for-all-AI"' in dockerfile
+    assert 'LABEL org.opencontainers.image.source="https://github.com/SneppX/SFAA"' in dockerfile
     assert "USER sfaa" in dockerfile
     assert "WORKDIR /workspace" in dockerfile
     assert "chown -R sfaa:sfaa /opt/sfaa" not in dockerfile
