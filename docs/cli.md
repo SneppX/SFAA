@@ -22,7 +22,7 @@ Search supports `--limit` and `--category`.
 - `sfaa export agent <agent-id> --include-skills --output ./agent-context` — export the agent and its declared skills.
 - `sfaa export context <agent-id> --output ./agent-context` — export the composed agent and required skill instructions as one Markdown file.
 - `sfaa export copilot-skill <skill-id> --output <repository-root>` — generate a GitHub Copilot project skill at `.github/skills/<id>/SKILL.md`, without pre-approving tools.
-- `sfaa export copilot-agent <agent-id> --output <repository-root>` — generate a GitHub Copilot custom-agent profile at `.github/agents/<id>.agent.md`. It disables all tools by default; use `--target vscode` for the VS Code local harness, and review/configure host tools explicitly.
+- `sfaa export copilot-agent <agent-id> --output <repository-root>` — generate a GitHub Copilot custom-agent profile at `.github/agents/<id>.agent.md`. It disables all tools by default; use `--target vscode` only for VS Code's deprecated Local harness (scheduled for removal in February 2027); use the default `github-copilot` target for Copilot-harness sessions. Review/configure host tools explicitly.
 - Add `--force` only when an existing export should be replaced.
 
 Exports are portable Markdown files. They do not modify host configuration, execute agents, or grant tools. Existing files are preserved unless `--force` is supplied; symbolic-link output paths are refused.

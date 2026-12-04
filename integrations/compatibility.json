@@ -38,6 +38,18 @@
         "https://docs.github.com/en/copilot/concepts/customizations/agent-skills",
         "Automated SFAA export tests verify .github/skills/<id>/SKILL.md layout, required name/description metadata, optional license preservation, and host metadata limits."
       ]
+    },
+    {
+      "platform": "SFAA VS Code Local custom-agent target",
+      "version": "Documented .agent.md Local schema; Local harness deprecated February 2027",
+      "tested_at": "2026-12-04",
+      "format_compatible": true,
+      "import_tested": false,
+      "behavior_tested": false,
+      "evidence": [
+        "https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference",
+        "Automated SFAA export tests verify target: vscode metadata and tools: [] in the generated .agent.md profile; no live VS Code import or session was executed."
+      ]
     }
   ],
   "policy": "Format compatibility is a static mapping claim. Import and behavior compatibility require real host tests."
