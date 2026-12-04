@@ -59,8 +59,8 @@ def test_repository_evaluation_pack_covers_all_catalog_entries() -> None:
 
     assert Draft202012Validator(schema).is_valid(report)
     assert report["errors"] == []
-    assert report["case_count"] == 200
-    assert len({case["case_id"] for case in report["cases"]}) == 200
+    assert report["case_count"] == 227
+    assert len({case["case_id"] for case in report["cases"]}) == 227
 
 
 def test_evaluation_pack_rejects_non_kebab_case_ids(tmp_path: Path) -> None:
