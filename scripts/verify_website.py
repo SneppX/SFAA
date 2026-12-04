@@ -58,6 +58,9 @@ def verify(root: Path) -> list[str]:
         if not parser.title_seen:
             errors.append(f"{page}: missing title element")
         for link in parser.links:
+            if link.startswith("#") and link[1:] not in parser.ids:
+                errors.append(f"{page}: broken in-page anchor: {link}")
+                continue
             parsed = urlparse(link)
             if parsed.scheme or link.startswith(("#", "mailto:", "tel:")):
                 continue
