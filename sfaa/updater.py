@@ -78,6 +78,7 @@ def _has_installable_file(files: object) -> bool:
         isinstance(item, dict)
         and item.get("yanked") is not True
         and isinstance(item.get("filename"), str)
+        and bool(item["filename"].strip())
         for item in files
     )
 
@@ -178,8 +179,11 @@ def update(
     target_version: str | None = None,
 ) -> int:
     """Check PyPI and safely upgrade a managed SFAA installation."""
-    if channel not in {"stable", "beta"}:
+    if not isinstance(channel, str) or channel not in {"stable", "beta"}:
         print("Unsupported update channel.", file=sys.stderr)
+        return 2
+    if target_version is not None and not isinstance(target_version, str):
+        print("Target version must be a version string.", file=sys.stderr)
         return 2
 
     current = _installed_version()
@@ -200,7 +204,7 @@ def update(
         else:
             latest = _latest_release(channel)
             latest_key = _version_key(latest)
-    except (HTTPError, URLError, TimeoutError, OSError, ValueError, json.JSONDecodeError) as exc:
+    except (HTTPError, URLError, TimeoutError, OSError, UnicodeError, ValueError, json.JSONDecodeError) as exc:
         print(f"Unable to check SFAA updates: {exc}", file=sys.stderr)
         return 1
 

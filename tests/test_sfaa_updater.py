@@ -131,3 +131,41 @@ def test_malformed_direct_url_metadata_is_refused(monkeypatch) -> None:
         assert "malformed" in str(exc)
     else:
         raise AssertionError("malformed direct_url metadata was accepted")
+
+
+def test_non_string_target_version_is_rejected_without_network(monkeypatch, capsys) -> None:
+    monkeypatch.setattr(updater, "_installed_version", lambda: "0.2.0")
+    monkeypatch.setattr(
+        updater, "urlopen",
+        lambda *args, **kwargs: (_ for _ in ()).throw(AssertionError("network called")),
+    )
+    assert updater.update(target_version=123) == 2
+    assert "Target version must be a version string." in capsys.readouterr().err
+
+
+def test_non_string_update_channel_is_rejected_without_network(monkeypatch, capsys) -> None:
+    monkeypatch.setattr(updater, "_installed_version", lambda: "0.2.0")
+    assert updater.update(channel=[]) == 2
+    assert "Unsupported update channel." in capsys.readouterr().err
+
+
+def test_invalid_utf8_release_metadata_returns_clean_error(monkeypatch, capsys) -> None:
+    class Response:
+        def __enter__(self):
+            return self
+        def __exit__(self, *args):
+            return None
+        def read(self, size):
+            return b"\\xff"
+
+    monkeypatch.setattr(updater, "_installed_version", lambda: "0.1.0")
+    monkeypatch.setattr(updater, "urlopen", lambda *args, **kwargs: Response())
+    assert updater.update(check_only=True) == 1
+    captured = capsys.readouterr()
+    assert "Unable to check SFAA updates:" in captured.err
+    assert "Traceback" not in captured.err
+
+
+def test_empty_release_filename_is_not_installable() -> None:
+    assert updater._has_installable_file([{"filename": ""}]) is False
+    assert updater._has_installable_file([{"filename": "   "}]) is False
