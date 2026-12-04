@@ -41,7 +41,9 @@ to immutable commit SHAs.
 
 One-time repository setup is required: open **Settings → Pages** and set
 **Build and deployment → Source** to **GitHub Actions**. The repository did not
-have a Pages site configured when this deployment workflow was prepared. After
-that setting is enabled, the next successful Quality run on `main` deploys to
+have a Pages site configured when this deployment workflow was prepared. The
+workflow safely skips deployment while Pages is disabled; it does not turn a
+missing Pages configuration into a failed quality run. After the source setting
+is enabled, the next successful Quality run on `main` deploys to
 `https://ammar49-cyber.github.io/Skills-for-all-AI/`. The workflow must complete
 successfully before the site can be described as live.
