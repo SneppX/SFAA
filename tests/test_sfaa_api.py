@@ -73,8 +73,8 @@ def test_optional_skill_is_labeled_correctly_in_composed_context(tmp_path: Path)
     optional = root / "skills" / "systems" / "diagnostics"
     optional.mkdir()
     (optional / "SKILL.md").write_text(
-        "---\\nname: diagnostics\\ndescription: Diagnose failures.\\n"
-        "metadata:\\n  id: diagnostics\\n---\\nCollect evidence first.\\n",
+        "---\nname: diagnostics\ndescription: Diagnose failures.\n"
+        "metadata:\n  id: diagnostics\n---\nCollect evidence first.\n",
         encoding="utf-8",
     )
     agent_path = root / "agents" / "systems" / "systems-engineer.md"
@@ -96,14 +96,14 @@ def test_optional_skill_is_labeled_correctly_in_composed_context(tmp_path: Path)
     ("skills_block", "message"),
     [
         ("skills: []", "must declare skills as a mapping"),
-        ("skills:\\n  required: memory-safety", "skills.required must be a list"),
-        ("skills:\\n  required: [memory-safety, 7]", "non-string skill ID"),
+        ("skills:\n  required: memory-safety", "skills.required must be a list"),
+        ("skills:\n  required: [memory-safety, 7]", "non-string skill ID"),
         (
-            "skills:\\n  required: [memory-safety, memory-safety]",
+            "skills:\n  required: [memory-safety, memory-safety]",
             "duplicate skills.required",
         ),
         (
-            "skills:\\n  required: [memory-safety]\\n  optional: [memory-safety]",
+            "skills:\n  required: [memory-safety]\n  optional: [memory-safety]",
             "both required and optional",
         ),
     ],
@@ -116,7 +116,7 @@ def test_agent_skill_metadata_is_rejected_when_malformed(
     content = agent_path.read_text(encoding="utf-8")
     start = content.index("skills:")
     end = content.index("---", start)
-    content = content[:start] + skills_block + "\\n" + content[end:]
+    content = content[:start] + skills_block + "\n" + content[end:]
     agent_path.write_text(content, encoding="utf-8")
 
     sdk = SFAA(root)
