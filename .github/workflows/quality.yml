@@ -39,6 +39,8 @@ jobs:
         run: python scripts/build_website_catalog.py --root . --output website/data/catalog.json
       - name: Run validator tests
         run: python -m pytest
+      - name: Verify static website and generated catalog
+        run: python scripts/verify_website.py --root .
       - name: Validate all skills, agents, and compatibility claims
         run: python -m skills_for_all validate
       - name: Audit semantic overlap candidates

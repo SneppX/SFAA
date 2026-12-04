@@ -22,9 +22,12 @@ repository and shows an explicit fallback when that service is unavailable.
 - `catalog.html`: searchable skill and agent catalog.
 - `mcp.html`: MCP installation and security guidance.
 - `releases.html`: release history and release assets.
+- `404.html`: branded not-found page.
+- `favicon.svg`: lightweight site icon.
 
 ## Deployment
 
-GitHub Pages or another free static host can serve this directory. Configure
-the hosting source and verify the deployed URL before describing the website
-as live. Update canonical URLs and the sitemap if the hosting URL changes.
+The `Deploy website to GitHub Pages` workflow validates and deploys this
+folder after the repository Quality workflow passes. Enable GitHub Pages once
+under Settings → Pages → Source → GitHub Actions. Verify the published URL and
+workflow result before describing the site as live.

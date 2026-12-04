@@ -32,6 +32,16 @@ release page provides a canonical repository link and an explicit fallback.
 ## Deployment
 
 The site is static and requires no database, server runtime, analytics, or paid
-service. Generate the catalog index before deployment. The configured canonical
-URL currently targets GitHub Pages; source files do not prove that Pages is
-enabled or that a deployment is live.
+service. The `Deploy website to GitHub Pages` workflow runs only after the
+`Quality` workflow succeeds on `main` (or by an explicit workflow dispatch). It
+generates the catalog JSON, validates all local page and asset references, and
+deploys the `website/` directory as a Pages artifact. GitHub Actions permissions
+are scoped to the build and deployment jobs, and third-party actions are pinned
+to immutable commit SHAs.
+
+One-time repository setup is required: open **Settings → Pages** and set
+**Build and deployment → Source** to **GitHub Actions**. The repository did not
+have a Pages site configured when this deployment workflow was prepared. After
+that setting is enabled, the next successful Quality run on `main` deploys to
+`https://ammar49-cyber.github.io/Skills-for-all-AI/`. The workflow must complete
+successfully before the site can be described as live.
