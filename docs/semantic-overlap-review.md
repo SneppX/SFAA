@@ -7,9 +7,9 @@ Review date: 2026-12-04.
 The deterministic TF-IDF cosine audit scanned **220 skills and 220 agents** and compared **24,090 pairs in each collection** at a 0.24 review threshold.
 
 - Four skill pairs entered the high-priority review queue.
-- Twenty-seven agent pairs entered the high-priority review queue.
-- Highest skill scores: `cloud-identity-security-review` / `cloud-workload-identity-assessment` (0.2667), `secure-boot-chain-review` / `firmware-boot-chain-reconstruction` (0.2536), `detection-engineering` / `security-log-detection-engineering` (0.2497), and `iot-device-security-assessment` / `firmware-security-review` (0.2484).
-- Highest agent score: `detection-engineer` / `reverse-engineering-specialist` (0.7619).
+- Twenty-seven agent pairs entered the initial high-priority queue. After six generic agent definitions were rewritten with domain-specific procedures, the current queue is **11 pairs**.
+- Highest skill scores: `cloud-identity-security-review` / `cloud-workload-identity-assessment` (0.2667), `secure-boot-chain-review` / `firmware-boot-chain-reconstruction` (0.2536), `detection-engineering` / `security-log-detection-engineering` (0.2497), and `iot-device-security-assessment` / `firmware-security-review` (0.2484). The same four skill pairs remain above the threshold after their boundaries were clarified.
+- Highest remaining agent score: `container-image-security-auditor` / `container-hardening-engineer` (0.3003). Their task boundary is audit/evidence versus implementation/hardening.
 
 Scores are ranking signals, not proof of duplication. Repeated generic role boilerplate can dominate lexical similarity even when frontmatter dependencies and intended tasks differ. Every flagged pair must be reviewed for task scope, required skills, inputs, outputs, and completion criteria before any merge or deletion.
 
@@ -25,7 +25,7 @@ Scores are ranking signals, not proof of duplication. Repeated generic role boil
 
 ## Reviewed agent boundaries
 
-The 27-pair queue was inspected for repeated templates and task overlap. Six legacy agents used the same generic role paragraph, generic responsibilities, and generic output contract. Those definitions have been rewritten with domain-specific procedures, evidence requirements, and completion criteria:
+The initial 27-pair queue was inspected for repeated templates and task overlap. Six legacy agents used the same generic role paragraph, generic responsibilities, and generic output contract. Those definitions have been rewritten with domain-specific procedures, evidence requirements, and completion criteria. The deterministic review queue fell to 11 pairs without deleting or merging any agent:
 
 - `detection-engineer`: defensive detection lifecycle and telemetry-quality validation.
 - `reverse-engineering-specialist`: binary format, control-flow, data-flow, and controlled dynamic reconstruction.
@@ -49,7 +49,7 @@ Other high-scoring pairs were retained because their scopes are complementary ra
 
 ## Validator hardening
 
-The repository validator now rejects the known generic agent-role placeholder phrase. This prevents the same generic boilerplate from being reintroduced as a new specialist definition. The regression test verifies that a generic role is rejected while domain-specific agent bodies remain valid.
+The repository validator now rejects the known generic agent-role placeholder phrase. This prevents the same generic boilerplate from being reintroduced as a new specialist definition. The regression test verifies that a generic role is rejected while domain-specific agent bodies remain valid. The compiler conformance and compiler transformation-validation agents also received an explicit boundary: normative language-specification coverage versus metamorphic and translation validation of optimization/lowering passes.
 
 No catalog entries were merged or deleted. All entries remain experimental pending representative host-specific behavioral evaluations and human review.
 
