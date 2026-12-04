@@ -25,6 +25,19 @@
         "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-custom-agents",
         "Automated SFAA export tests verify .github/agents/<id>.agent.md layout, required metadata, composed prompt, and tools: [] least-privilege default."
       ]
+    },
+    {
+      "platform": "SFAA GitHub Copilot Agent Skills exporter",
+      "version": "Documented .github/skills/<id>/SKILL.md project format",
+      "tested_at": "2026-12-04",
+      "format_compatible": true,
+      "import_tested": false,
+      "behavior_tested": false,
+      "evidence": [
+        "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills",
+        "https://docs.github.com/en/copilot/concepts/customizations/agent-skills",
+        "Automated SFAA export tests verify .github/skills/<id>/SKILL.md layout, required name/description metadata, optional license preservation, and host metadata limits."
+      ]
     }
   ],
   "policy": "Format compatibility is a static mapping claim. Import and behavior compatibility require real host tests."

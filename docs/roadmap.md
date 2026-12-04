@@ -21,7 +21,7 @@ SFAA develops in quality-gated releases. Catalog counts are descriptive snapshot
 - [x] Verify clean wheel and sdist contents, including all catalog resources, on Python 3.10, 3.12, and 3.13.
 - [x] Add the read-only MCP server using the official SDK, with tool, resource, prompt, and security-boundary tests.
 - [x] Add explicit portable Markdown export for skills, agents, and composed agent context, with overwrite and symlink protections.
-- [ ] Add host-native adapters and evidence-based compatibility records.
+- [x] Add GitHub Copilot custom-agent and Agent Skills format exporters with evidence-based compatibility records; real-host import and behavior certification remains open.
 - [x] Add an initial focused expansion of cybersecurity and reverse-engineering skills; deeper malware research and digital-forensics coverage remains ongoing.
 - [x] Add the initial specialist agents with explicit skill dependencies and safe tool boundaries.
 - [x] Add representative behavioral evaluation cases for the initial expansion; executing cases across hosts and models remains outstanding.
