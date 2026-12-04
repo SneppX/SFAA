@@ -31,8 +31,8 @@ def test_website_navigation_and_sitemap_include_installation_and_release_pages()
     sitemap = (root / "website" / "sitemap.xml").read_text(encoding="utf-8")
     assert 'href="install.html"' in homepage
     assert 'href="releases.html"' in homepage
-    assert "https://ammar49-cyber.github.io/Skills-for-all-AI/install.html" in sitemap
-    assert "https://ammar49-cyber.github.io/Skills-for-all-AI/releases.html" in sitemap
+    assert "https://sneppx.github.io/SFAA/install.html" in sitemap
+    assert "https://sneppx.github.io/SFAA/releases.html" in sitemap
 
 
 def test_catalog_and_release_scripts_avoid_unsafe_html_and_external_links() -> None:
