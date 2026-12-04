@@ -1,13 +1,57 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Connect SFAA skills and specialist agents to MCP-compatible assistants."><meta name="theme-color" content="#0b1020"><link rel="canonical" href="https://ammar49-cyber.github.io/Skills-for-all-AI/mcp.html"><meta property="og:type" content="website"><meta property="og:title" content="SFAA MCP Server">
-<meta property="og:description" content="Connect the read-only SFAA skills and specialist-agent catalog to MCP-compatible assistants.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Connect the local SFAA catalog to MCP-compatible clients with read-only tools, resources, and prompts.">
+<meta name="theme-color" content="#f5f4ef">
+<link rel="canonical" href="https://ammar49-cyber.github.io/Skills-for-all-AI/mcp.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SFAA MCP integration">
+<meta property="og:description" content="Local, read-only MCP access to the Skills for All AI catalog.">
 <meta property="og:url" content="https://ammar49-cyber.github.io/Skills-for-all-AI/mcp.html">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="SFAA MCP Server">
-<meta name="twitter:description" content="Local, read-only MCP access to the SFAA catalog.">
-<title>MCP Server — SFAA</title><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="assets/styles.css"></head>
-<body><header class="topbar"><a class="brand" href="./"><span class="brand-mark">S</span>SFAA</a><nav aria-label="Main navigation"><a href="./">Home</a><a href="catalog.html">Catalog</a><a href="releases.html">Releases</a><a href="https://github.com/ammar49-cyber/Skills-for-all-AI">GitHub ↗</a></nav></header>
-<main class="catalog-main" id="main-content"><section class="catalog-hero"><div class="eyebrow">CONNECT YOUR AI HOST</div><h1>One catalog.<br><span>Native MCP access.</span></h1><p>Expose SFAA skills and specialist agents to MCP-compatible assistants through a read-only server.</p></section>
-<section class="catalog-controls"><h2>Install the optional extra</h2><pre><code>python -m pip install "sfaa[mcp]"</code></pre><p>MCP SDK v2 requires Python 3.11 or newer. The core Python SDK supports Python 3.10 and newer.</p><h2>Start local STDIO</h2><pre><code>sfaa mcp serve</code></pre><h2>Optional local Streamable HTTP</h2><pre><code>sfaa mcp serve --transport streamable-http --host 127.0.0.1 --port 8765</code></pre><p>Unauthenticated HTTP is restricted to loopback. Do not expose this listener to a LAN or public network.</p><h2>Available capabilities</h2><ul><li>Tools: search skills and agents, retrieve definitions, resolve agent skills, compose context, list categories, and summarize the catalog.</li><li>Resources: catalog summary, categories, individual skills, and individual agents.</li><li>Prompts: use a skill, start a specialist agent, and review an engineering task.</li></ul><h2>Security boundary</h2><p>The server is read-only. It does not execute agents, shell commands, Python code, or arbitrary tools. The host application controls execution and permissions. HTTP hosting beyond localhost requires a future authenticated deployment mode.</p><p><a href="https://github.com/ammar49-cyber/Skills-for-all-AI/blob/main/docs/mcp.md">Read the complete MCP setup guide ↗</a></p></section></main>
-<footer><a class="brand" href="./"><span class="brand-mark">S</span>SFAA</a><span>Read-only MCP integration · Host compatibility must be verified per host version.</span><a href="https://github.com/ammar49-cyber/Skills-for-all-AI">Source ↗</a></footer></body></html>
+<title>MCP integration — Skills for All AI</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="./"><span class="brand-mark">S</span><span>SKILLS FOR ALL AI</span></a>
+  <nav aria-label="Main navigation"><a href="catalog.html">Catalog</a><a href="install.html">Install</a><a href="mcp.html" aria-current="page">MCP</a><a href="releases.html">Releases</a><a href="https://github.com/ammar49-cyber/Skills-for-all-AI">GitHub ↗</a></nav>
+</header>
+<main class="catalog-main" id="main-content">
+  <section class="page-intro">
+    <p class="eyebrow">MODEL CONTEXT PROTOCOL</p>
+    <h1>Read-only catalog <span>access.</span></h1>
+    <p>Expose the installed SFAA catalog to an MCP-compatible client. The server retrieves definitions and composes context; it does not execute agents or invoke arbitrary tools.</p>
+  </section>
+  <section class="content-panel">
+    <h2>Install the optional dependency</h2>
+    <pre><code>python -m pip install "sfaa[mcp]"</code></pre>
+    <p>The MCP SDK extra requires Python 3.11 or newer. The core SDK remains usable on Python 3.10.</p>
+    <h2>Start a local STDIO server</h2>
+    <pre><code>sfaa mcp serve</code></pre>
+    <h2>Start local Streamable HTTP</h2>
+    <pre><code>sfaa mcp serve --transport streamable-http --host 127.0.0.1 --port 8765</code></pre>
+    <p>HTTP binds to loopback by default. The server rejects non-loopback hosts; do not expose it to a LAN or public network.</p>
+    <h2>Exposed capabilities</h2>
+    <ul>
+      <li>Tools for searching and retrieving skills and agents.</li>
+      <li>Tools for resolving agent dependencies and composing instruction context.</li>
+      <li>Resources for catalog summaries, categories, skills, and agents.</li>
+      <li>Prompts for starting a specialist workflow or reviewing an engineering task.</li>
+    </ul>
+    <h2>Security boundary</h2>
+    <p>The server is read-only. It does not run shell commands, Python code, agent instructions, or external tools. The MCP client remains responsible for execution and permissions. Remote authenticated hosting is not part of the current implementation.</p>
+    <p><a href="https://github.com/ammar49-cyber/Skills-for-all-AI/blob/main/docs/mcp.md">Read the complete MCP configuration guide ↗</a></p>
+  </section>
+</main>
+<footer>
+  <a class="brand" href="./"><span class="brand-mark">S</span><span>SKILLS FOR ALL AI</span></a>
+  <span>MCP support is optional and host compatibility must be verified.</span>
+  <a href="https://github.com/ammar49-cyber/Skills-for-all-AI">Source ↗</a>
+</footer>
+</body>
+</html>

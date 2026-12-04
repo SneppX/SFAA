@@ -41,7 +41,7 @@ class PageParser(HTMLParser):
 def verify(root: Path) -> list[str]:
     errors: list[str] = []
     site = root / "website"
-    pages = ("index.html", "catalog.html", "mcp.html", "releases.html", "404.html")
+    pages = ("index.html", "catalog.html", "install.html", "mcp.html", "releases.html", "404.html")
     for page in pages:
         path = site / page
         if not path.is_file():
@@ -108,7 +108,7 @@ def verify(root: Path) -> list[str]:
         urls = {node.text for node in tree.findall(".//sm:loc", namespace)}
         expected = {
             "https://ammar49-cyber.github.io/Skills-for-all-AI/",
-            *(f"https://ammar49-cyber.github.io/Skills-for-all-AI/{page}" for page in pages[1:4]),
+            *(f"https://ammar49-cyber.github.io/Skills-for-all-AI/{page}" for page in pages[1:5]),
         }
         if not expected.issubset(urls):
             errors.append("Sitemap is missing one or more canonical website pages")
@@ -133,7 +133,7 @@ def main() -> int:
         return 1
     catalog = json.loads((root / "website/data/catalog.json").read_text(encoding="utf-8"))
     print(
-        f"Website verified: 5 pages, {catalog['skills']} skills, "
+        f"Website verified: 6 pages, {catalog['skills']} skills, "
         f"{catalog['agents']} agents, {catalog['categories']} categories."
     )
     return 0

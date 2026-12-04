@@ -1,33 +1,26 @@
 # SFAA Website
 
-The website is a static HTML, CSS, and JavaScript application with no server
-runtime, database, analytics, or paid-service dependency.
+The website is a static HTML, CSS, and JavaScript application. It has no server runtime, database, analytics, remote font dependency, or paid-service requirement.
 
 ## Local preview
 
 From the repository root, generate the catalog index:
 
-```bash
+\`\`\`bash
 python scripts/build_website_catalog.py --root . --output website/data/catalog.json
-```
+\`\`\`
 
-Then serve the `website/` directory with any static HTTP server or open
-`index.html` directly. The catalog explorer uses the generated local JSON
-index. The release page reads public release metadata from the canonical GitHub
-repository and shows an explicit fallback when that service is unavailable.
+Serve the \`website/\` directory with any static HTTP server. The catalog explorer reads the generated JSON index and performs filtering in the browser.
 
 ## Pages
 
-- `index.html`: overview, engineering domains, and live catalog counts.
-- `catalog.html`: searchable skill and agent catalog.
-- `mcp.html`: MCP installation and security guidance.
-- `releases.html`: release history and release assets.
-- `404.html`: branded not-found page.
-- `favicon.svg`: lightweight site icon.
+- \`index.html\`: project overview and catalog totals.
+- \`catalog.html\`: searchable skill and agent definitions.
+- \`install.html\`: PyPI and OCI container installation instructions.
+- \`mcp.html\`: optional MCP server setup and security boundary.
+- \`releases.html\`: release metadata from GitHub.
+- \`404.html\`: not-found page.
 
 ## Deployment
 
-The `Deploy website to GitHub Pages` workflow validates and deploys this
-folder after the repository Quality workflow passes. Enable GitHub Pages once
-under Settings → Pages → Source → GitHub Actions. Verify the published URL and
-workflow result before describing the site as live.
+The \`Deploy website to GitHub Pages\` workflow deploys this directory after the repository Quality workflow passes. The separate legacy Pages workflow was removed so only the validated website artifact is deployed.

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Install the SFAA Python SDK and CLI from PyPI, or run the official SFAA container image from GitHub Container Registry.">
+<meta name="theme-color" content="#f5f4ef">
+<link rel="canonical" href="https://ammar49-cyber.github.io/Skills-for-all-AI/install.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Install SFAA">
+<meta property="og:description" content="Python package and container installation instructions for Skills for All AI.">
+<meta property="og:url" content="https://ammar49-cyber.github.io/Skills-for-all-AI/install.html">
+<meta name="twitter:card" content="summary">
+<title>Install — Skills for All AI</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="./"><span class="brand-mark">S</span><span>SKILLS FOR ALL AI</span></a>
+  <nav aria-label="Main navigation"><a href="catalog.html">Catalog</a><a href="install.html" aria-current="page">Install</a><a href="mcp.html">MCP</a><a href="releases.html">Releases</a><a href="https://github.com/ammar49-cyber/Skills-for-all-AI">GitHub ↗</a></nav>
+</header>
+<main class="catalog-main" id="main-content">
+  <section class="page-intro">
+    <p class="eyebrow">INSTALLATION</p>
+    <h1>Choose the <span>distribution.</span></h1>
+    <p>The Python package is the primary distribution for SDK and CLI use. The container image packages the same CLI and bundled catalog for Docker and OCI environments.</p>
+  </section>
+  <section class="content-panel">
+    <h2>Python package — PyPI</h2>
+    <pre><code>python -m pip install --upgrade sfaa</code></pre>
+    <p>Verify the installation and inspect available commands:</p>
+    <pre><code>sfaa --version
+sfaa --help
+sfaa search skills "kernel development"</code></pre>
+    <p>Use the SDK from Python:</p>
+    <pre><code>from sfaa import SFAA
+
+catalog = SFAA()
+matches = catalog.skills.search("reverse engineering", limit=10)
+for entry in matches:
+    print(entry.id, entry.name)</code></pre>
+    <p>The catalog is bundled in the wheel and source distribution. Search and retrieval work offline after installation.</p>
+    <p><a href="https://pypi.org/project/sfaa/">Open the PyPI project page ↗</a></p>
+    <h2>Optional MCP integration</h2>
+    <pre><code>python -m pip install "sfaa[mcp]"
+sfaa mcp serve</code></pre>
+    <p>The MCP extra requires Python 3.11 or newer. The core SDK supports Python 3.10 and newer. HTTP transport is restricted to loopback unless a future authenticated mode is explicitly implemented.</p>
+    <p><a href="mcp.html">MCP setup and security details →</a></p>
+    <h2>Container image — GitHub Container Registry</h2>
+    <pre><code>docker pull ghcr.io/ammar49-cyber/skills-for-all-ai:latest
+docker run --rm ghcr.io/ammar49-cyber/skills-for-all-ai:latest --version
+docker run --rm ghcr.io/ammar49-cyber/skills-for-all-ai:latest search skills "kernel development"</code></pre>
+    <p>The image runs the SFAA CLI as an unprivileged user. It does not start a background service or mount host files by default.</p>
+    <p><a href="https://github.com/ammar49-cyber/Skills-for-all-AI/pkgs/container/skills-for-all-ai">Open the GitHub Packages image page ↗</a></p>
+    <div class="callout">Container image availability depends on a successful release workflow. If the package page is private, sign in to GitHub Container Registry or change the package visibility to Public in its package settings.</div>
+    <h2>Supported environments</h2>
+    <ul>
+      <li>Core Python SDK and CLI: Python 3.10 and newer.</li>
+      <li>Optional MCP server: Python 3.11 and newer.</li>
+      <li>Container runtime: Docker or another OCI-compatible runtime.</li>
+      <li>Catalog reads: local and offline after installation.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <a class="brand" href="./"><span class="brand-mark">S</span><span>SKILLS FOR ALL AI</span></a>
+  <span>Installable distributions are built from tagged source.</span>
+  <a href="https://github.com/ammar49-cyber/Skills-for-all-AI">Source ↗</a>
+</footer>
+</body>
+</html>

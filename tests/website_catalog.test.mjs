@@ -22,6 +22,10 @@ class Element {
     this.target = "";
   }
 
+  get options() {
+    return this.children;
+  }
+
   append(...nodes) {
     this.children.push(...nodes);
   }
@@ -106,6 +110,17 @@ test("homepage deep links preselect skill and agent catalog filters", async () =
   assert.equal(agents["#catalog-kind"].value, "agent");
   assert.equal(cards(agents["#catalog-results"]).length, 60);
   assert.match(agents["#catalog-count"].textContent, new RegExp(catalog.agents.toString()));
+});
+
+test("category deep links select a category and constrain catalog results", async () => {
+  const category = catalog.entries.find(entry => entry.kind === "skill").category;
+  const nodes = await boot(catalog, "?category=" + encodeURIComponent(category));
+  assert.equal(nodes["#catalog-category"].value, category);
+  const results = cards(nodes["#catalog-results"]);
+  assert.ok(results.length > 0);
+  assert.ok(results.every(card =>
+    card.children[1].textContent === category.replaceAll("-", " ")
+  ));
 });
 
 test("search and filters reset pagination and update visible results", async () => {

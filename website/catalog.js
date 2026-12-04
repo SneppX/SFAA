@@ -8,7 +8,13 @@ const elements = {
   results: document.querySelector("#catalog-results")
 };
 const PAGE_SIZE = 60;
-const state = { entries: [], query: "", kind: "all", category: "all", visibleLimit: PAGE_SIZE };
+const state = {
+  entries: [],
+  query: "",
+  kind: "all",
+  category: "all",
+  visibleLimit: PAGE_SIZE
+};
 const sourceBase = "https://github.com/ammar49-cyber/Skills-for-all-AI/blob/main/";
 
 function safeSourceUrl(path) {
@@ -42,16 +48,17 @@ function render() {
     (!query || [entry.id, entry.name, entry.description, entry.category]
       .join(" ").toLowerCase().includes(query))
   );
-
   const visible = matches.slice(0, state.visibleLimit);
   elements.count.textContent = matches.length.toLocaleString() +
     (matches.length > visible.length
-      ? ` matching resources (showing ${visible.length})`
-      : " matching resources");
+      ? " matching entries (showing " + visible.length + ")"
+      : " matching entries");
   elements.results.replaceChildren();
 
   if (!visible.length) {
-    elements.results.append(createText("p", "catalog-empty", "No matching entries. Try a broader search."));
+    elements.results.append(
+      createText("p", "catalog-empty", "No matching definitions. Try another term or remove a filter.")
+    );
     return;
   }
 
@@ -64,13 +71,15 @@ function render() {
       createText("h2", "", entry.name),
       createText("span", "catalog-type", entry.kind)
     );
-    const category = createText("div", "catalog-category", entry.category.replaceAll("-", " "));
+    const category = createText(
+      "div", "catalog-category", entry.category.replaceAll("-", " ")
+    );
     const description = createText("p", "", entry.description);
     const link = document.createElement("a");
     link.href = safeSourceUrl(entry.path);
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.textContent = "Open source definition ↗";
+    link.textContent = "View source file ↗";
     card.append(head, category, description, link);
     elements.results.append(card);
   }
@@ -79,7 +88,7 @@ function render() {
     const more = document.createElement("button");
     more.type = "button";
     more.className = "catalog-load-more";
-    more.textContent = `Load ${Math.min(PAGE_SIZE, matches.length - visible.length)} more`;
+    more.textContent = "Load " + Math.min(PAGE_SIZE, matches.length - visible.length) + " more";
     more.addEventListener("click", () => {
       state.visibleLimit = Math.min(matches.length, state.visibleLimit + PAGE_SIZE);
       render();
@@ -104,10 +113,17 @@ elements.category.addEventListener("change", () => {
   render();
 });
 
-const requestedKind = new URLSearchParams(window.location.search).get("kind");
+const params = new URLSearchParams(window.location.search);
+const requestedKind = params.get("kind");
+const requestedCategory = params.get("category");
+const requestedQuery = params.get("q");
 if (requestedKind === "skill" || requestedKind === "agent") {
   state.kind = requestedKind;
   elements.kind.value = requestedKind;
+}
+if (requestedQuery) {
+  state.query = requestedQuery;
+  elements.search.value = requestedQuery;
 }
 
 fetch("data/catalog.json", { headers: { Accept: "application/json" } })
@@ -127,10 +143,15 @@ fetch("data/catalog.json", { headers: { Accept: "application/json" } })
       option.textContent = value.replaceAll("-", " ");
       elements.category.append(option);
     }
+    if (requestedCategory &&
+        [...elements.category.options].some(option => option.value === requestedCategory)) {
+      state.category = requestedCategory;
+      elements.category.value = requestedCategory;
+    }
     render();
   })
   .catch(() => {
     elements.count.textContent = "Catalog unavailable";
     elements.results.textContent =
-      "The generated catalog index is not available yet. Browse the canonical repository instead.";
+      "The generated catalog index is not available. Browse the canonical repository instead.";
   });
