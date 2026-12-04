@@ -61,6 +61,10 @@ def main(argv: list[str] | None = None) -> int:
     export_copilot_parser.add_argument("entry_id")
     export_copilot_parser.add_argument("--output", required=True, help="Destination repository root")
     export_copilot_parser.add_argument("--include-optional", action="store_true")
+    export_copilot_parser.add_argument(
+        "--target", choices=("github-copilot", "vscode"), default="github-copilot",
+        help="Target Copilot cloud/CLI or the VS Code local harness",
+    )
     export_copilot_parser.add_argument("--force", action="store_true")
 
     export_copilot_skill_parser = export_commands.add_parser(
@@ -108,7 +112,8 @@ def main(argv: list[str] | None = None) -> int:
             elif args.export_kind == "copilot-agent":
                 outputs = [export_copilot_agent(
                     sdk, args.entry_id, args.output,
-                    include_optional=args.include_optional, overwrite=args.force,
+                    include_optional=args.include_optional, target=args.target,
+                    overwrite=args.force,
                 )]
             else:
                 outputs = [export_copilot_skill(

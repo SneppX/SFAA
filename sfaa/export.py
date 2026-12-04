@@ -145,9 +145,12 @@ def export_copilot_agent(
     output_dir: str | Path,
     *,
     include_optional: bool = False,
+    target: str = "github-copilot",
     overwrite: bool = False,
 ) -> Path:
-    """Export a least-privilege GitHub Copilot custom-agent profile."""
+    """Export a least-privilege GitHub Copilot or VS Code custom-agent profile."""
+    if target not in {"github-copilot", "vscode"}:
+        raise ValueError("target must be 'github-copilot' or 'vscode'.")
     agent = sdk.agents.get(agent_id)
     prompt = sdk.compose_agent_context(agent.id, include_optional=include_optional)
     if len(prompt) > 30_000:
@@ -158,7 +161,7 @@ def export_copilot_agent(
         {
             "name": agent.name,
             "description": agent.description,
-            "target": "github-copilot",
+            "target": target,
             "tools": [],
         },
         allow_unicode=True,

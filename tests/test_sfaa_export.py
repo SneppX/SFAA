@@ -219,3 +219,20 @@ def test_copilot_skill_export_enforces_host_metadata_limits(tmp_path: Path) -> N
     )
     with pytest.raises(ValueError, match="1,024 characters"):
         export_copilot_skill(SFAA(root), "memory-safety", tmp_path / "out")
+
+
+def test_copilot_agent_export_supports_vscode_target(tmp_path: Path) -> None:
+    sdk = SFAA(_repository(tmp_path / "repo"))
+    output = export_copilot_agent(
+        sdk, "systems-engineer", tmp_path / "out", target="vscode"
+    )
+    _, frontmatter, _ = output.read_text(encoding="utf-8").split("---", 2)
+    assert yaml.safe_load(frontmatter)["target"] == "vscode"
+
+
+def test_copilot_agent_export_rejects_unknown_target(tmp_path: Path) -> None:
+    sdk = SFAA(_repository(tmp_path / "repo"))
+    with pytest.raises(ValueError, match="target must be"):
+        export_copilot_agent(
+            sdk, "systems-engineer", tmp_path / "out", target="unknown"
+        )

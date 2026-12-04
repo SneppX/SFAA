@@ -91,3 +91,13 @@ def test_export_copilot_skill_command_writes_project_skill(tmp_path, capsys):
     output = tmp_path / ".github" / "skills" / "binary-static-analysis" / "SKILL.md"
     assert output.is_file()
     assert str(output) in capsys.readouterr().out
+
+
+def test_export_copilot_agent_cli_accepts_vscode_target(tmp_path, capsys):
+    assert main([
+        "export", "copilot-agent", "ai-agent-safety-engineer",
+        "--target", "vscode", "--output", str(tmp_path)
+    ]) == 0
+    output = tmp_path / ".github" / "agents" / "ai-agent-safety-engineer.agent.md"
+    assert "target: vscode" in output.read_text(encoding="utf-8")
+    assert str(output) in capsys.readouterr().out
