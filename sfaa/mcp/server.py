@@ -167,16 +167,18 @@ def create_server(sdk: SFAA | None = None):
 
 def run_server(transport: str = "stdio", host: str = "127.0.0.1", port: int = 8765) -> None:
     """Run the server over stdio or loopback-only Streamable HTTP."""
+    if transport not in {"stdio", "streamable-http"}:
+        raise ValueError("Supported transports are stdio and streamable-http")
+    if transport == "streamable-http":
+        if not _is_loopback_host(host):
+            raise ValueError("Unauthenticated HTTP mode is restricted to localhost. Remote hosting requires an authenticated deployment.")
+        if not 1 <= port <= 65535:
+            raise ValueError("port must be between 1 and 65535")
+
     server = create_server()
     if transport == "stdio":
         server.run("stdio")
         return
-    if transport != "streamable-http":
-        raise ValueError("Supported transports are stdio and streamable-http")
-    if not _is_loopback_host(host):
-        raise ValueError("Unauthenticated HTTP mode is restricted to localhost. Remote hosting requires an authenticated deployment.")
-    if not 1 <= port <= 65535:
-        raise ValueError("port must be between 1 and 65535")
     from mcp.server.transport_security import TransportSecuritySettings
     host_literal = f"[{host}]" if ":" in host else host
     authority = f"{host_literal}:{port}"

@@ -140,3 +140,12 @@ def test_http_server_refuses_non_loopback_bind(monkeypatch):
     monkeypatch.setattr("sfaa.mcp.server.create_server", lambda: object())
     with pytest.raises(ValueError, match="localhost"):
         run_server(transport="streamable-http", host="0.0.0.0", port=8765)
+
+
+def test_http_security_validation_runs_before_optional_server_import(monkeypatch):
+    def fail_if_created():
+        raise RuntimeError("MCP server should not be initialized for an invalid bind")
+
+    monkeypatch.setattr("sfaa.mcp.server.create_server", fail_if_created)
+    with pytest.raises(ValueError, match="localhost"):
+        run_server(transport="streamable-http", host="0.0.0.0", port=8765)
