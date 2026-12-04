@@ -66,3 +66,72 @@ def test_exact_phrase_identifier_ranks_above_longer_containing_identifier(tmp_pa
         )
     sdk = SFAA(root)
     assert sdk.skills.search("threat modeling")[0].id == "threat-modeling"
+
+
+def test_optional_skill_is_labeled_correctly_in_composed_context(tmp_path: Path) -> None:
+    root = _repository(tmp_path)
+    optional = root / "skills" / "systems" / "diagnostics"
+    optional.mkdir()
+    (optional / "SKILL.md").write_text(
+        "---\\nname: diagnostics\\ndescription: Diagnose failures.\\n"
+        "metadata:\\n  id: diagnostics\\n---\\nCollect evidence first.\\n",
+        encoding="utf-8",
+    )
+    agent_path = root / "agents" / "systems" / "systems-engineer.md"
+    content = agent_path.read_text(encoding="utf-8").replace(
+        "optional: []", "optional: [diagnostics]"
+    )
+    agent_path.write_text(content, encoding="utf-8")
+
+    sdk = SFAA(root)
+    required_only = sdk.compose_agent_context("systems-engineer")
+    full = sdk.compose_agent_context("systems-engineer", include_optional=True)
+
+    assert "# Required skill: memory-safety" in required_only
+    assert "diagnostics" not in required_only
+    assert "# Optional skill: diagnostics" in full
+
+
+@pytest.mark.parametrize(
+    ("skills_block", "message"),
+    [
+        ("skills: []", "must declare skills as a mapping"),
+        ("skills:\\n  required: memory-safety", "skills.required must be a list"),
+        ("skills:\\n  required: [memory-safety, 7]", "non-string skill ID"),
+        (
+            "skills:\\n  required: [memory-safety, memory-safety]",
+            "duplicate skills.required",
+        ),
+        (
+            "skills:\\n  required: [memory-safety]\\n  optional: [memory-safety]",
+            "both required and optional",
+        ),
+    ],
+)
+def test_agent_skill_metadata_is_rejected_when_malformed(
+    tmp_path: Path, skills_block: str, message: str
+) -> None:
+    root = _repository(tmp_path)
+    agent_path = root / "agents" / "systems" / "systems-engineer.md"
+    content = agent_path.read_text(encoding="utf-8")
+    start = content.index("skills:")
+    end = content.index("---", start)
+    content = content[:start] + skills_block + "\\n" + content[end:]
+    agent_path.write_text(content, encoding="utf-8")
+
+    sdk = SFAA(root)
+    with pytest.raises(ValueError, match=message):
+        sdk.agent_skills("systems-engineer")
+
+
+def test_agent_skill_reference_to_missing_skill_fails_explicitly(tmp_path: Path) -> None:
+    root = _repository(tmp_path)
+    agent_path = root / "agents" / "systems" / "systems-engineer.md"
+    content = agent_path.read_text(encoding="utf-8").replace(
+        "required: [memory-safety]", "required: [missing-skill]"
+    )
+    agent_path.write_text(content, encoding="utf-8")
+
+    sdk = SFAA(root)
+    with pytest.raises(CatalogNotFoundError, match="missing-skill"):
+        sdk.compose_agent_context("systems-engineer")

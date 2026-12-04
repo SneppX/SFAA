@@ -174,11 +174,33 @@ class SFAA:
     def agent_skills(self, agent_id: str) -> dict[str, list[str]]:
         """Resolve the declared required and optional skill IDs for an agent."""
         agent = self.agents.get(agent_id)
-        skills = agent.metadata.get("skills") or {}
+        skills = agent.metadata.get("skills")
+        if not isinstance(skills, dict):
+            raise ValueError(f"Agent {agent.id!r} must declare skills as a mapping.")
+
         result: dict[str, list[str]] = {}
         for group in ("required", "optional"):
             ids = skills.get(group, [])
-            result[group] = [value for value in ids if isinstance(value, str)]
+            if not isinstance(ids, list):
+                raise ValueError(
+                    f"Agent {agent.id!r} skills.{group} must be a list of skill IDs."
+                )
+            if any(not isinstance(value, str) for value in ids):
+                raise ValueError(
+                    f"Agent {agent.id!r} skills.{group} contains a non-string skill ID."
+                )
+            normalized = [_safe_id(value) for value in ids]
+            if len(normalized) != len(set(normalized)):
+                raise ValueError(f"Agent {agent.id!r} has duplicate skills.{group} entries.")
+            result[group] = normalized
+
+        overlap = set(result["required"]) & set(result["optional"])
+        if overlap:
+            duplicate_ids = ", ".join(sorted(overlap))
+            raise ValueError(
+                f"Agent {agent.id!r} declares skills as both required and optional: "
+                f"{duplicate_ids}."
+            )
         return result
 
     def compose_agent_context(self, agent_id: str, *, include_optional: bool = False) -> str:
@@ -191,7 +213,9 @@ class SFAA:
         references = self.agent_skills(agent_id)
         selected = references["required"] + (references["optional"] if include_optional else [])
         sections = [f"# Agent: {agent.name}\n\n{agent.body}"]
+        required = set(references["required"])
         for skill_id in selected:
             skill = self.skills.get(skill_id)
-            sections.append(f"# Required skill: {skill.name}\n\n{skill.body}")
+            heading = "Required skill" if skill_id in required else "Optional skill"
+            sections.append(f"# {heading}: {skill.name}\n\n{skill.body}")
         return "\n\n---\n\n".join(sections)
