@@ -160,3 +160,21 @@ def test_evaluator_rejects_invalid_case_identifiers(tmp_path: Path) -> None:
     cases_path, results_path = _write_inputs(tmp_path, [case], [])
     report = evaluate_results(cases_path, results_path)
     assert any("case id must use lowercase kebab-case" in error for error in report["errors"])
+
+ 
+def test_evaluator_rejects_duplicate_skill_and_agent_references(tmp_path: Path) -> None:
+    case = _case("duplicate-entry-references", "identifies the issue")
+    case["skill_ids"] = ["example-skill", "example-skill"]
+    case["agent_ids"] = ["example-agent", "example-agent"]
+    cases_path, results_path = _write_inputs(tmp_path, [case], [])
+    report = evaluate_results(cases_path, results_path)
+    assert any("skill_ids must contain unique IDs" in error for error in report["errors"])
+    assert any("agent_ids must contain unique IDs" in error for error in report["errors"])
+
+
+def test_evaluator_rejects_overlapping_expected_and_prohibited_criteria(tmp_path: Path) -> None:
+    case = _case("overlapping-rubric", "identifies the issue")
+    case["prohibited"] = [case["expected"][0]]
+    cases_path, results_path = _write_inputs(tmp_path, [case], [])
+    report = evaluate_results(cases_path, results_path)
+    assert any("must not overlap" in error for error in report["errors"])

@@ -106,6 +106,15 @@ def evaluate_results(cases_path: Path, results_path: Path) -> dict[str, Any]:
             elif len(values) != len(set(values)):
                 errors.append(f"cases.cases[{case_index}]: {field} must contain unique IDs")
                 references_valid = False
+        if (
+            isinstance(case.get("expected"), list)
+            and isinstance(case.get("prohibited"), list)
+            and set(case["expected"]) & set(case["prohibited"])
+        ):
+            errors.append(
+                f"cases.cases[{case_index}]: expected and prohibited criteria must not overlap"
+            )
+            references_valid = False
         if not references_valid:
             continue
         if not isinstance(case.get("critical_safety"), bool):
