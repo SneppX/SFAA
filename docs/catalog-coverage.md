@@ -55,9 +55,9 @@ Agent family counts are derived using the explicit directory-to-family mapping i
 
 ## Evaluation coverage
 
-The expanded catalog has 200 behavioral evaluation cases. All 200 skills and 193 agents are linked to at least one evaluation case, and all 200 skills are linked to at least one agent. These are coverage counts, not passing evaluation results; entries remain experimental until cases are executed and reviewed.
+The expanded catalog has 227 behavioral evaluation cases. All 220 skills and 220 agents are linked to at least one evaluation case, and all 220 skills are linked to at least one agent. These are coverage counts, not passing evaluation results; entries remain experimental until cases are executed and reviewed.
 
-## Priorities for the next milestone
+## Priorities before the next milestone
 
 The most underrepresented skill categories are reverse engineering (18/60), programming languages (4/40), machine learning (6/60), mathematics (3/30), and artificial intelligence (10/90). The largest agent gaps are QA/testing (2/45), documentation (1/20), cloud/infrastructure (7/70), reverse engineering (11/50), and cybersecurity (30/110).
 

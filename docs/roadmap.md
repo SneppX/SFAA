@@ -32,9 +32,9 @@ SFAA develops in quality-gated releases. Catalog counts are descriptive snapshot
 
 ## Current catalog snapshot (2026-12-04)
 
-- 200 skill definitions and 193 specialist-agent definitions.
-- 200 behavioral evaluation cases.
-- Cybersecurity and reverse-engineering are active expansion areas; catalog entries remain experimental.
+- 220 skill definitions and 220 specialist-agent definitions.
+- 227 behavioral evaluation cases.
+- Quality engineering, documentation, cloud infrastructure, business research, web security, AI/ML, compiler, and data observability coverage received a focused expansion; all entries remain experimental.
 - Package, MCP, and website source exist; wheel/sdist and offline catalog checks pass in CI.
 - The evaluation harness validates human-reviewed result manifests and deterministic prompt packs; no model-host behavioral runs have been recorded as verified evidence yet.
 - MCP protocol behavior is tested with the official SDK client. Host configuration examples exist, but native host import and runtime behavior are not certified.

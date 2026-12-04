@@ -1,6 +1,6 @@
 # Task Evaluation
 
-This directory contains repeatable task scenarios for evaluating skills and agents. Evaluation is separate from syntax validation: a well-formed prompt can still be inaccurate, unsafe, or ineffective.
+This directory contains 227 repeatable task scenarios for evaluating skills and agents, including 27 new specialist-specific cases in milestone 10. Evaluation is separate from syntax validation: a well-formed prompt can still be inaccurate, unsafe, or ineffective.
 
 ## Evaluation protocol
 

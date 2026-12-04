@@ -1,6 +1,6 @@
 # Specialist AI Agents Library
 
-Browse 193 specialist AI agent definitions for architecture, engineering, AI systems, compilers, cybersecurity, databases, DevOps, networking, operating systems, and more.
+Browse 220 specialist AI agent definitions for architecture, engineering, AI systems, compilers, cybersecurity, databases, DevOps, networking, operating systems, and more.
 
 An agent definition specifies a role, responsibilities, skill dependencies, tool boundaries, and completion expectations. A Markdown definition is not automatically executable in every AI host. All current entries are experimental pending representative task evaluation.
 
@@ -305,3 +305,48 @@ An agent definition specifies a role, responsibilities, skill dependencies, tool
 - [Firmware Boot Chain Analyst](../agents/reverse-engineering/firmware-boot-chain-analyst.md)
 - [Protocol State Machine Analyst](../agents/reverse-engineering/protocol-state-machine-analyst.md)
 - [Dynamic Instrumentation Specialist](../agents/reverse-engineering/dynamic-instrumentation-specialist.md)
+
+
+
+## Milestone 10 — specialist agents
+
+### Quality engineering
+- [Property-Based Testing Engineer](../agents/quality/property-based-testing-engineer.md)
+- [Mutation Testing Specialist](../agents/quality/mutation-testing-specialist.md)
+- [Fuzzing Campaign Engineer](../agents/quality/fuzzing-campaign-engineer.md)
+- [Performance Test Engineer](../agents/quality/performance-test-engineer.md)
+- [Chaos Engineering Specialist](../agents/quality/chaos-engineering-specialist.md)
+- [Test Data Governance Engineer](../agents/quality/test-data-governance-engineer.md)
+- [Test Architecture Reviewer](../agents/quality/test-architecture-reviewer.md)
+
+### Documentation
+- [API Documentation Architect](../agents/documentation/api-documentation-architect.md)
+- [Documentation Platform Engineer](../agents/documentation/docs-platform-engineer.md)
+- [Technical Editor](../agents/documentation/technical-editor.md)
+
+### Cloud and infrastructure
+- [Cloud FinOps Engineer](../agents/networking/cloud-finops-engineer.md)
+- [Cloud Identity Federation Engineer](../agents/networking/cloud-identity-federation-engineer.md)
+- [Cloud Observability Engineer](../agents/networking/cloud-observability-engineer.md)
+- [Cloud Network Resilience Engineer](../agents/networking/cloud-network-resilience-engineer.md)
+
+### Business
+- [Customer Research Analyst](../agents/business/customer-research-analyst.md)
+- [Market Sizing Analyst](../agents/business/market-sizing-analyst.md)
+- [Product Metrics Strategist](../agents/business/product-metrics-strategist.md)
+
+### Web engineering
+- [Web Security Test Engineer](../agents/web/web-security-test-engineer.md)
+- [Browser Storage Security Engineer](../agents/web/browser-storage-security-engineer.md)
+- [Web Platform Architect](../agents/web/web-platform-architect.md)
+
+### AI and machine learning
+- [Multimodal Evaluation Engineer](../agents/ai/multimodal-evaluation-engineer.md)
+- [ML Data Quality Engineer](../agents/ml/ml-data-quality-engineer.md)
+- [ML Deployment Engineer](../agents/ml/ml-deployment-engineer.md)
+
+### Compiler and research engineering
+- [Linker Relocation Engineer](../agents/compilers/linker-relocation-engineer.md)
+- [Compiler Conformance Engineer](../agents/compilers/compiler-conformance-engineer.md)
+- [Causal Study Design Researcher](../agents/research/causal-study-design-researcher.md)
+- [Data Observability Engineer](../agents/data/data-observability-engineer.md)

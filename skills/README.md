@@ -1,6 +1,6 @@
 # AI Skills Library
 
-Browse 200 reusable AI skills for software development, systems engineering, AI and machine learning, cybersecurity, infrastructure, databases, and related technical work.
+Browse 220 reusable AI skills for software development, systems engineering, AI and machine learning, cybersecurity, infrastructure, databases, and related technical work.
 
 Each skill is a focused workflow stored in a `SKILL.md` file. Read the skill before importing it, check the host's supported skill format, and adapt tool instructions to the permissions available in your environment. All current entries are experimental pending task-level evaluation.
 
@@ -315,3 +315,47 @@ Each skill is a focused workflow stored in a `SKILL.md` file. Read the skill bef
 - [Kernel Driver Reverse Engineering](reverse-engineering/kernel-driver-reverse-engineering/SKILL.md)
 - [Firmware Boot Chain Reconstruction](reverse-engineering/firmware-boot-chain-reconstruction/SKILL.md)
 - [Network Protocol State-Machine Reconstruction](reverse-engineering/network-protocol-state-machine-reconstruction/SKILL.md)
+
+
+
+## Milestone 10 — quality and coverage expansion
+
+### Software engineering
+- [Property-Based Testing](software-engineering/property-based-testing/SKILL.md)
+- [Mutation Testing](software-engineering/mutation-testing/SKILL.md)
+- [Performance Testing](software-engineering/performance-testing/SKILL.md)
+
+### Cybersecurity
+- [Fuzz Testing Campaigns](cybersecurity/fuzz-testing-campaigns/SKILL.md)
+
+### DevOps
+- [Chaos Engineering](devops/chaos-engineering/SKILL.md)
+
+### Research and documentation
+- [API Documentation](research/api-documentation/SKILL.md)
+- [Causal Study Design](research/causal-study-design/SKILL.md)
+
+### Cloud computing
+- [Cloud FinOps Governance](cloud-computing/cloud-finops-governance/SKILL.md)
+- [Cloud Identity Federation](cloud-computing/cloud-identity-federation/SKILL.md)
+- [Cloud Observability Engineering](cloud-computing/cloud-observability-engineering/SKILL.md)
+- [Cloud Network Resilience](cloud-computing/cloud-network-resilience/SKILL.md)
+
+### Business
+- [Customer Interview Synthesis](business/customer-interview-synthesis/SKILL.md)
+- [Market Sizing Analysis](business/market-sizing-analysis/SKILL.md)
+
+### Web development
+- [Web Application Security Testing](web-development/web-application-security-testing/SKILL.md)
+- [Browser Storage Security](web-development/browser-storage-security/SKILL.md)
+
+### Artificial intelligence and machine learning
+- [Multimodal Evaluation Protocol](artificial-intelligence/multimodal-evaluation-protocol/SKILL.md)
+- [ML Label Quality Auditing](machine-learning/ml-label-quality-auditing/SKILL.md)
+- [ML Serving Canary Rollouts](machine-learning/ml-serving-canary-rollouts/SKILL.md)
+
+### Compiler engineering
+- [Linker Relocation Engineering](compiler-engineering/linker-relocation-engineering/SKILL.md)
+
+### Data science
+- [Data Observability Engineering](data-science/data-observability-engineering/SKILL.md)

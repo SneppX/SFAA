@@ -6,7 +6,7 @@ Skills for All AI is an open catalog and developer toolkit for reusable AI skill
 
 ## Project status
 
-The current repository catalog contains **200 skills and 193 specialist agents**. Entries remain experimental until representative task evaluations and human review justify a stronger status. Quality takes priority over catalog size.
+The current repository catalog contains **220 skills and 220 specialist agents**. Entries remain experimental until representative task evaluations and human review justify a stronger status. Quality takes priority over catalog size.
 
 ## Install the Python package
 

@@ -2,7 +2,7 @@
 
 ## Current milestone
 
-The historical milestones below record earlier inventory checkpoints. Current snapshot (2026-12-03): 200 reusable skills, 193 specialist agents, and 200 behavioral evaluation cases. The latest expansion adds focused cybersecurity and reverse-engineering workflows; all entries remain experimental until representative host-specific behavioral evaluations and human review justify promotion. All catalog entries remain experimental until representative host-specific behavioral evaluations and human review justify promotion.
+The historical milestones below record earlier inventory checkpoints. Current snapshot (2026-12-04): 220 reusable skills, 220 specialist agents, and 227 behavioral evaluation cases. The latest expansion adds focused cybersecurity and reverse-engineering workflows; all entries remain experimental until representative host-specific behavioral evaluations and human review justify promotion. All catalog entries remain experimental until representative host-specific behavioral evaluations and human review justify promotion.
 
 ## Milestone history
 
@@ -21,6 +21,7 @@ The historical milestones below record earlier inventory checkpoints. Current sn
 | Kernel, compiler, and ML evaluation pass | 161 | 164 | 127 |
 | Complete skill evaluation coverage | 161 | 164 | 143 |
 | Complete agent evaluation coverage | 161 | 164 | 164 |
+| Quality and coverage milestone 10 | 220 | 220 | 227 |
 
 ## Quality policy
 
@@ -33,4 +34,4 @@ The historical milestones below record earlier inventory checkpoints. Current sn
 
 ## Next target
 
-The next planning target is 200 skills and 200 agents. This target is conditional on quality and maintainer capacity, not a delivery promise.
+The next planning target is 250 skills and 250 agents. This target is conditional on quality and maintainer capacity, not a delivery promise.
