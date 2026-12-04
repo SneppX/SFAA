@@ -42,3 +42,23 @@ def test_export_command_writes_portable_skill_markdown(tmp_path):
 def test_export_command_help_does_not_require_an_export_kind(capsys):
     assert main(["export"]) == 0
     assert "skill" in capsys.readouterr().out
+
+
+def test_search_invalid_limit_returns_concise_error(capsys):
+    assert main(["search", "skills", "memory safety", "--limit", "0"]) == 2
+    captured = capsys.readouterr()
+    assert "SFAA error: limit must be between 1 and 200." in captured.err
+    assert "Traceback" not in captured.err
+
+
+def test_show_unknown_entry_returns_concise_error(capsys):
+    assert main(["show", "skill", "not-a-real-skill"]) == 2
+    captured = capsys.readouterr()
+    assert "SFAA error: No skill found" in captured.err
+    assert "Traceback" not in captured.err
+
+
+def test_search_valid_limit_still_returns_results(capsys):
+    assert main(["search", "skills", "memory safety", "--limit", "1"]) == 0
+    captured = capsys.readouterr()
+    assert "1 result(s)." in captured.err

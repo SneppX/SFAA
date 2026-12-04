@@ -107,17 +107,28 @@ def main(argv: list[str] | None = None) -> int:
             print(f"SFAA MCP error: {exc}", file=sys.stderr)
             return 2
         return 0
-    sdk = SFAA()
-    if args.command == "list":
-        entries = getattr(sdk, args.kind).list(category=args.category)
-    elif args.command == "search":
-        entries = getattr(sdk, args.kind).search(args.query, limit=args.limit, category=args.category)
-    else:
-        entry = sdk.skills.get(args.entry_id) if args.kind == "skill" else sdk.agents.get(args.entry_id)
-        print(entry.content.rstrip())
-        return 0
+    try:
+        sdk = SFAA()
+        if args.command == "list":
+            entries = getattr(sdk, args.kind).list(category=args.category)
+        elif args.command == "search":
+            entries = getattr(sdk, args.kind).search(
+                args.query, limit=args.limit, category=args.category
+            )
+        else:
+            entry = (
+                sdk.skills.get(args.entry_id)
+                if args.kind == "skill"
+                else sdk.agents.get(args.entry_id)
+            )
+            print(entry.content.rstrip())
+            return 0
+    except (OSError, ValueError, LookupError) as exc:
+        print(f"SFAA error: {exc}", file=sys.stderr)
+        return 2
+
     for entry in entries:
-        print(f"{entry.id}\t{entry.name}\t[{entry.category}]\t{entry.description}")
+        print(f"{entry.id}\\t{entry.name}\\t[{entry.category}]\\t{entry.description}")
     print(f"{len(entries)} result(s).", file=sys.stderr)
     return 0
 
