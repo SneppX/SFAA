@@ -59,3 +59,21 @@ def test_release_page_uses_only_canonical_sneppx_urls() -> None:
     assert "https://github.com/SneppX/SFAA/releases" in page
     assert "https://github.com/orgs/SneppX/packages/container/sfaa" in page
     assert "ammar49-cyber" not in page
+
+
+def test_release_verifies_a_real_pypi_self_update_before_creating_release() -> None:
+    workflow = (ROOT / ".github" / "workflows" / "publish.yml").read_text(encoding="utf-8")
+    assert "verify-pypi-update:" in workflow
+    verify_job = workflow.split("  verify-pypi-update:", 1)[1].split("  publish-ghcr:", 1)[0]
+    assert "needs.publish-pypi.result == 'skipped'" in verify_job
+    assert "No previous stable SFAA wheel is available" in verify_job
+    assert '"$BIN/sfaa" update' in verify_job
+    assert "SFAA successfully updated to" in verify_job
+    assert "sfaa" in verify_job and "doctor" in verify_job
+    assert "--only-binary=:all:" in verify_job
+    assert "needs.verify-pypi-update.result == 'success'" in workflow
+
+
+def test_installed_distribution_smoke_tests_include_doctor() -> None:
+    verifier = (ROOT / "scripts" / "verify_distribution.py").read_text(encoding="utf-8")
+    assert verifier.count('["doctor"]') == 2
