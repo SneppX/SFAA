@@ -39,3 +39,43 @@ def test_coverage_report_detects_unmapped_agent_directories(tmp_path: Path) -> N
 
     report = coverage_report(tmp_path)
     assert any("missing family mapping" in error for error in report["errors"])
+
+
+def test_coverage_report_rejects_non_object_configuration(tmp_path: Path) -> None:
+    (tmp_path / "catalog").mkdir()
+    (tmp_path / "catalog" / "targets.json").write_text("[]", encoding="utf-8")
+    (tmp_path / "catalog" / "agent-directory-map.json").write_text("{}", encoding="utf-8")
+    report = coverage_report(tmp_path)
+    assert any("must be JSON objects" in error for error in report["errors"])
+
+
+def test_coverage_report_rejects_invalid_target_allocations(tmp_path: Path) -> None:
+    (tmp_path / "catalog").mkdir()
+    targets = {
+        "skills": {"total": 3, "by_category": {"systems": -1}},
+        "agents": {"total": 2, "by_family": {"systems": "two"}},
+        "current_milestone": {"skills": 0, "agents": 0},
+    }
+    mapping = {"directories": {"systems": "systems"}}
+    (tmp_path / "catalog" / "targets.json").write_text(json.dumps(targets), encoding="utf-8")
+    (tmp_path / "catalog" / "agent-directory-map.json").write_text(json.dumps(mapping), encoding="utf-8")
+    report = coverage_report(tmp_path)
+    assert any("non-negative integer" in error for error in report["errors"])
+
+
+def test_coverage_report_counts_nested_agent_files(tmp_path: Path) -> None:
+    (tmp_path / "catalog").mkdir()
+    agent_dir = tmp_path / "agents" / "systems" / "kernel"
+    agent_dir.mkdir(parents=True)
+    (agent_dir / "kernel-engineer.md").write_text("---\nid: kernel-engineer\n---\n", encoding="utf-8")
+    targets = {
+        "skills": {"total": 0, "by_category": {}},
+        "agents": {"total": 1, "by_family": {"systems": 1}},
+        "current_milestone": {"skills": 0, "agents": 1},
+    }
+    mapping = {"directories": {"systems": "systems"}}
+    (tmp_path / "catalog" / "targets.json").write_text(json.dumps(targets), encoding="utf-8")
+    (tmp_path / "catalog" / "agent-directory-map.json").write_text(json.dumps(mapping), encoding="utf-8")
+    report = coverage_report(tmp_path)
+    assert report["errors"] == []
+    assert report["agents"]["total"] == 1
