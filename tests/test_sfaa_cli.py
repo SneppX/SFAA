@@ -62,3 +62,13 @@ def test_search_valid_limit_still_returns_results(capsys):
     assert main(["search", "skills", "memory safety", "--limit", "1"]) == 0
     captured = capsys.readouterr()
     assert "1 result(s)." in captured.err
+
+
+def test_export_copilot_agent_command_disables_host_tools_by_default(tmp_path, capsys):
+    assert main([
+        "export", "copilot-agent", "systems-engineer", "--output", str(tmp_path)
+    ]) == 0
+    output = tmp_path / ".github" / "agents" / "systems-engineer.agent.md"
+    assert output.is_file()
+    assert "tools: []" in output.read_text(encoding="utf-8")
+    assert str(output) in capsys.readouterr().out

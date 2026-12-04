@@ -60,6 +60,8 @@ export_agent_context(catalog, "reverse-engineering-specialist", "./agent-context
 
 The CLI offers the same operations through `sfaa export skill`, `sfaa export agent`, and `sfaa export context`. Output uses a portable Markdown directory layout; it does not install host-specific configuration or execute agent instructions. Existing files are not overwritten unless explicitly requested.
 
+For GitHub Copilot, `sfaa export copilot-agent <agent-id> --output <repository-root>` writes `.github/agents/<id>.agent.md` with the composed required-skill context. The profile explicitly sets `target: github-copilot` and `tools: []`, disabling host tools by default. SFAA's abstract tool labels are not translated into Copilot aliases because those permission systems are not equivalent. Review the profile and deliberately configure any required host tools before use. The exporter rejects prompts over Copilot's documented 30,000-character limit. This verifies generated format and content, not runtime behavior in a Copilot host.
+
 The legacy `skills-for-all` command remains available for repository validation and reporting: `validate`, `coverage`, `dependencies`, and `evaluation-pack`.
 
 Core package support starts at Python 3.10. Optional integrations may have higher minimum Python versions. Host compatibility is documented separately from the SDK's Python compatibility.

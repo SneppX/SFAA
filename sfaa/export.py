@@ -6,6 +6,8 @@ import os
 from pathlib import Path
 import tempfile
 
+import yaml
+
 from .api import SFAA
 
 
@@ -132,5 +134,41 @@ def export_agent_context(
         output_dir,
         Path("contexts") / f"{agent.id}.md",
         context,
+        overwrite=overwrite,
+    )
+
+
+
+def export_copilot_agent(
+    sdk: SFAA,
+    agent_id: str,
+    output_dir: str | Path,
+    *,
+    include_optional: bool = False,
+    overwrite: bool = False,
+) -> Path:
+    """Export a least-privilege GitHub Copilot custom-agent profile."""
+    agent = sdk.agents.get(agent_id)
+    prompt = sdk.compose_agent_context(agent.id, include_optional=include_optional)
+    if len(prompt) > 30_000:
+        raise ValueError(
+            "Composed agent prompt exceeds GitHub Copilot's 30,000-character limit."
+        )
+    frontmatter = yaml.safe_dump(
+        {
+            "name": agent.name,
+            "description": agent.description,
+            "target": "github-copilot",
+            "tools": [],
+        },
+        allow_unicode=True,
+        sort_keys=False,
+        default_flow_style=False,
+    ).rstrip()
+    content = f"---\n{frontmatter}\n---\n\n{prompt.rstrip()}\n"
+    return _write_export(
+        output_dir,
+        Path(".github") / "agents" / f"{agent.id}.agent.md",
+        content,
         overwrite=overwrite,
     )

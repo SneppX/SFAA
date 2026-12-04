@@ -4,7 +4,9 @@ from pathlib import Path
 
 import pytest
 
-from sfaa import SFAA, export_agent, export_agent_context, export_skill
+import yaml
+
+from sfaa import SFAA, export_agent, export_agent_context, export_copilot_agent, export_skill
 
 
 def _repository(root: Path) -> Path:
@@ -93,3 +95,42 @@ def test_agent_bundle_preflights_all_outputs_before_writing(tmp_path: Path) -> N
         export_agent(sdk, "systems-engineer", output, include_skills=True)
     assert not (output / "agents" / "systems-engineer.md").exists()
     assert existing.read_text(encoding="utf-8") == "user content"
+
+
+
+def test_copilot_agent_export_uses_native_layout_and_disables_tools(tmp_path: Path) -> None:
+    sdk = SFAA(_repository(tmp_path / "repo"))
+    output = export_copilot_agent(sdk, "systems-engineer", tmp_path / "out")
+    assert output == tmp_path / "out" / ".github" / "agents" / "systems-engineer.agent.md"
+    text = output.read_text(encoding="utf-8")
+    _, frontmatter, prompt = text.split("---", 2)
+    metadata = yaml.safe_load(frontmatter)
+    assert metadata == {
+        "name": "Systems Engineer",
+        "description": "Builds reliable systems.",
+        "target": "github-copilot",
+        "tools": [],
+    }
+    assert "Design and verify systems." in prompt
+    assert "Review bounds and ownership." in prompt
+    assert "Build deterministic regression tests." not in prompt
+
+
+def test_copilot_agent_export_can_include_optional_skills(tmp_path: Path) -> None:
+    sdk = SFAA(_repository(tmp_path / "repo"))
+    output = export_copilot_agent(
+        sdk, "systems-engineer", tmp_path / "out", include_optional=True
+    )
+    assert "Build deterministic regression tests." in output.read_text(encoding="utf-8")
+
+
+def test_copilot_agent_export_rejects_prompt_over_host_limit(tmp_path: Path) -> None:
+    root = _repository(tmp_path / "repo")
+    agent_path = root / "agents" / "systems" / "systems-engineer.md"
+    agent_path.write_text(
+        agent_path.read_text(encoding="utf-8") + ("x" * 30_001),
+        encoding="utf-8",
+    )
+    sdk = SFAA(root)
+    with pytest.raises(ValueError, match="30,000-character limit"):
+        export_copilot_agent(sdk, "systems-engineer", tmp_path / "out")
