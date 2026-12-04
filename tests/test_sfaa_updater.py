@@ -36,7 +36,7 @@ def test_update_reports_already_current(monkeypatch, capsys) -> None:
     monkeypatch.setattr(updater, "_installed_version", lambda: "0.2.0")
     monkeypatch.setattr(updater, "_latest_release", lambda channel: "0.2.0")
     assert updater.update() == 0
-    assert "Your SFAA is already up to date." in capsys.readouterr().out
+    assert "SFAA is already up to date." in capsys.readouterr().out
 
 
 def test_check_only_never_runs_installer(monkeypatch, capsys) -> None:
@@ -173,3 +173,97 @@ def test_empty_release_filename_is_not_installable() -> None:
 
 def test_official_repository_is_the_current_sneppx_location() -> None:
     assert updater.OFFICIAL_REPOSITORY == "https://github.com/SneppX/SFAA"
+
+
+def test_up_to_date_message_includes_both_versions(monkeypatch, capsys) -> None:
+    monkeypatch.setattr(updater, "_installed_version", lambda: "0.3.2")
+    monkeypatch.setattr(updater, "_latest_release", lambda channel: "0.3.2")
+    assert updater.update() == 0
+    output = capsys.readouterr().out
+    assert "Installed version: 0.3.2" in output
+    assert "Latest stable version: 0.3.2" in output
+    assert "SFAA is already up to date." in output
+
+
+def test_system_wide_pip_install_is_supported_when_writable(monkeypatch, tmp_path) -> None:
+    install = tmp_path / "site-packages"
+    install.mkdir()
+    stdlib = tmp_path / "stdlib"
+    stdlib.mkdir()
+
+    class Distribution:
+        def read_text(self, name):
+            return "pip" if name == "INSTALLER" else None
+        def locate_file(self, value):
+            return install
+
+    monkeypatch.setattr(updater.metadata, "distribution", lambda name: Distribution())
+    monkeypatch.setattr(updater.sys, "prefix", str(tmp_path / "python"))
+    monkeypatch.setattr(updater.sys, "base_prefix", str(tmp_path / "python"))
+    monkeypatch.setattr(updater.sysconfig, "get_path", lambda name: str(stdlib))
+    monkeypatch.setattr(updater.site, "getusersitepackages", lambda: str(tmp_path / "user-site"))
+    monkeypatch.setattr(updater.os, "access", lambda path, mode: True)
+    assert updater._installation_context()[1:] == ("pip", False)
+
+
+def test_system_wide_read_only_installation_is_refused(monkeypatch, tmp_path) -> None:
+    install = tmp_path / "site-packages"
+    install.mkdir()
+    stdlib = tmp_path / "stdlib"
+    stdlib.mkdir()
+
+    class Distribution:
+        def read_text(self, name):
+            return "pip" if name == "INSTALLER" else None
+        def locate_file(self, value):
+            return install
+
+    monkeypatch.setattr(updater.metadata, "distribution", lambda name: Distribution())
+    monkeypatch.setattr(updater.sys, "prefix", str(tmp_path / "python"))
+    monkeypatch.setattr(updater.sys, "base_prefix", str(tmp_path / "python"))
+    monkeypatch.setattr(updater.sysconfig, "get_path", lambda name: str(stdlib))
+    monkeypatch.setattr(updater.site, "getusersitepackages", lambda: str(tmp_path / "user-site"))
+    monkeypatch.setattr(updater.os, "access", lambda path, mode: False)
+    try:
+        updater._installation_context()
+    except RuntimeError as exc:
+        assert "not writable" in str(exc)
+    else:
+        raise AssertionError("read-only system installation was accepted")
+
+
+def test_installer_requires_wheels_only(monkeypatch) -> None:
+    pip = updater._installer_command("0.3.2", "pip")
+    assert "--only-binary=:all:" in pip
+    monkeypatch.setattr(updater.shutil, "which", lambda name: "/usr/bin/uv")
+    uv = updater._installer_command("0.3.2", "uv")
+    assert "--only-binary" in uv
+    assert ":all:" in uv
+
+
+def test_update_timeout_is_reported(monkeypatch, capsys) -> None:
+    monkeypatch.setattr(updater, "_installed_version", lambda: "0.3.1")
+    monkeypatch.setattr(updater, "_latest_release", lambda channel: "0.3.2")
+    monkeypatch.setattr(updater, "_installation_context", lambda: (object(), "pip", False))
+    monkeypatch.setattr(updater, "_installer_command", lambda *args, **kwargs: ["python", "-m", "pip"])
+
+    def timeout(*args, **kwargs):
+        raise updater.subprocess.TimeoutExpired("pip", 300)
+
+    monkeypatch.setattr(updater.subprocess, "run", timeout)
+    assert updater.update() == 1
+    assert "timed out after 5 minutes" in capsys.readouterr().err
+
+
+def test_diagnostics_reports_update_support(monkeypatch, capsys, tmp_path) -> None:
+    class Distribution:
+        def read_text(self, name):
+            return "pip" if name == "INSTALLER" else None
+        def locate_file(self, value):
+            return tmp_path
+
+    monkeypatch.setattr(updater, "_installation_context", lambda: (Distribution(), "pip", False))
+    assert updater.doctor() == 0
+    output = capsys.readouterr().out
+    assert "SFAA diagnostics" in output
+    assert "Self-update: supported" in output

@@ -8,7 +8,7 @@ import sys
 
 from . import __version__
 from .api import SFAA
-from .updater import update
+from .updater import doctor, update
 
 
 def _entry_payload(entry, *, include_content: bool = False) -> dict:
@@ -69,6 +69,8 @@ def main(argv: list[str] | None = None) -> int:
     updater.add_argument("--channel", choices=("stable", "beta"), default="stable", help="Release channel (default: stable)")
     updater.add_argument("--version", dest="target_version", help="Install a specific published version")
 
+    commands.add_parser("doctor", help="Diagnose the local SFAA installation and updater support")
+
     export = commands.add_parser("export", help="Export portable Markdown for agent hosts")
     export_commands = export.add_subparsers(dest="export_kind")
 
@@ -124,6 +126,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.command == "update":
         return update(check_only=args.check, channel=args.channel, target_version=args.target_version)
+    if args.command == "doctor":
+        return doctor()
 
     if args.command == "export":
         if args.export_kind is None:

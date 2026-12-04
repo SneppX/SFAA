@@ -170,3 +170,16 @@ def test_export_copilot_agent_cli_accepts_vscode_target(tmp_path, capsys):
     output = tmp_path / ".github" / "agents" / "ai-agent-safety-engineer.agent.md"
     assert "target: vscode" in output.read_text(encoding="utf-8")
     assert str(output) in capsys.readouterr().out
+
+
+def test_doctor_command_runs(monkeypatch, capsys):
+    def fake_doctor():
+        print("SFAA diagnostics")
+        print("Self-update: supported")
+        return 0
+
+    monkeypatch.setattr("sfaa.cli.doctor", fake_doctor)
+    assert main(["doctor"]) == 0
+    output = capsys.readouterr().out
+    assert "SFAA diagnostics" in output
+    assert "Self-update: supported" in output

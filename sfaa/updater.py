@@ -7,6 +7,8 @@ The updater only modifies a managed SFAA installation in a virtual environment
 from __future__ import annotations
 
 import json
+import os
+import platform
 from pathlib import Path
 import re
 import shutil
@@ -142,9 +144,13 @@ def _installation_context() -> tuple[metadata.Distribution, str, bool]:
     if _is_relative_to(installed_at, user_site):
         return distribution, installer, True
 
+    if os.access(installed_at, os.W_OK):
+        return distribution, installer, False
+
     raise RuntimeError(
-        "Automatic updates require a virtual environment or a pip-managed user-site installation. "
-        "SFAA will not modify a system-wide Python installation."
+        "The SFAA installation is not writable by this process. "
+        "Run the command from an elevated terminal or update SFAA with the package manager "
+        "that owns this Python installation."
     )
 
 
@@ -153,7 +159,8 @@ def _installer_command(version: str, installer: str, *, user_site: bool = False)
     if installer == "pip":
         command = [
             sys.executable, "-m", "pip", "install", "--upgrade", "--no-input",
-            "--disable-pip-version-check", "--index-url", "https://pypi.org/simple",
+            "--disable-pip-version-check", "--only-binary=:all:",
+            "--index-url", "https://pypi.org/simple",
         ]
         if user_site:
             command.append("--user")
@@ -167,7 +174,7 @@ def _installer_command(version: str, installer: str, *, user_site: bool = False)
             raise RuntimeError("Automatic updates for uv user-site installations are not supported.")
         return [
             executable, "pip", "install", "--python", sys.executable,
-            "--upgrade", f"{_PACKAGE}=={version}",
+            "--upgrade", "--only-binary", ":all:", f"{_PACKAGE}=={version}",
         ]
     raise RuntimeError(f"Unsupported installer: {installer}")
 
@@ -188,6 +195,7 @@ def update(
 
     current = _installed_version()
     print("Checking for SFAA updates...")
+    print(f"Installed version: {current}")
     try:
         current_key = _version_key(current)
         if target_version is not None:
@@ -208,8 +216,9 @@ def update(
         print(f"Unable to check SFAA updates: {exc}", file=sys.stderr)
         return 1
 
+    print(f"Latest {channel} version: {latest}")
     if latest_key == current_key:
-        print("Your SFAA is already up to date.")
+        print("SFAA is already up to date.")
         return 0
     if latest_key < current_key:
         if target_version is not None:
@@ -219,7 +228,6 @@ def update(
         return 0
 
     print(f"A new SFAA release is available: {latest}")
-    print(f"Current version: {current}")
     if check_only:
         print("Update check completed; no installation was performed.")
         return 0
@@ -233,7 +241,10 @@ def update(
 
     print(f"Installing update using {installer}...")
     try:
-        result = subprocess.run(command, check=False)
+        result = subprocess.run(command, check=False, timeout=300)
+    except subprocess.TimeoutExpired:
+        print("SFAA update timed out after 5 minutes; the package manager may still need attention.", file=sys.stderr)
+        return 1
     except OSError as exc:
         print(f"Could not start the package manager: {exc}", file=sys.stderr)
         return 1
@@ -251,4 +262,28 @@ def update(
         return 1
 
     print(f"SFAA successfully updated to {installed}.")
+    return 0
+
+
+
+def doctor() -> int:
+    """Print local installation diagnostics without accessing the network."""
+    print("SFAA diagnostics")
+    print(f"Version: {_installed_version()}")
+    print(f"Python: {platform.python_version()}")
+    print(f"Executable: {sys.executable}")
+    try:
+        distribution, installer, user_site = _installation_context()
+    except (metadata.PackageNotFoundError, OSError, RuntimeError, ValueError, json.JSONDecodeError) as exc:
+        print("Self-update: unavailable")
+        print(f"Reason: {exc}")
+        return 0
+
+    print(f"Installation: {distribution.locate_file('')}")
+    print(f"Installer: {installer}")
+    environment = "user site" if user_site else (
+        "virtual environment" if sys.prefix != sys.base_prefix else "system Python"
+    )
+    print(f"Environment: {environment}")
+    print("Self-update: supported")
     return 0
