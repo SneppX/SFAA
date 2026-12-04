@@ -34,6 +34,10 @@ class CatalogNotFoundError(LookupError):
     """Raised when a requested skill or agent does not exist."""
 
 
+class CatalogFormatError(ValueError):
+    """Raised when a catalog entry is malformed or has a conflicting ID."""
+
+
 def _frontmatter(path: Path) -> tuple[dict[str, Any], str]:
     text = path.read_text(encoding="utf-8")
     if not text.startswith("---\n"):
@@ -63,23 +67,33 @@ class _Collection:
         if not base.is_dir():
             return
         pattern = "SKILL.md" if self._kind == "skill" else "*.md"
+        seen_ids: set[str] = set()
         for path in sorted(base.rglob(pattern)):
             if path.is_symlink() or not path.is_file():
                 continue
+            relative = path.relative_to(self._sdk._data_root).as_posix()
             try:
                 metadata, content = _frontmatter(path)
                 name = metadata.get("name")
                 description = metadata.get("description")
-                if not isinstance(name, str) or not isinstance(description, str):
-                    continue
+                if not isinstance(name, str) or not name.strip():
+                    raise ValueError("name must be a non-empty string")
+                if not isinstance(description, str) or not description.strip():
+                    raise ValueError("description must be a non-empty string")
                 if self._kind == "skill":
-                    stable_id = (metadata.get("metadata") or {}).get("id", name)
+                    skill_metadata = metadata.get("metadata", {})
+                    if not isinstance(skill_metadata, dict):
+                        raise ValueError("metadata must be a mapping")
+                    stable_id = skill_metadata.get("id", name)
                 else:
                     stable_id = metadata.get("id")
                 if not isinstance(stable_id, str):
-                    continue
+                    raise ValueError("id must be a string")
+                _safe_id(stable_id)
+                if stable_id in seen_ids:
+                    raise ValueError(f"duplicate {self._kind} ID: {stable_id}")
+                seen_ids.add(stable_id)
                 category = path.parent.parent.name if self._kind == "skill" else path.parent.name
-                relative = path.relative_to(self._sdk._data_root).as_posix()
                 yield CatalogEntry(
                     id=stable_id,
                     name=name,
@@ -90,8 +104,10 @@ class _Collection:
                     content=content,
                     metadata=metadata,
                 )
-            except (OSError, UnicodeError, ValueError, yaml.YAMLError, AttributeError):
-                continue
+            except (OSError, UnicodeError, ValueError, yaml.YAMLError, AttributeError) as exc:
+                raise CatalogFormatError(
+                    f"Invalid {self._kind} entry at {relative}: {exc}"
+                ) from exc
 
     def list(self, *, category: str | None = None) -> list[CatalogEntry]:
         """List entries, optionally filtered by category."""
@@ -103,7 +119,8 @@ class _Collection:
     def get(self, entry_id: str) -> CatalogEntry:
         """Retrieve one entry by its stable identifier."""
         stable_id = _safe_id(entry_id)
-        for entry in self._entries():
+        entries = list(self._entries())
+        for entry in entries:
             if entry.id == stable_id:
                 return entry
         raise CatalogNotFoundError(f"No {self._kind} found with ID {stable_id!r}.")

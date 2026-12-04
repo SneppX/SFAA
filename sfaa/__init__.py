@@ -2,7 +2,7 @@
 
 from importlib.metadata import PackageNotFoundError, version
 
-from .api import CatalogEntry, SFAA
+from .api import CatalogEntry, CatalogFormatError, SFAA
 from .export import export_agent, export_agent_context, export_copilot_agent, export_skill
 
 try:
@@ -12,6 +12,7 @@ except PackageNotFoundError:
 
 __all__ = [
     "CatalogEntry",
+    "CatalogFormatError",
     "SFAA",
     "__version__",
     "export_agent",

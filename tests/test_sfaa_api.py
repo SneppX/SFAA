@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from sfaa.api import CatalogNotFoundError, SFAA
+from sfaa.api import CatalogFormatError, CatalogNotFoundError, SFAA
 
 
 def _repository(tmp_path: Path) -> Path:
@@ -135,3 +135,49 @@ def test_agent_skill_reference_to_missing_skill_fails_explicitly(tmp_path: Path)
     sdk = SFAA(root)
     with pytest.raises(CatalogNotFoundError, match="missing-skill"):
         sdk.compose_agent_context("systems-engineer")
+
+
+
+def test_catalog_list_reports_malformed_entries_instead_of_silently_skipping(tmp_path: Path) -> None:
+    root = _repository(tmp_path)
+    broken = root / "skills" / "systems" / "broken" / "SKILL.md"
+    broken.parent.mkdir()
+    broken.write_text("---\\nname: [broken\\ndescription: invalid\\n---\\nbody\\n", encoding="utf-8")
+    with pytest.raises(CatalogFormatError, match="Invalid skill entry"):
+        SFAA(root).skills.list()
+
+
+def test_catalog_rejects_non_mapping_skill_metadata(tmp_path: Path) -> None:
+    root = _repository(tmp_path)
+    skill = root / "skills" / "systems" / "memory-safety" / "SKILL.md"
+    skill.write_text(
+        "---\\nname: memory-safety\\ndescription: Review memory safety.\\n"
+        "metadata: invalid\\n---\\nBody.\\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(CatalogFormatError, match="metadata must be a mapping"):
+        SFAA(root).skills.list()
+
+
+def test_catalog_rejects_duplicate_skill_ids(tmp_path: Path) -> None:
+    root = _repository(tmp_path)
+    duplicate = root / "skills" / "systems" / "duplicate" / "SKILL.md"
+    duplicate.parent.mkdir()
+    duplicate.write_text(
+        "---\\nname: duplicate\\ndescription: Duplicate ID.\\n"
+        "metadata:\\n  id: memory-safety\\n---\\nBody.\\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(CatalogFormatError, match="duplicate skill ID"):
+        SFAA(root).skills.list()
+
+
+def test_catalog_rejects_invalid_agent_ids(tmp_path: Path) -> None:
+    root = _repository(tmp_path)
+    agent = root / "agents" / "systems" / "systems-engineer.md"
+    agent.write_text(
+        agent.read_text(encoding="utf-8").replace("id: systems-engineer", "id: Invalid ID"),
+        encoding="utf-8",
+    )
+    with pytest.raises(CatalogFormatError, match="lowercase kebab-case"):
+        SFAA(root).agents.list()
