@@ -2,8 +2,8 @@
 
 const statusNode = document.querySelector("#release-status");
 const listNode = document.querySelector("#release-list");
-const endpoint = "https://api.github.com/repos/ammar49-cyber/Skills-for-all-AI/releases?per_page=20";
-const releasePath = "/ammar49-cyber/Skills-for-all-AI/releases/";
+const endpoint = "https://api.github.com/repos/SneppX/SFAA/releases?per_page=20";
+const releasePath = "/SneppX/SFAA/releases/";
 
 function addText(parent, tag, className, value) {
   const node = document.createElement(tag);
