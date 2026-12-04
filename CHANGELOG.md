@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.1 — 2026-12-04
+
+This maintenance release repairs and expands the installed SFAA command-line interface and strengthens cross-platform release verification.
+
+### Fixed
+
+- Standardized command error handling so invalid catalog entries and export failures return concise diagnostics instead of uncaught tracebacks.
+- Validate MCP transport, host, and port before initializing the optional server, ensuring unsafe HTTP bind requests are rejected immediately.
+
+### Added
+
+- Added `categories` and `stats` commands for catalog discovery and diagnostics.
+- Added JSON output for list, search, show, categories, and stats commands.
+- Added bounded `list --limit` support and expanded command-level regression coverage.
+- Added offline installed-wheel command smoke tests and Windows/macOS CLI validation.
+
 ## 0.3.0 — 2026-12-04
 
 This release packages the validated SFAA repository state as a versioned Python distribution, OCI image, and GitHub Release.

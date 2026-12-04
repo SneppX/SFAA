@@ -50,6 +50,9 @@ for entry in catalog.skills.search("reverse engineering", limit=10):
 sfaa --version
 sfaa list skills --category cybersecurity
 sfaa search agents "malware analysis"
+sfaa categories
+sfaa stats
+sfaa list skills --json
 sfaa show skill <skill-id>
 sfaa export skill binary-static-analysis --output ./agent-context
 sfaa export agent reverse-engineering-specialist --include-skills --output ./agent-context

@@ -24,11 +24,11 @@ The workflow's PyPI job receives only `id-token: write`; no PyPI API token is st
 
 ## Version and release process
 
-The current release target is **0.3.0**. Keep these values aligned:
+The current release target is **0.3.1**. Keep these values aligned:
 
 - `project.version` in `pyproject.toml`;
 - the source fallback in `sfaa/__init__.py`;
-- the Git tag `v0.3.0`.
+- the Git tag `v0.3.1`.
 
 Before creating a tag:
 
@@ -50,9 +50,9 @@ The canonical package is [SneppX/SFAA on GitHub Packages](https://github.com/org
 The canonical image is:
 
 ```bash
-docker pull ghcr.io/sneppx/sfaa:0.3.0
+docker pull ghcr.io/sneppx/sfaa:0.3.1
 docker pull ghcr.io/sneppx/sfaa:latest
-docker run --rm ghcr.io/sneppx/sfaa:0.3.0 --version
+docker run --rm ghcr.io/sneppx/sfaa:0.3.1 --version
 ```
 
 ## Python installation

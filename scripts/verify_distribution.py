@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 import sys
@@ -29,8 +30,8 @@ def _run_cli(arguments: list[str], *, environment: dict[str, str], cwd: Path) ->
     if result.returncode != 0:
         command = " ".join(arguments)
         raise SystemExit(
-            f"Installed CLI command failed ({result.returncode}): sfaa {command}\\n"
-            f"stdout:\\n{result.stdout}\\nstderr:\\n{result.stderr}"
+            f"Installed CLI command failed ({result.returncode}): sfaa {command}\n"
+            f"stdout:\n{result.stdout}\nstderr:\n{result.stderr}"
         )
     return result
 
@@ -100,9 +101,7 @@ def main() -> int:
         ]
         for command in smoke_commands:
             result = _run_cli(command, environment=environment, cwd=workspace)
-            if command[-1] == "--json" or "--json" in command:
-                import json
-
+            if "--json" in command:
                 json.loads(result.stdout)
 
         export_root = workspace / "exports"
@@ -146,9 +145,50 @@ def main() -> int:
         if missing_exports:
             raise SystemExit(f"CLI export smoke test did not create expected files: {missing_exports}")
 
+        venv = workspace / "cli-venv"
+        subprocess.run([sys.executable, "-m", "venv", str(venv)], check=True, timeout=60)
+        if os.name == "nt":
+            venv_python = venv / "Scripts" / "python.exe"
+            sfaa_executable = venv / "Scripts" / "sfaa.exe"
+        else:
+            venv_python = venv / "bin" / "python"
+            sfaa_executable = venv / "bin" / "sfaa"
+        subprocess.run(
+            [str(venv_python), "-m", "pip", "install", "--disable-pip-version-check", str(wheels[0])],
+            check=True,
+            timeout=180,
+        )
+        entrypoint_commands = [
+            ["--version"],
+            ["version"],
+            ["list", "skills", "--limit", "1"],
+            ["list", "agents", "--limit", "1"],
+            ["search", "skills", "binary static analysis", "--limit", "1"],
+            ["search", "agents", "reverse engineering", "--limit", "1"],
+            ["show", "skill", "binary-static-analysis"],
+            ["show", "agent", "reverse-engineering-specialist", "--json"],
+            ["categories", "--json"],
+            ["stats", "--json"],
+            ["mcp"],
+        ]
+        for command in entrypoint_commands:
+            result = subprocess.run(
+                [str(sfaa_executable), *command],
+                cwd=workspace,
+                check=False,
+                capture_output=True,
+                text=True,
+                timeout=30,
+            )
+            if result.returncode != 0:
+                raise SystemExit(
+                    f"Installed console script failed ({result.returncode}): sfaa {' '.join(command)}\n"
+                    f"stdout:\n{result.stdout}\nstderr:\n{result.stderr}"
+                )
+
     print(
         f"Verified {wheels[0].name}: {EXPECTED_SKILLS} skills, {EXPECTED_AGENTS} agents; "
-        "offline SDK, CLI commands, exports, and source archive checks passed."
+        "offline SDK, module CLI, installed console script, exports, and source archive checks passed."
     )
     return 0
 
