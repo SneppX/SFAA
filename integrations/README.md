@@ -14,7 +14,7 @@ permissions. The GitHub Copilot custom-agent exporter writes the documented `.ag
 workspace layout and sets `tools: []` so export cannot grant host capabilities.
 SFAA's abstract allow/deny policy is not mapped to host tool aliases. This is a
 format-level adapter with automated output tests; runtime behavior is not yet
-certified on GitHub.com, Copilot CLI, or VS Code.
+certified on GitHub.com, Copilot CLI, or VS Code. The compatibility manifest records format compatibility separately from import and behavior testing.
 
 
 ## MCP host configuration templates

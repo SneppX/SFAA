@@ -13,9 +13,12 @@ Initial integration targets are ChatGPT, Codex, Claude, GitHub Copilot, OpenCode
 |---|---|
 | MCP protocol implementation | Tested with the official Python SDK in-memory client |
 | Python 3.11+ MCP server startup | Covered by repository CI |
+| GitHub Copilot custom-agent export | Automated format/content tests; imports and runtime behavior not independently verified |
 | Claude Desktop and Cursor examples | Configuration templates; runtime not independently verified |
 | VS Code/Copilot, Cline, and OpenCode examples | Configuration syntax checked against official host documentation on 2026-12-03; runtime not independently verified |
 | Host-specific tools/resources/prompts behavior | Not claimed unless tested on that exact host and version |
+
+The SFAA GitHub Copilot exporter targets the documented `.github/agents/*.agent.md` workspace format and disables tools with `tools: []`. Automated tests verify the generated artifact and least-privilege default, not actual import or runtime behavior. The compatibility manifest records this distinction.
 
 A client may support MCP tools without exposing resources or prompts. The SFAA
 server's protocol capabilities do not imply that every host supports every

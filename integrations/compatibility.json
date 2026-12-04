@@ -12,6 +12,19 @@
         "https://code.visualstudio.com/docs/agent-customization/custom-agents",
         "https://docs.github.com/en/copilot/how-tos/copilot-in-the-ide/use-copilot-agents/use-custom-agents"
       ]
+    },
+    {
+      "platform": "SFAA GitHub Copilot custom-agent exporter",
+      "version": "Documented .agent.md workspace profile format",
+      "tested_at": "2026-12-04",
+      "format_compatible": true,
+      "import_tested": false,
+      "behavior_tested": false,
+      "evidence": [
+        "https://docs.github.com/en/copilot/reference/custom-agents-configuration",
+        "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-custom-agents",
+        "Automated SFAA export tests verify .github/agents/<id>.agent.md layout, required metadata, composed prompt, and tools: [] least-privilege default."
+      ]
     }
   ],
   "policy": "Format compatibility is a static mapping claim. Import and behavior compatibility require real host tests."
