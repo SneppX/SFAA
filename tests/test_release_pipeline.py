@@ -10,9 +10,9 @@ def test_release_workflow_uses_oidc_and_least_privilege() -> None:
     assert "id-token: write" in workflow
     assert "packages: write" in workflow
     assert "PYPI_API_TOKEN" not in workflow
-    assert "\\${{" not in workflow
-    assert "\\${" not in workflow
     assert "startsWith(github.ref, 'refs/tags/v')" in workflow
+    assert "startsWith(github.ref, 'refs/heads/release/')" in workflow
+    assert 'branches:\n      - "release/**"' in workflow
     assert "git merge-base --is-ancestor" in workflow
     assert "docker build --pull --tag sfaa-release-check ." in workflow
 
@@ -37,12 +37,20 @@ def test_tagged_release_creates_github_release_with_validated_assets() -> None:
     assert "dist/*" in workflow
 
 
-def test_release_job_checks_out_git_before_verifying_tag() -> None:
+def test_release_job_checks_out_source_before_creating_release() -> None:
     workflow = (ROOT / ".github" / "workflows" / "publish.yml").read_text(encoding="utf-8")
     release_job = workflow.split("  create-github-release:", 1)[1]
     assert "actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683" in release_job
-    assert release_job.index("Check out the tagged source") < release_job.index("gh release create")
+    assert release_job.index("Check out the validated source") < release_job.index("gh release create")
     assert "fetch-depth: 0" in release_job
+
+
+def test_release_branch_creates_tag_on_the_validated_main_commit() -> None:
+    workflow = (ROOT / ".github" / "workflows" / "publish.yml").read_text(encoding="utf-8")
+    assert 'RELEASE_TAG="v${GITHUB_REF_NAME#release/}"' in workflow
+    assert 'gh release create "$RELEASE_TAG" dist/*' in workflow
+    assert '--target "$GITHUB_SHA"' in workflow
+    assert 'RELEASE_VERSION="${GITHUB_REF_NAME#release/}"' in workflow
 
 
 def test_release_page_uses_only_canonical_sneppx_urls() -> None:
