@@ -185,3 +185,37 @@ jobs:
           docker push "$IMAGE:$RELEASE_VERSION"
           docker push "$IMAGE:latest"
           echo "Published $IMAGE:$RELEASE_VERSION and $IMAGE:latest"
+
+  create-github-release:
+    needs: [build, publish-pypi, publish-ghcr]
+    if: >-
+      always() &&
+      startsWith(github.ref, 'refs/tags/v') &&
+      needs.build.result == 'success' &&
+      (needs.publish-pypi.result == 'success' || needs.publish-pypi.result == 'skipped') &&
+      needs.publish-ghcr.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Download validated Python distributions
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: sfaa-python-distributions
+          path: dist/
+
+      - name: Create GitHub release and attach distributions
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "GitHub release $GITHUB_REF_NAME already exists; leaving the existing release unchanged."
+            exit 0
+          fi
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --title "SFAA $GITHUB_REF_NAME" \
+            --generate-notes \
+            --verify-tag

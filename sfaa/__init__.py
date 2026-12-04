@@ -8,7 +8,7 @@ from .export import export_agent, export_agent_context, export_copilot_agent, ex
 try:
     __version__ = version("sfaa")
 except PackageNotFoundError:
-    __version__ = "0.2.0"
+    __version__ = "0.3.0"
 
 __all__ = [
     "CatalogEntry",

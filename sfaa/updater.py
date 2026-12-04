@@ -19,7 +19,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 PYPI_JSON_URL = "https://pypi.org/pypi/sfaa/json"
-OFFICIAL_REPOSITORY = "https://github.com/ammar49-cyber/Skills-for-all-AI"
+OFFICIAL_REPOSITORY = "https://github.com/SneppX/SFAA"
 _PACKAGE = "sfaa"
 _VERSION_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)(?:(a|b|rc)(\d+))?$")
 

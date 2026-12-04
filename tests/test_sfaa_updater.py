@@ -169,3 +169,7 @@ def test_invalid_utf8_release_metadata_returns_clean_error(monkeypatch, capsys) 
 def test_empty_release_filename_is_not_installable() -> None:
     assert updater._has_installable_file([{"filename": ""}]) is False
     assert updater._has_installable_file([{"filename": "   "}]) is False
+
+
+def test_official_repository_is_the_current_sneppx_location() -> None:
+    assert updater.OFFICIAL_REPOSITORY == "https://github.com/SneppX/SFAA"

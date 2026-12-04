@@ -25,3 +25,21 @@ def test_container_image_uses_unprivileged_cli_runtime() -> None:
     assert "WORKDIR /workspace" in dockerfile
     assert "chown -R sfaa:sfaa /opt/sfaa" not in dockerfile
     assert 'ENTRYPOINT ["sfaa"]' in dockerfile
+
+
+def test_tagged_release_creates_github_release_with_validated_assets() -> None:
+    workflow = (ROOT / ".github" / "workflows" / "publish.yml").read_text(encoding="utf-8")
+    assert "create-github-release:" in workflow
+    assert "needs.publish-ghcr.result == 'success'" in workflow
+    assert "needs.publish-pypi.result == 'success' || needs.publish-pypi.result == 'skipped'" in workflow
+    assert "contents: write" in workflow
+    assert "gh release create" in workflow
+    assert "dist/*" in workflow
+
+
+def test_release_page_uses_only_canonical_sneppx_urls() -> None:
+    page = (ROOT / "website" / "releases.html").read_text(encoding="utf-8")
+    assert "https://sneppx.github.io/SFAA/releases.html" in page
+    assert "https://github.com/SneppX/SFAA/releases" in page
+    assert "https://github.com/orgs/SneppX/packages/container/sfaa" in page
+    assert "ammar49-cyber" not in page
