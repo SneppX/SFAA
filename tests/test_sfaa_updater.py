@@ -156,7 +156,7 @@ def test_invalid_utf8_release_metadata_returns_clean_error(monkeypatch, capsys) 
         def __exit__(self, *args):
             return None
         def read(self, size):
-            return b"\\xff"
+            return b"\xff"
 
     monkeypatch.setattr(updater, "_installed_version", lambda: "0.1.0")
     monkeypatch.setattr(updater, "urlopen", lambda *args, **kwargs: Response())
