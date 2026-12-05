@@ -251,8 +251,15 @@ jobs:
         run: |
           set -euo pipefail
           BIN="$RUNNER_TEMP/sfaa-update-test/bin"
+          set +e
           OUTPUT="$("$BIN/sfaa" update 2>&1)"
-          echo "$OUTPUT"
+          UPDATE_STATUS=$?
+          set -e
+          printf '%s\n' "$OUTPUT"
+          if [[ "$UPDATE_STATUS" -ne 0 ]]; then
+            echo "sfaa update exited with status $UPDATE_STATUS" >&2
+            exit "$UPDATE_STATUS"
+          fi
           grep -F "SFAA successfully updated to $EXPECTED_VERSION." <<< "$OUTPUT"
           "$BIN/sfaa" --version | grep -F "sfaa $EXPECTED_VERSION"
 
