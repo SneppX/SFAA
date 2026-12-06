@@ -196,6 +196,38 @@ def test_streamable_http_server_works_over_a_real_loopback_socket():
         else:
             raise AssertionError("SFAA MCP HTTP server did not start within 15 seconds")
 
+        import urllib.error
+        import urllib.request
+
+        endpoint = f"http://127.0.0.1:{port}/mcp"
+
+        def expect_http_error(request, expected_status):
+            try:
+                with urllib.request.urlopen(request, timeout=3) as response:
+                    raise AssertionError(
+                        f"Expected HTTP {expected_status}, received {response.status}"
+                    )
+            except urllib.error.HTTPError as error:
+                assert error.code == expected_status
+
+        invalid_host = urllib.request.Request(
+            endpoint, method="GET", headers={"Host": "attacker.example"}
+        )
+        expect_http_error(invalid_host, 421)
+
+        invalid_origin = urllib.request.Request(
+            endpoint, method="GET", headers={"Origin": "https://attacker.example"}
+        )
+        expect_http_error(invalid_origin, 403)
+
+        oversized_body = urllib.request.Request(
+            endpoint,
+            data=b"{" * (1_048_576 + 1),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        expect_http_error(oversized_body, 413)
+
         async def exercise():
             async with Client(f"http://127.0.0.1:{port}/mcp") as client:
                 result = await client.call_tool("get_catalog_summary", {})
