@@ -1,12 +1,20 @@
 name: Publish SFAA distributions
 
 on:
-  push:
-    branches:
-      - "release/**"
-    tags:
-      - "v*"
   workflow_dispatch:
+    inputs:
+      release_version:
+        description: "Exact version approved by the maintainer; must match pyproject.toml"
+        required: true
+        type: string
+      confirm_publish:
+        description: "Explicitly authorize publication of this exact SFAA version"
+        required: true
+        type: choice
+        options:
+          - "NO"
+          - "PUBLISH SFAA RELEASE"
+        default: "NO"
 
 permissions:
   contents: read
@@ -18,9 +26,9 @@ concurrency:
 jobs:
   build:
     if: >-
-      startsWith(github.ref, 'refs/heads/release/') ||
-      startsWith(github.ref, 'refs/tags/v') ||
-      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' &&
+      inputs.confirm_publish == 'PUBLISH SFAA RELEASE'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:
@@ -42,20 +50,20 @@ jobs:
 
       - name: Verify release ref and project version
         id: version
+        env:
+          APPROVED_RELEASE_VERSION: ${{ inputs.release_version }}
         shell: bash
         run: |
           set -euo pipefail
           PROJECT_VERSION="$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
-          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
-            RELEASE_VERSION="${GITHUB_REF_NAME#v}"
-            git fetch origin main
-            git merge-base --is-ancestor "$GITHUB_SHA" origin/main
-          elif [[ "$GITHUB_REF" == refs/heads/release/* ]]; then
-            RELEASE_VERSION="${GITHUB_REF_NAME#release/}"
-            git fetch origin main
-            git merge-base --is-ancestor "$GITHUB_SHA" origin/main
-          else
-            RELEASE_VERSION="$PROJECT_VERSION"
+          if [[ "$GITHUB_EVENT_NAME" != "workflow_dispatch" || "$GITHUB_REF" != "refs/heads/main" ]]; then
+            echo "Publishing is permitted only by an explicitly approved manual run on main." >&2
+            exit 1
+          fi
+          RELEASE_VERSION="$APPROVED_RELEASE_VERSION"
+          if [[ -z "$RELEASE_VERSION" ]]; then
+            echo "An exact approved release_version input is required." >&2
+            exit 1
           fi
           if [[ "$RELEASE_VERSION" != "$PROJECT_VERSION" ]]; then
             echo "Release ref version $RELEASE_VERSION does not match pyproject.toml version $PROJECT_VERSION" >&2
@@ -306,7 +314,9 @@ jobs:
     needs: [build, publish-pypi, publish-ghcr, verify-pypi-update]
     if: >-
       always() &&
-      (startsWith(github.ref, 'refs/tags/v') || startsWith(github.ref, 'refs/heads/release/')) &&
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' &&
+      inputs.confirm_publish == 'PUBLISH SFAA RELEASE' &&
       needs.build.result == 'success' &&
       (needs.publish-pypi.result == 'success' || needs.publish-pypi.result == 'skipped') &&
       needs.publish-ghcr.result == 'success' &&
@@ -334,23 +344,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ "$GITHUB_REF" == refs/heads/release/* ]]; then
-            RELEASE_TAG="v${GITHUB_REF_NAME#release/}"
-          else
-            RELEASE_TAG="$GITHUB_REF_NAME"
+          RELEASE_TAG="v${{ needs.build.outputs.version }}"
+          if git rev-parse "refs/tags/$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "Tag $RELEASE_TAG already exists; refusing to overwrite or move it." >&2
+            exit 1
           fi
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             echo "GitHub release $RELEASE_TAG already exists; leaving the existing release unchanged."
             exit 0
           fi
-          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
-            gh release create "$RELEASE_TAG" dist/* \
-              --title "SFAA $RELEASE_TAG" \
-              --generate-notes \
-              --verify-tag
-          else
-            gh release create "$RELEASE_TAG" dist/* \
-              --title "SFAA $RELEASE_TAG" \
-              --generate-notes \
-              --target "$GITHUB_SHA"
-          fi
+          gh release create "$RELEASE_TAG" dist/* \
+            --title "SFAA $RELEASE_TAG" \
+            --generate-notes \
+            --target "$GITHUB_SHA"
