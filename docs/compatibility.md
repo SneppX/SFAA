@@ -11,8 +11,12 @@ Initial integration targets are ChatGPT, Codex, Claude, GitHub Copilot, OpenCode
 
 | Layer | Status |
 |---|---|
-| MCP protocol implementation | Tested with the official Python SDK in-memory client |
-| Python 3.11+ MCP server startup | Covered by repository CI |
+| MCP protocol implementation | Tested with the official Python SDK in-memory client and a real loopback Streamable HTTP client/server |
+| HTTP Host and Origin protections | Real HTTP tests verify invalid Host returns 421 and invalid Origin returns 403 |
+| HTTP request size limit | Real HTTP test verifies oversized request body returns 413 at the configured 1 MiB limit |
+| Python 3.12 and 3.13 MCP integration | Covered by the Quality workflow |
+| Windows MCP integration | Covered by the Windows CLI job in the Quality workflow |
+| Python 3.10 core package | Covered by CI without the optional MCP SDK v2 extra, which requires Python 3.11+ |
 | GitHub Copilot custom-agent export | Automated format/content tests; imports and runtime behavior not independently verified |
 | VS Code `target: vscode` profile | Local-harness format test only; Local is deprecated for removal in February 2027; no live import/runtime verification |
 | GitHub Copilot Agent Skills export | Automated format/content tests; imports and runtime behavior not independently verified |

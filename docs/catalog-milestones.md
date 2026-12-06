@@ -2,7 +2,7 @@
 
 ## Current milestone
 
-The historical milestones below record earlier inventory checkpoints. Current snapshot (2026-12-04): 220 reusable skills, 220 specialist agents, and 227 behavioral evaluation cases. The latest expansion adds focused cybersecurity and reverse-engineering workflows; all entries remain experimental until representative host-specific behavioral evaluations and human review justify promotion. All catalog entries remain experimental until representative host-specific behavioral evaluations and human review justify promotion.
+The historical milestones below record earlier inventory checkpoints. Current snapshot (2026-12-06): 220 reusable skills, 220 specialist agents, and 227 behavioral evaluation cases. The latest expansion adds focused cybersecurity and reverse-engineering workflows; all entries remain experimental until representative host-specific behavioral evaluations and human review justify promotion. All catalog entries remain experimental until representative host-specific behavioral evaluations and human review justify promotion.
 
 ## Milestone history
 
