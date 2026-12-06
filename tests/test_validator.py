@@ -368,3 +368,13 @@ def test_validator_rejects_generic_agent_role_boilerplate(tmp_path: Path) -> Non
         and "generic role boilerplate" in issue["message"]
         for issue in result["issues"]
     )
+
+
+
+def test_public_schema_ids_use_the_canonical_repository() -> None:
+    root = Path(__file__).resolve().parents[1]
+    for schema_name in ("skill.schema.json", "agent.schema.json"):
+        schema = json.loads((root / "schemas" / schema_name).read_text(encoding="utf-8"))
+        assert schema["$id"] == (
+            "https://raw.githubusercontent.com/SneppX/SFAA/main/schemas/" + schema_name
+        )

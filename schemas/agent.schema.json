@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ammar49-cyber/Skills-for-all-AI/blob/main/schemas/agent.schema.json",
+  "$id": "https://raw.githubusercontent.com/SneppX/SFAA/main/schemas/agent.schema.json",
   "title": "Skills for All AI agent catalog entry",
   "type": "object",
   "required": ["id", "name", "description", "path"],
