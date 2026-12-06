@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.9.0"
+  },
   "scripts": {
     "catalog:build": "python ../scripts/build_remote_catalog.py --root .. --output remote/mcp/catalog.json",
     "typecheck": "tsc --noEmit",
