@@ -1,6 +1,6 @@
 # SFAA Roadmap
 
-SFAA develops in quality-gated releases. Catalog counts are descriptive snapshots, not acceptance criteria.
+SFAA develops through quality-gated increments. Catalog counts are descriptive snapshots, not acceptance criteria. The project is developed directly on `main`; commits require green applicable CI, and publication requires explicit maintainer authorization.
 
 ## Foundation already present
 
@@ -10,35 +10,89 @@ SFAA develops in quality-gated releases. Catalog counts are descriptive snapshot
 - [x] Deterministic evaluation-pack export with strict identifier, reference, and rubric validation.
 - [x] Semantic-overlap audit.
 - [x] Security, contribution, governance, and licensing policies.
+- [x] Public Python SDK, offline catalog API, CLI, updater, exporters, and bundled catalog.
+- [x] Read-only MCP server with tools, resources, and prompts.
+- [x] MCP in-memory tests and real loopback Streamable HTTP integration tests.
+- [x] HTTP Host/Origin rejection and request-body size-limit tests.
+- [x] Static searchable website and verified GitHub Pages deployment.
+- [x] Explicit manual-only publishing gate; pushes and tags do not publish automatically.
 
-## 0.1.x platform foundation
+## Current catalog snapshot (2026-12-06)
 
-- [x] Introduce the public `sfaa` Python package namespace and CLI entry point.
-- [x] Add the initial offline-first catalog API and agent-context composition.
-- [x] Add a package build hook for bundling canonical catalog data.
-- [x] Add the first `sfaa update` implementation for pip-managed installations.
-- [x] Add initial static website source and SEO foundations.
-- [x] Verify clean wheel and sdist contents, including all catalog resources, on Python 3.10, 3.12, and 3.13.
-- [x] Add the read-only MCP server using the official SDK, with tool, resource, prompt, and security-boundary tests.
-- [x] Add explicit portable Markdown export for skills, agents, and composed agent context, with overwrite and symlink protections.
-- [x] Add GitHub Copilot custom-agent and Agent Skills format exporters with evidence-based compatibility records; real-host import and behavior certification remains open.
-- [x] Add an initial focused expansion of cybersecurity and reverse-engineering skills; deeper malware research and digital-forensics coverage remains ongoing.
-- [x] Add the initial specialist agents with explicit skill dependencies and safe tool boundaries.
-- [x] Add representative behavioral evaluation cases for the initial expansion; executing cases across hosts and models remains outstanding.
-- [x] Generate the searchable website catalog index from canonical catalog data.
-- [ ] Configure and verify free static website deployment.
-- [ ] Add release artifact hashes, provenance, and signed update verification; initial update regression tests are present.
-- [ ] Verify PyPI distribution name availability before any publication.
-
-## Current catalog snapshot (2026-12-04)
-
-- 220 skill definitions and 220 specialist-agent definitions.
+- 220 skill definitions across 21 skill categories.
+- 220 specialist-agent definitions across 18 mapped agent families.
 - 227 behavioral evaluation cases.
-- Quality engineering, documentation, cloud infrastructure, business research, web security, AI/ML, compiler, and data observability coverage received a focused expansion; all entries remain experimental.
-- Package, MCP, and website source exist; wheel/sdist and offline catalog checks pass in CI.
-- The evaluation harness validates human-reviewed result manifests and deterministic prompt packs; no model-host behavioral runs have been recorded as verified evidence yet.
-- MCP protocol behavior is tested with the official SDK client. Host configuration examples exist, but native host import and runtime behavior are not certified.
-- Public website deployment remains unverified.
+- All entries remain experimental. Evaluation links and case coverage are not equivalent to verified behavioral success.
+- MCP protocol and local HTTP transport are tested; native AI-host import and model behavior remain uncertified.
+- Current published package version remains 0.3.2. No new release version is selected by this roadmap.
+
+## Workstream 1 — Core correctness and supply-chain security
+
+- [ ] Add signed release metadata, artifact checksums, and provenance attestations.
+- [ ] Verify updater artifact hashes and publisher identity before installation.
+- [ ] Add dependency inventory, vulnerability checks, and license-policy automation.
+- [ ] Add macOS coverage where practical and expand Windows/Linux integration tests.
+- [ ] Add workflow syntax/security validation and least-privilege permission checks.
+- [ ] Verify all exported paths, symlink behavior, and archive extraction boundaries.
+- [ ] Keep catalog reports generated from canonical files rather than hand-maintained totals.
+
+## Workstream 2 — Remote MCP service
+
+- [ ] Build a separate, stateless remote MCP edge service; keep the Python SDK and local CLI as the canonical local implementation.
+- [ ] Serve versioned catalog artifacts instead of reading GitHub files on every request.
+- [ ] Implement OAuth 2.1-compatible authorization, PKCE, client consent, scoped tokens, expiration, revocation, and tenant isolation.
+- [ ] Give each user a personal connection identity and endpoint configuration without sharing bearer credentials.
+- [ ] Add rate limits, request budgets, abuse controls, audit events, and safe failure behavior.
+- [ ] Keep the first remote tool set read-only. Agent execution, writes, and external actions require separate explicit scopes and approval.
+- [ ] Target free-tier hosting first, with quotas and spending protections documented; never promise unlimited free capacity.
+
+## Workstream 3 — Accounts and web dashboard
+
+- [ ] Add user signup/sign-in and secure account recovery.
+- [ ] Add a dashboard for personal MCP connections, active clients, token revocation, and security events.
+- [ ] Add private bookmarks, collections, and saved agent configurations.
+- [ ] Keep personal data and private collections isolated from the public canonical catalog.
+- [ ] Add account deletion and data export controls before storing durable personal data.
+
+## Workstream 4 — AI-client compatibility
+
+- [ ] Verify remote MCP connections with ChatGPT, Claude, OpenCode, and other clients that expose compatible MCP support.
+- [ ] Investigate DeepSeek client support separately; do not claim consumer-chat support without direct evidence.
+- [ ] Record host name, client version, date, auth method, supported capabilities, test results, and limitations.
+- [ ] Maintain local STDIO integrations independently from remote Streamable HTTP support.
+
+## Workstream 5 — CLI and SDK
+
+- [ ] Add structured JSON output and stable exit-code contracts to every command.
+- [ ] Add catalog recommendation, related-entry lookup, collections, favorites, and offline cache management.
+- [ ] Add shell completions for PowerShell, Bash, and Zsh.
+- [ ] Add integration diagnostics for supported AI hosts and MCP transports.
+- [ ] Version the catalog schema and support pinned catalog snapshots for reproducible workflows.
+
+## Workstream 6 — Catalog expansion and quality engine
+
+- [ ] Grow toward at least 1,000 useful skills and 1,000 specialist agents.
+- [ ] Require unique task boundaries, explicit inputs/outputs, dependencies, safety boundaries, provenance, and evaluation cases.
+- [ ] Detect exact duplicates, semantic overlap, circular dependencies, broken references, and unsupported compatibility claims.
+- [ ] Track Draft, Structurally Validated, Human Reviewed, and Behaviorally Verified states separately.
+- [ ] Run representative evaluations with pinned model/host/tool context; support bring-your-own-key evaluation without charging SFAA for inference.
+- [ ] Publish only entries that meet the relevant quality gate; quantity targets never justify low-quality additions.
+
+## Workstream 7 — Desktop application
+
+- [ ] Build a lightweight cross-platform desktop dashboard for Windows, Linux, and macOS.
+- [ ] Provide skill/agent search, details, dependency graphs, collections, exports, updates, and MCP connection setup.
+- [ ] Reuse the canonical SDK and catalog formats rather than implementing a second catalog engine.
+- [ ] Support offline catalog browsing and safe, verified updates.
+- [ ] Keep local preferences and private collections separate from public catalog content.
+
+## Workstream 8 — Release readiness
+
+- [ ] Require no unresolved critical or high-severity security blockers.
+- [ ] Verify clean installs, upgrades, rollback guidance, and offline operation.
+- [ ] Verify all applicable CI workflows for the exact release commit.
+- [ ] Verify website, documentation, account security, remote MCP authorization, and supported client compatibility.
+- [ ] Publish only after the maintainer explicitly approves the exact version and destinations.
 
 ## Quality gates
 
@@ -46,8 +100,10 @@ SFAA develops in quality-gated releases. Catalog counts are descriptive snapshot
 - Treat critical safety failures as blockers.
 - Preserve provenance, licensing, attribution, and compatibility evidence.
 - Prefer useful, independently actionable entries over catalog growth for its own sake.
-- Run all relevant CI workflows successfully before every commit is promoted to the default branch.
+- Run all relevant CI workflows successfully before every commit is promoted to `main`.
+- Do not publish a package, image, tag, or GitHub Release without explicit maintainer approval.
+- Do not add paid dependencies or infrastructure without explicit approval.
 
-## Later releases
+## Scope boundaries
 
-Remote registries, collaboration, semantic search, cloud synchronization, autonomous agent execution, plugin marketplaces, and paid services are outside the initial platform foundation.
+SFAA is a catalog, context-composition SDK, and MCP distribution platform. It does not silently execute agent definitions, bypass host permissions, or provide model inference. The connected AI host remains responsible for reasoning, tool availability, and execution authorization.

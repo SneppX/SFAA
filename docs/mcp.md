@@ -24,7 +24,7 @@ The server also supports local Streamable HTTP:
 sfaa mcp serve --transport streamable-http --host 127.0.0.1 --port 8765
 ~~~
 
-Unauthenticated HTTP mode binds only to loopback addresses. Requests receive DNS-rebinding protection, an allow-listed Host and Origin, and a bounded body size. Remote HTTP hosting is deliberately rejected until an authenticated deployment mode is implemented.
+Unauthenticated HTTP mode binds only to loopback addresses. Requests receive DNS-rebinding protection, an exact Host and Origin allowlist, and a bounded request body. Remote HTTP hosting is deliberately rejected until an authenticated deployment mode is implemented.
 
 ## Available tools
 
@@ -86,9 +86,7 @@ These are configuration templates. Host-specific configuration keys and MCP feat
 
 ### VS Code and GitHub Copilot native configuration
 
-For the current Copilot harness, use the native `mcpServers` format in a
-workspace-root `.mcp.json` or the Copilot user configuration
-(`~/.copilot/mcp-config.json`):
+For the current Copilot harness, use the native `mcpServers` format in a workspace-root `.mcp.json` or the Copilot user configuration (`~/.copilot/mcp-config.json`):
 
 ~~~json
 {
@@ -129,8 +127,7 @@ cline mcp add sfaa --yes -- sfaa mcp serve --transport stdio
 
 ### OpenCode configuration
 
-Add the server under `mcp.servers` in `opencode.json` or
-`opencode.jsonc`:
+Add the server under `mcp.servers` in `opencode.json` or `opencode.jsonc`:
 
 ~~~json
 {
@@ -161,24 +158,26 @@ opencode mcp add sfaa -- sfaa mcp serve --transport stdio
 - Composed context has a maximum size.
 - STDIO is the recommended local integration.
 - HTTP is loopback-only and uses the SDK's DNS-rebinding protection.
+- Invalid Host headers are rejected with HTTP 421.
+- Invalid Origin headers are rejected with HTTP 403.
+- Request bodies above the configured 1 MiB limit are rejected with HTTP 413.
 - Never expose the unauthenticated HTTP listener to a LAN or public network.
 
-## Compatibility status
+## Compatibility and test evidence
 
-The MCP server is tested through the official SDK's in-memory client on supported Python versions. This verifies protocol-level tools, resources, and prompts. It does not claim that every AI host has been tested, nor that every host supports all three MCP capabilities.
+The server is tested through both the official SDK's in-memory client and a real loopback HTTP server started as a subprocess. The integration test connects over Streamable HTTP and calls a read-only catalog tool. It also verifies rejection of invalid Host and Origin headers and oversized request bodies.
 
+The Quality workflow runs these MCP tests on Python 3.12 and 3.13 and on Windows. Python 3.10 tests the core package; the optional MCP SDK v2 dependency is not installed there because it requires Python 3.11 or newer.
+
+This verifies SFAA's protocol implementation and local HTTP transport. It does not certify native import or behavior in every AI host, nor does it claim every host supports all MCP capabilities.
 
 ## Host configuration references
 
-The examples above are configuration templates, not proof of runtime
-interoperability. Host settings and MCP feature support change independently.
-Check the host's official documentation before copying a configuration:
+The examples above are configuration templates, not proof of runtime interoperability. Host settings and MCP feature support change independently. Check the host's official documentation before copying a configuration:
 
 - [VS Code MCP server setup](https://code.visualstudio.com/docs/agent-customization/mcp-servers)
 - [VS Code and Copilot MCP configuration reference](https://code.visualstudio.com/docs/agents/reference/mcp-configuration)
 - [Cline MCP documentation](https://github.com/cline/cline/blob/main/docs/mcp/mcp-overview.mdx)
 - [OpenCode MCP server documentation](https://opencode.ai/docs/mcp-servers/)
 
-After adding the server, verify that the host lists SFAA's tools and perform a
-low-impact read-only tool call. A successful process launch alone is not
-evidence that tools, resources, or prompts are all supported by that client.
+After adding the server, verify that the host lists SFAA's tools and perform a low-impact read-only tool call. A successful process launch alone is not evidence that tools, resources, or prompts are all supported by that client.
