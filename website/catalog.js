@@ -15,7 +15,7 @@ const state = {
   category: "all",
   visibleLimit: PAGE_SIZE
 };
-const sourceBase = "https://github.com/ammar49-cyber/Skills-for-all-AI/blob/main/";
+const sourceBase = "https://github.com/SneppX/SFAA/blob/main/";
 
 function safeSourceUrl(path) {
   if (typeof path !== "string" || path.includes("\\") || path.startsWith("/")) return null;
