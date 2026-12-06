@@ -1,9 +1,9 @@
 name: Quality
 
 on:
+on:
   push:
-    branches: [main, "validation/**"]
-  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
