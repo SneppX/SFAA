@@ -149,3 +149,66 @@ def test_http_security_validation_runs_before_optional_server_import(monkeypatch
     monkeypatch.setattr("sfaa.mcp.server.create_server", fail_if_created)
     with pytest.raises(ValueError, match="localhost"):
         run_server(transport="streamable-http", host="0.0.0.0", port=8765)
+
+
+
+def test_streamable_http_server_works_over_a_real_loopback_socket():
+    import os
+    import socket
+    import subprocess
+    import sys
+    import time
+
+    with socket.socket() as reservation:
+        reservation.bind(("127.0.0.1", 0))
+        port = reservation.getsockname()[1]
+
+    code = (
+        "from sfaa.mcp.server import run_server; "
+        "run_server(transport='streamable-http', host='127.0.0.1', "
+        "port=int(__import__('sys').argv[1]))"
+    )
+    env = os.environ.copy()
+    existing_pythonpath = env.get("PYTHONPATH")
+    env["PYTHONPATH"] = str(ROOT) + (
+        os.pathsep + existing_pythonpath if existing_pythonpath else ""
+    )
+    process = subprocess.Popen(
+        [sys.executable, "-c", code, str(port)],
+        cwd=ROOT,
+        env=env,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    try:
+        deadline = time.monotonic() + 15
+        while time.monotonic() < deadline:
+            if process.poll() is not None:
+                raise AssertionError(
+                    f"SFAA MCP HTTP server exited during startup: {process.returncode}"
+                )
+            try:
+                with socket.create_connection(("127.0.0.1", port), timeout=0.2):
+                    break
+            except OSError:
+                time.sleep(0.05)
+        else:
+            raise AssertionError("SFAA MCP HTTP server did not start within 15 seconds")
+
+        async def exercise():
+            async with Client(f"http://127.0.0.1:{port}/mcp") as client:
+                result = await client.call_tool("get_catalog_summary", {})
+                assert not result.is_error
+                rendered = _render(result)
+                assert "220" in rendered
+                assert "read_only" in rendered
+
+        asyncio.run(exercise())
+    finally:
+        process.terminate()
+        try:
+            process.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            process.wait(timeout=5)
