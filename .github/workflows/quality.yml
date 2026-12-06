@@ -1,7 +1,6 @@
 name: Quality
 
 on:
-on:
   push:
     branches: [main]
   workflow_dispatch:
