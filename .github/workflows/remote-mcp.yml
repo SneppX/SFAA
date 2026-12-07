@@ -1,6 +1,19 @@
 name: Remote MCP
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "remote/**"
+      - "scripts/build_remote_catalog.py"
+      - "schemas/remote-catalog.schema.json"
+      - "skills/**"
+      - "agents/**"
+      - "catalog/**"
+      - "sfaa/**"
+      - "skills_for_all/**"
+      - "pyproject.toml"
+      - ".github/workflows/remote-mcp.yml"
   push:
     branches: [main]
     paths:
