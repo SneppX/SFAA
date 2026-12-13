@@ -1,6 +1,6 @@
 # SFAA Roadmap
 
-SFAA develops through quality-gated increments. Catalog counts are descriptive snapshots, not acceptance criteria. The project is developed directly on `main`; commits require green applicable CI, and publication requires explicit maintainer authorization.
+SFAA develops through quality-gated increments. Catalog counts are descriptive snapshots, not acceptance criteria. Changes reach `main` through pull requests that pass CI (see `WORKFLOW.md`), and publication requires explicit maintainer authorization.
 
 ## Foundation already present
 
@@ -16,6 +16,7 @@ SFAA develops through quality-gated increments. Catalog counts are descriptive s
 - [x] HTTP Host/Origin rejection and request-body size-limit tests.
 - [x] Static searchable website and verified GitHub Pages deployment.
 - [x] Explicit manual-only publishing gate; pushes and tags do not publish automatically.
+- [x] Remote MCP foundation: OAuth 2.1 authorization Worker and read-only MCP Worker (see `remote/README.md`).
 
 ## Current catalog snapshot (2026-12-06)
 
@@ -38,12 +39,13 @@ SFAA develops through quality-gated increments. Catalog counts are descriptive s
 
 ## Workstream 2 — Remote MCP service
 
-- [ ] Build a separate, stateless remote MCP edge service; keep the Python SDK and local CLI as the canonical local implementation.
-- [ ] Serve versioned catalog artifacts instead of reading GitHub files on every request.
-- [ ] Implement OAuth 2.1-compatible authorization, PKCE, client consent, scoped tokens, expiration, revocation, and tenant isolation.
+- [x] Build a separate, stateless remote MCP edge service; keep the Python SDK and local CLI as the canonical local implementation.
+- [x] Serve versioned catalog artifacts instead of reading GitHub files on every request.
+- [x] Implement OAuth 2.1 authorization code flow with PKCE, per-client consent, and exact audience and `mcp:read` scope enforcement.
+- [ ] Verify and document token expiration, revocation, and tenant isolation.
 - [ ] Give each user a personal connection identity and endpoint configuration without sharing bearer credentials.
 - [ ] Add rate limits, request budgets, abuse controls, audit events, and safe failure behavior.
-- [ ] Keep the first remote tool set read-only. Agent execution, writes, and external actions require separate explicit scopes and approval.
+- [x] Keep the first remote tool set read-only. Agent execution, writes, and external actions require separate explicit scopes and approval.
 - [ ] Target free-tier hosting first, with quotas and spending protections documented; never promise unlimited free capacity.
 
 ## Workstream 3 — Accounts and web dashboard
