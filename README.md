@@ -1,3 +1,8 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/SneppX/Brandings/main/assets/logos/sfaa/raster/sfaa-horizontal-black-transparent.png#gh-light-mode-only" alt="Skills for All AI logo" width="260">
+  <img src="https://raw.githubusercontent.com/SneppX/Brandings/main/assets/logos/sfaa/raster/sfaa-horizontal-white-transparent.png#gh-dark-mode-only" alt="Skills for All AI logo" width="260">
+</p>
+
 # Skills for All AI
 
 Skills for All AI (SFAA) is an open catalog of reusable engineering skill definitions and specialist agent profiles. The repository also provides an offline Python SDK, command-line interface, static catalog website, and read-only Model Context Protocol (MCP) server.
