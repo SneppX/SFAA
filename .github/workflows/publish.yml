@@ -276,8 +276,11 @@ jobs:
           "$RUNNER_TEMP/sfaa-update-test/bin/sfaa" doctor
 
   publish-ghcr:
-    needs: build
-    if: needs.build.result == 'success'
+    needs: [build, publish-pypi]
+    if: >-
+      always() &&
+      needs.build.result == 'success' &&
+      (needs.publish-pypi.result == 'success' || needs.publish-pypi.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
