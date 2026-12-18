@@ -57,15 +57,13 @@ jobs:
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "22"
+          cache: npm
+          cache-dependency-path: remote/package-lock.json
 
       - name: Pin npm CLI
         run: |
           npm install --global npm@12.2.3
           test "$(npm --version)" = "12.2.3"
-
-      - name: Generate deterministic npm lockfile
-        working-directory: remote
-        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
 
       - name: Install locked Node dependencies
         working-directory: remote
@@ -90,11 +88,3 @@ jobs:
       - name: Build MCP Worker without deploying
         working-directory: remote
         run: npm run build:mcp
-
-      - name: Upload generated npm lockfile
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: sfaa-remote-package-lock-${{ github.sha }}
-          path: remote/package-lock.json
-          if-no-files-found: error
-          retention-days: 7
