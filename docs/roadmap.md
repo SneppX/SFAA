@@ -66,7 +66,8 @@ SFAA develops through quality-gated increments. Catalog counts are descriptive s
 ## Workstream 5 — CLI and SDK
 
 - [ ] Add structured JSON output and stable exit-code contracts to every command.
-- [ ] Add catalog recommendation, related-entry lookup, collections, favorites, and offline cache management.
+- [x] Add deterministic, offline related-entry lookup to the SDK and CLI.
+- [ ] Add catalog recommendations, collections, favorites, and offline cache management.
 - [ ] Add shell completions for PowerShell, Bash, and Zsh.
 - [ ] Add integration diagnostics for supported AI hosts and MCP transports.
 - [ ] Version the catalog schema and support pinned catalog snapshots for reproducible workflows.

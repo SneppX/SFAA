@@ -71,6 +71,14 @@ def main(argv: list[str] | None = None) -> int:
 
     commands.add_parser("doctor", help="Diagnose the local SFAA installation and updater support")
 
+    related = commands.add_parser(
+        "related", help="Find related skills and agents using catalog metadata"
+    )
+    related.add_argument("kind", choices=("skill", "agent"))
+    related.add_argument("entry_id")
+    related.add_argument("--limit", type=int, default=10, help="Maximum results (1–100)")
+    related.add_argument("--json", action="store_true", help="Emit machine-readable JSON")
+
     dependencies = commands.add_parser(
         "dependencies", help="Inspect an agent's required and optional skill dependencies"
     )
@@ -193,6 +201,10 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         sdk = SFAA()
+        if args.command == "related":
+            entries = sdk.related_entries(args.entry_id, kind=args.kind, limit=args.limit)
+            _print_entries(entries, as_json=args.json)
+            return 0
         if args.command == "dependencies":
             resolved = sdk.agent_dependencies(args.agent_id)
             payload = {

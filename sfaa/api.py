@@ -56,6 +56,38 @@ def _safe_id(value: str) -> str:
         raise ValueError("IDs must use lowercase kebab-case.")
     return value
 
+def _agent_skill_references(agent: CatalogEntry) -> dict[str, list[str]]:
+    """Validate and normalize skill references from an already-loaded agent."""
+    skills = agent.metadata.get("skills")
+    if not isinstance(skills, dict):
+        raise ValueError(f"Agent {agent.id!r} must declare skills as a mapping.")
+
+    result: dict[str, list[str]] = {}
+    for group in ("required", "optional"):
+        ids = skills.get(group, [])
+        if not isinstance(ids, list):
+            raise ValueError(
+                f"Agent {agent.id!r} skills.{group} must be a list of skill IDs."
+            )
+        if any(not isinstance(value, str) for value in ids):
+            raise ValueError(
+                f"Agent {agent.id!r} skills.{group} contains a non-string skill ID."
+            )
+        normalized = [_safe_id(value) for value in ids]
+        if len(normalized) != len(set(normalized)):
+            raise ValueError(f"Agent {agent.id!r} has duplicate skills.{group} entries.")
+        result[group] = normalized
+
+    overlap = set(result["required"]) & set(result["optional"])
+    if overlap:
+        duplicate_ids = ", ".join(sorted(overlap))
+        raise ValueError(
+            f"Agent {agent.id!r} declares skills as both required and optional: "
+            f"{duplicate_ids}."
+        )
+    return result
+
+
 
 class _Collection:
     def __init__(self, sdk: "SFAA", kind: str) -> None:
@@ -190,35 +222,7 @@ class SFAA:
 
     def agent_skills(self, agent_id: str) -> dict[str, list[str]]:
         """Resolve the declared required and optional skill IDs for an agent."""
-        agent = self.agents.get(agent_id)
-        skills = agent.metadata.get("skills")
-        if not isinstance(skills, dict):
-            raise ValueError(f"Agent {agent.id!r} must declare skills as a mapping.")
-
-        result: dict[str, list[str]] = {}
-        for group in ("required", "optional"):
-            ids = skills.get(group, [])
-            if not isinstance(ids, list):
-                raise ValueError(
-                    f"Agent {agent.id!r} skills.{group} must be a list of skill IDs."
-                )
-            if any(not isinstance(value, str) for value in ids):
-                raise ValueError(
-                    f"Agent {agent.id!r} skills.{group} contains a non-string skill ID."
-                )
-            normalized = [_safe_id(value) for value in ids]
-            if len(normalized) != len(set(normalized)):
-                raise ValueError(f"Agent {agent.id!r} has duplicate skills.{group} entries.")
-            result[group] = normalized
-
-        overlap = set(result["required"]) & set(result["optional"])
-        if overlap:
-            duplicate_ids = ", ".join(sorted(overlap))
-            raise ValueError(
-                f"Agent {agent.id!r} declares skills as both required and optional: "
-                f"{duplicate_ids}."
-            )
-        return result
+        return _agent_skill_references(self.agents.get(agent_id))
 
     def agent_dependencies(self, agent_id: str) -> dict[str, list[CatalogEntry]]:
         """Resolve an agent's declared required and optional skill dependencies.
@@ -256,7 +260,7 @@ class SFAA:
 
         target_dependencies: set[str] = set()
         if kind == "agent":
-            references = self.agent_skills(target.id)
+            references = _agent_skill_references(target)
             target_dependencies = set(references["required"]) | set(references["optional"])
 
         ranked: list[tuple[int, CatalogEntry]] = []
@@ -276,13 +280,13 @@ class SFAA:
                 if candidate.kind == "skill" and candidate.id in target_dependencies:
                     score += 100
                 elif candidate.kind == "agent":
-                    candidate_refs = self.agent_skills(candidate.id)
+                    candidate_refs = _agent_skill_references(candidate)
                     candidate_dependencies = (
                         set(candidate_refs["required"]) | set(candidate_refs["optional"])
                     )
                     score += 10 * len(target_dependencies & candidate_dependencies)
             elif candidate.kind == "agent":
-                candidate_refs = self.agent_skills(candidate.id)
+                candidate_refs = _agent_skill_references(candidate)
                 if target.id in candidate_refs["required"]:
                     score += 100
                 elif target.id in candidate_refs["optional"]:
