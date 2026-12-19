@@ -74,6 +74,11 @@ def main(argv: list[str] | None = None) -> int:
     )
     doctor_parser.add_argument("--json", action="store_true", help="Emit machine-readable JSON")
 
+    completion = commands.add_parser(
+        "completion", help="Print shell completion code for Bash, Zsh, or PowerShell"
+    )
+    completion.add_argument("shell", choices=("bash", "zsh", "powershell"))
+
     related = commands.add_parser(
         "related", help="Find related skills and agents using catalog metadata"
     )
@@ -145,6 +150,11 @@ def main(argv: list[str] | None = None) -> int:
         return update(check_only=args.check, channel=args.channel, target_version=args.target_version)
     if args.command == "doctor":
         return doctor(as_json=args.json)
+    if args.command == "completion":
+        from .completions import completion_script
+
+        print(completion_script(args.shell), end="")
+        return 0
 
     if args.command == "export":
         if args.export_kind is None:

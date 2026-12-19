@@ -204,6 +204,20 @@ def test_export_copilot_agent_cli_accepts_vscode_target(tmp_path, capsys):
     assert str(output) in capsys.readouterr().out
 
 
+def test_completion_command_emits_native_shell_scripts(capsys):
+    expected = {
+        "bash": "complete -F _sfaa_complete sfaa",
+        "zsh": "#compdef sfaa",
+        "powershell": "Register-ArgumentCompleter",
+    }
+    for shell, marker in expected.items():
+        assert main(["completion", shell]) == 0
+        output = capsys.readouterr().out
+        assert marker in output
+        assert "related" in output
+        assert "dependencies" in output
+
+
 def test_doctor_command_runs(monkeypatch, capsys):
     def fake_doctor(*, as_json=False):
         assert as_json is False

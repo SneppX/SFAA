@@ -64,6 +64,7 @@ sfaa export agent reverse-engineering-specialist --include-skills --output ./age
 sfaa update
 sfaa doctor
 sfaa doctor --json
+sfaa completion bash
 sfaa dependencies <agent-id> --json
 ```
 
