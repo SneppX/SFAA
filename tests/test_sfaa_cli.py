@@ -84,6 +84,20 @@ def test_categories_and_stats_commands(capsys):
     assert stats["offline_catalog"] is True
 
 
+def test_dependencies_command_supports_text_and_json(capsys):
+    assert main(["dependencies", "reverse-engineering-specialist", "--json"]) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert set(payload) == {"required", "optional"}
+    assert payload["required"]
+    assert all("id" in entry and "name" in entry for group in payload.values() for entry in group)
+
+    assert main(["dependencies", "reverse-engineering-specialist"]) == 0
+    output = capsys.readouterr().out
+    assert "Agent: reverse-engineering-specialist" in output
+    assert "Required skills:" in output
+    assert "binary-static-analysis" in output
+
+
 def test_export_command_writes_portable_skill_markdown(tmp_path):
     assert main([
         "export", "skill", "binary-static-analysis", "--output", str(tmp_path)

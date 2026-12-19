@@ -63,6 +63,7 @@ sfaa export skill binary-static-analysis --output ./agent-context
 sfaa export agent reverse-engineering-specialist --include-skills --output ./agent-context
 sfaa update
 sfaa doctor
+sfaa dependencies <agent-id> --json
 ```
 
 The CLI retrieves and exports instructions; it does not execute agents or grant host permissions.

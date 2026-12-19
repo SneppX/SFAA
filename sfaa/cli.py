@@ -71,6 +71,12 @@ def main(argv: list[str] | None = None) -> int:
 
     commands.add_parser("doctor", help="Diagnose the local SFAA installation and updater support")
 
+    dependencies = commands.add_parser(
+        "dependencies", help="Inspect an agent's required and optional skill dependencies"
+    )
+    dependencies.add_argument("agent_id")
+    dependencies.add_argument("--json", action="store_true", help="Emit machine-readable JSON")
+
     export = commands.add_parser("export", help="Export portable Markdown for agent hosts")
     export_commands = export.add_subparsers(dest="export_kind")
 
@@ -187,6 +193,23 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         sdk = SFAA()
+        if args.command == "dependencies":
+            resolved = sdk.agent_dependencies(args.agent_id)
+            payload = {
+                group: [_entry_payload(entry) for entry in resolved[group]]
+                for group in ("required", "optional")
+            }
+            if args.json:
+                print(json.dumps(payload, indent=2, ensure_ascii=False))
+            else:
+                print(f"Agent: {args.agent_id}")
+                for group in ("required", "optional"):
+                    print(f"{group.title()} skills:")
+                    if not payload[group]:
+                        print("  (none)")
+                    for entry in payload[group]:
+                        print(f"  {entry['id']}\t{entry['name']}\t[{entry['category']}]")
+            return 0
         if args.command == "list":
             if args.limit is not None and not 1 <= args.limit <= 200:
                 raise ValueError("limit must be between 1 and 200.")
