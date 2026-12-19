@@ -232,6 +232,68 @@ class SFAA:
             for group in ("required", "optional")
         }
 
+    def related_entries(
+        self, entry_id: str, *, kind: str, limit: int = 10
+    ) -> list[CatalogEntry]:
+        """Return deterministic, offline recommendations related to one entry.
+
+        Direct agent/skill dependency links rank first. Remaining matches use
+        shared catalog terms and, for entries of the same kind, category. This
+        is metadata-based discovery, not semantic model inference.
+        """
+        if kind not in {"skill", "agent"}:
+            raise ValueError("kind must be 'skill' or 'agent'.")
+        if not 1 <= limit <= 100:
+            raise ValueError("limit must be between 1 and 100.")
+
+        collection = self.skills if kind == "skill" else self.agents
+        target = collection.get(entry_id)
+        target_terms = set(
+            re.findall(r"[a-z0-9]+", " ".join(
+                (target.id, target.name, target.description)
+            ).casefold())
+        ) - {"the", "and", "for", "with", "from", "into", "that", "this", "your"}
+
+        target_dependencies: set[str] = set()
+        if kind == "agent":
+            references = self.agent_skills(target.id)
+            target_dependencies = set(references["required"]) | set(references["optional"])
+
+        ranked: list[tuple[int, CatalogEntry]] = []
+        for candidate in (*self.skills.list(), *self.agents.list()):
+            if candidate.kind == target.kind and candidate.id == target.id:
+                continue
+            candidate_terms = set(
+                re.findall(r"[a-z0-9]+", " ".join(
+                    (candidate.id, candidate.name, candidate.description)
+                ).casefold())
+            ) - {"the", "and", "for", "with", "from", "into", "that", "this", "your"}
+            score = 2 * len(target_terms & candidate_terms)
+            if candidate.kind == target.kind and candidate.category == target.category:
+                score += 1
+
+            if kind == "agent":
+                if candidate.kind == "skill" and candidate.id in target_dependencies:
+                    score += 100
+                elif candidate.kind == "agent":
+                    candidate_refs = self.agent_skills(candidate.id)
+                    candidate_dependencies = (
+                        set(candidate_refs["required"]) | set(candidate_refs["optional"])
+                    )
+                    score += 10 * len(target_dependencies & candidate_dependencies)
+            elif candidate.kind == "agent":
+                candidate_refs = self.agent_skills(candidate.id)
+                if target.id in candidate_refs["required"]:
+                    score += 100
+                elif target.id in candidate_refs["optional"]:
+                    score += 90
+
+            if score:
+                ranked.append((score, candidate))
+
+        ranked.sort(key=lambda item: (-item[0], item[1].kind, item[1].id))
+        return [entry for _, entry in ranked[:limit]]
+
     def compose_agent_context(self, agent_id: str, *, include_optional: bool = False) -> str:
         """Compose an agent definition and its referenced skills as plain text.
 
