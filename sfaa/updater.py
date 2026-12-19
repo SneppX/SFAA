@@ -266,24 +266,57 @@ def update(
 
 
 
-def doctor() -> int:
-    """Print local installation diagnostics without accessing the network."""
-    print("SFAA diagnostics")
-    print(f"Version: {_installed_version()}")
-    print(f"Python: {platform.python_version()}")
-    print(f"Executable: {sys.executable}")
+def _diagnostics() -> dict[str, object]:
+    """Build local installation diagnostics without accessing the network."""
+    report: dict[str, object] = {
+        "version": _installed_version(),
+        "python": platform.python_version(),
+        "executable": sys.executable,
+        "installation": None,
+        "self_update": {"supported": False, "reason": None},
+    }
     try:
         distribution, installer, user_site = _installation_context()
-    except (metadata.PackageNotFoundError, OSError, RuntimeError, ValueError, json.JSONDecodeError) as exc:
-        print("Self-update: unavailable")
-        print(f"Reason: {exc}")
-        return 0
+    except (
+        metadata.PackageNotFoundError, OSError, RuntimeError, ValueError,
+        json.JSONDecodeError,
+    ) as exc:
+        report["self_update"] = {"supported": False, "reason": str(exc)}
+        return report
 
-    print(f"Installation: {distribution.locate_file('')}")
-    print(f"Installer: {installer}")
     environment = "user site" if user_site else (
         "virtual environment" if sys.prefix != sys.base_prefix else "system Python"
     )
-    print(f"Environment: {environment}")
+    report["installation"] = {
+        "path": str(distribution.locate_file("")),
+        "installer": installer,
+        "environment": environment,
+    }
+    report["self_update"] = {"supported": True, "reason": None}
+    return report
+
+
+def doctor(*, as_json: bool = False) -> int:
+    """Print local installation diagnostics without accessing the network."""
+    report = _diagnostics()
+    if as_json:
+        print(json.dumps(report, indent=2, sort_keys=True))
+        return 0
+
+    print("SFAA diagnostics")
+    print(f"Version: {report['version']}")
+    print(f"Python: {report['python']}")
+    print(f"Executable: {report['executable']}")
+    installation = report["installation"]
+    if not isinstance(installation, dict):
+        print("Self-update: unavailable")
+        update_status = report["self_update"]
+        if isinstance(update_status, dict) and update_status.get("reason"):
+            print(f"Reason: {update_status['reason']}")
+        return 0
+
+    print(f"Installation: {installation['path']}")
+    print(f"Installer: {installation['installer']}")
+    print(f"Environment: {installation['environment']}")
     print("Self-update: supported")
     return 0

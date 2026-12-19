@@ -255,6 +255,47 @@ def test_update_timeout_is_reported(monkeypatch, capsys) -> None:
     assert "timed out after 5 minutes" in capsys.readouterr().err
 
 
+def test_diagnostics_json_is_structured_and_offline(monkeypatch, capsys, tmp_path) -> None:
+    class Distribution:
+        def locate_file(self, value):
+            return tmp_path
+
+    monkeypatch.setattr(updater, "_installed_version", lambda: "0.3.2")
+    monkeypatch.setattr(
+        updater, "_installation_context", lambda: (Distribution(), "pip", False)
+    )
+    monkeypatch.setattr(
+        updater, "urlopen",
+        lambda *args, **kwargs: (_ for _ in ()).throw(AssertionError("network called")),
+    )
+
+    assert updater.doctor(as_json=True) == 0
+    payload = json.loads(capsys.readouterr().out)
+
+    assert payload["version"] == "0.3.2"
+    assert payload["python"] == updater.platform.python_version()
+    assert payload["installation"]["path"] == str(tmp_path)
+    assert payload["installation"]["installer"] == "pip"
+    assert payload["installation"]["environment"]
+    assert payload["self_update"] == {"supported": True, "reason": None}
+
+
+def test_diagnostics_json_reports_unavailable_update_support(monkeypatch, capsys) -> None:
+    monkeypatch.setattr(updater, "_installed_version", lambda: "0.3.2")
+
+    def unavailable():
+        raise RuntimeError("externally managed Python")
+
+    monkeypatch.setattr(updater, "_installation_context", unavailable)
+    assert updater.doctor(as_json=True) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["installation"] is None
+    assert payload["self_update"] == {
+        "supported": False,
+        "reason": "externally managed Python",
+    }
+
+
 def test_diagnostics_reports_update_support(monkeypatch, capsys, tmp_path) -> None:
     class Distribution:
         def read_text(self, name):
