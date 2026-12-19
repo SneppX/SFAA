@@ -94,3 +94,27 @@ def test_snapshot_refuses_existing_destination_and_nested_source(tmp_path: Path)
         export_snapshot(sdk, destination)
     with pytest.raises(ValueError, match="inside the source"):
         export_snapshot(sdk, source / "nested")
+
+
+
+def test_snapshot_rejects_windows_path_separators_in_manifest(tmp_path: Path) -> None:
+    destination = export_snapshot(SFAA(_catalog(tmp_path / "source")), tmp_path / "pinned")
+    manifest_path = destination / "sfaa-snapshot.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    checksum = next(iter(manifest["files"].values()))
+    manifest["files"]["skills\\..\\outside.txt"] = checksum
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    with pytest.raises(CatalogSnapshotError, match="Unsafe path"):
+        open_snapshot(destination)
+
+
+def test_snapshot_rejects_non_integer_manifest_counts(tmp_path: Path) -> None:
+    destination = export_snapshot(SFAA(_catalog(tmp_path / "source")), tmp_path / "pinned")
+    manifest_path = destination / "sfaa-snapshot.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["counts"]["skills"] = True
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    with pytest.raises(CatalogSnapshotError, match="non-negative integer"):
+        open_snapshot(destination)

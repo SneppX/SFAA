@@ -47,7 +47,9 @@ pinned_catalog = open_snapshot(snapshot_path)
 entry = pinned_catalog.skills.get("binary-static-analysis")
 ```
 
-Snapshots contain the skills, agents, and category taxonomy plus a `sfaa-snapshot.json` manifest. The manifest records the producing SFAA version, schema version, entry counts, and SHA-256 hashes for every included catalog file. `open_snapshot` verifies the complete file set, hashes, and counts before exposing the catalog. Modified, missing, unexpected, malformed, or unsupported snapshot content is rejected with `CatalogSnapshotError`. Snapshot creation never overwrites an existing destination and installs the completed directory using an atomic same-filesystem rename. Snapshots are local directory trees; no network access or additional dependencies are required.
+Snapshots contain the skills, agents, and category taxonomy plus a `sfaa-snapshot.json` manifest. The manifest records the producing SFAA version, schema version, entry counts, and SHA-256 hashes for every included catalog file. `open_snapshot` verifies the complete file set, hashes, and counts before exposing the catalog. Modified, missing, unexpected, malformed, or unsupported snapshot content is rejected with `CatalogSnapshotError`. Snapshot creation rejects symlinks, never overwrites an existing destination, and installs the completed directory using a same-filesystem rename. Snapshots are local directory trees; no network access or additional dependencies are required.
+
+The manifest is not digitally signed. Hash checks detect accidental changes relative to the manifest, but do not prove who created a snapshot or protect against an attacker who can replace both catalog files and manifest. Obtain snapshots from a trusted source when provenance matters.
 
 ## Shell completion
 

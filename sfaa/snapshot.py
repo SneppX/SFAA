@@ -95,11 +95,17 @@ def export_snapshot(catalog: "SFAA", destination: str | Path) -> Path:
 
 
 def open_snapshot(path: str | Path) -> "SFAA":
-    """Verify a snapshot's manifest and file hashes, then open it as an SDK."""
+    """Verify a snapshot's manifest and file hashes, then open it as an SDK.
+
+    Hash verification detects accidental drift; it does not authenticate an
+    untrusted snapshot because the manifest itself is not digitally signed.
+    """
     from .api import SFAA
 
     root = Path(path).expanduser().resolve()
     manifest_path = root / _MANIFEST
+    if manifest_path.is_symlink():
+        raise CatalogSnapshotError("Snapshot manifest must not be a symlink.")
     try:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
@@ -119,7 +125,15 @@ def open_snapshot(path: str | Path) -> "SFAA":
         if not isinstance(name, str) or not isinstance(checksum, str):
             raise CatalogSnapshotError("Snapshot file entries must map paths to SHA-256 strings.")
         relative = PurePosixPath(name)
-        if relative.is_absolute() or ".." in relative.parts or not relative.parts or relative.parts[0] not in _CATALOG_DIRS:
+        if (
+            not relative.parts
+            or relative.is_absolute()
+            or relative.as_posix() != name
+            or "\\" in name
+            or ":" in name
+            or any(part in (".", "..") for part in relative.parts)
+            or relative.parts[0] not in _CATALOG_DIRS
+        ):
             raise CatalogSnapshotError(f"Unsafe path in snapshot manifest: {name!r}")
         if len(checksum) != 64 or any(char not in "0123456789abcdef" for char in checksum):
             raise CatalogSnapshotError(f"Invalid SHA-256 digest for snapshot file: {name}")
@@ -141,8 +155,12 @@ def open_snapshot(path: str | Path) -> "SFAA":
             raise CatalogSnapshotError(f"Snapshot integrity check failed for {name}.")
 
     counts = manifest.get("counts")
-    if not isinstance(counts, dict):
-        raise CatalogSnapshotError("Snapshot manifest is missing catalog counts.")
+    if (
+        not isinstance(counts, dict)
+        or set(counts) != {"skills", "agents"}
+        or any(type(value) is not int or value < 0 for value in counts.values())
+    ):
+        raise CatalogSnapshotError("Snapshot manifest must contain non-negative integer skill and agent counts.")
     actual_counts = {
         "skills": sum(name.startswith("skills/") and name.endswith("/SKILL.md") for name in actual),
         "agents": sum(name.startswith("agents/") and name.endswith(".md") for name in actual),
