@@ -33,6 +33,12 @@ Pass a repository root to work against a checked-out catalog: `SFAA(root="./Skil
 `related_entries(entry_id, kind=..., limit=...)` performs offline catalog discovery. Direct agent/skill dependency links rank first, followed by shared terms and same-kind category matches. Results are deterministic and do not use model inference or network access. The CLI exposes this as `sfaa related skill|agent <id>` with text or JSON output.
 `sfaa doctor --json` returns a stable JSON object containing the installed version, Python executable/runtime, installation path and manager (when available), and whether automatic self-update is supported. Diagnostics are local and do not contact PyPI.
 
+## Shell completion
+
+Generate a completion script with `sfaa completion bash`, `sfaa completion zsh`, or `sfaa completion powershell`. The command prints shell-native code to standard output and does not modify shell startup files.
+
+For Bash, add `eval "$(sfaa completion bash)"` to `~/.bashrc`. For Zsh, save the output as `_sfaa` in a directory on `$fpath`, then reload completion with `compinit`. For PowerShell, add `sfaa completion powershell | Out-String | Invoke-Expression` to your PowerShell profile.
+
 ## CLI
 
 ```bash
@@ -51,6 +57,9 @@ sfaa update --no-install
 sfaa update --channel beta
 sfaa doctor
 sfaa doctor --json
+sfaa completion bash
+sfaa completion zsh
+sfaa completion powershell
 ```
 
 ## Portable Markdown exports
