@@ -66,6 +66,30 @@ def test_agent_dependencies_resolve_required_and_optional_entries(tmp_path: Path
     assert all(entry.kind == "skill" for group in dependencies.values() for entry in group)
 
 
+def test_related_entries_prioritize_direct_agent_skill_dependencies(tmp_path: Path) -> None:
+    sdk = SFAA(_repository(tmp_path))
+
+    related_to_agent = sdk.related_entries("systems-engineer", kind="agent")
+    related_to_skill = sdk.related_entries("memory-safety", kind="skill")
+
+    assert related_to_agent[0].id == "memory-safety"
+    assert related_to_agent[0].kind == "skill"
+    assert related_to_skill[0].id == "systems-engineer"
+    assert related_to_skill[0].kind == "agent"
+    assert all(entry.id != "systems-engineer" for entry in related_to_agent)
+
+
+def test_related_entries_validate_kind_limit_and_identifier(tmp_path: Path) -> None:
+    sdk = SFAA(_repository(tmp_path))
+
+    with pytest.raises(ValueError, match="kind must be"):
+        sdk.related_entries("systems-engineer", kind="unknown")
+    with pytest.raises(ValueError, match="limit must be between 1 and 100"):
+        sdk.related_entries("systems-engineer", kind="agent", limit=0)
+    with pytest.raises(CatalogNotFoundError):
+        sdk.related_entries("missing-agent", kind="agent")
+
+
 def test_unknown_entry_and_invalid_search_are_rejected(tmp_path: Path) -> None:
     sdk = SFAA(_repository(tmp_path))
     with pytest.raises(ValueError):

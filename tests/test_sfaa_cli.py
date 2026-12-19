@@ -84,6 +84,24 @@ def test_categories_and_stats_commands(capsys):
     assert stats["offline_catalog"] is True
 
 
+def test_related_command_supports_text_and_json(capsys):
+    assert main([
+        "related", "agent", "reverse-engineering-specialist", "--json"
+    ]) == 0
+    entries = json.loads(capsys.readouterr().out)
+    assert entries[0]["id"] == "binary-static-analysis"
+    assert entries[0]["kind"] == "skill"
+
+    assert main(["related", "skill", "binary-static-analysis"]) == 0
+    output = capsys.readouterr()
+    assert "reverse-engineering-specialist" in output.out
+
+
+def test_related_command_rejects_invalid_limit(capsys):
+    assert main(["related", "agent", "reverse-engineering-specialist", "--limit", "0"]) == 2
+    assert "limit must be between 1 and 100" in capsys.readouterr().err
+
+
 def test_dependencies_command_supports_text_and_json(capsys):
     assert main(["dependencies", "reverse-engineering-specialist", "--json"]) == 0
     payload = json.loads(capsys.readouterr().out)
