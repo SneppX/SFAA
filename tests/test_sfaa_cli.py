@@ -205,7 +205,8 @@ def test_export_copilot_agent_cli_accepts_vscode_target(tmp_path, capsys):
 
 
 def test_doctor_command_runs(monkeypatch, capsys):
-    def fake_doctor():
+    def fake_doctor(*, as_json=False):
+        assert as_json is False
         print("SFAA diagnostics")
         print("Self-update: supported")
         return 0
@@ -215,3 +216,17 @@ def test_doctor_command_runs(monkeypatch, capsys):
     output = capsys.readouterr().out
     assert "SFAA diagnostics" in output
     assert "Self-update: supported" in output
+
+
+def test_doctor_command_forwards_json_option(monkeypatch, capsys):
+    captured = {}
+
+    def fake_doctor(*, as_json=False):
+        captured["as_json"] = as_json
+        print('{"self_update":{"supported":true}}')
+        return 0
+
+    monkeypatch.setattr("sfaa.cli.doctor", fake_doctor)
+    assert main(["doctor", "--json"]) == 0
+    assert captured["as_json"] is True
+    assert json.loads(capsys.readouterr().out)["self_update"]["supported"] is True

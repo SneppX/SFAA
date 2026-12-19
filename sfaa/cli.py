@@ -69,7 +69,10 @@ def main(argv: list[str] | None = None) -> int:
     updater.add_argument("--channel", choices=("stable", "beta"), default="stable", help="Release channel (default: stable)")
     updater.add_argument("--version", dest="target_version", help="Install a specific published version")
 
-    commands.add_parser("doctor", help="Diagnose the local SFAA installation and updater support")
+    doctor_parser = commands.add_parser(
+        "doctor", help="Diagnose the local SFAA installation and updater support"
+    )
+    doctor_parser.add_argument("--json", action="store_true", help="Emit machine-readable JSON")
 
     related = commands.add_parser(
         "related", help="Find related skills and agents using catalog metadata"
@@ -141,7 +144,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "update":
         return update(check_only=args.check, channel=args.channel, target_version=args.target_version)
     if args.command == "doctor":
-        return doctor()
+        return doctor(as_json=args.json)
 
     if args.command == "export":
         if args.export_kind is None:
