@@ -42,6 +42,30 @@ def test_agent_skill_resolution_and_context_composition(tmp_path: Path) -> None:
     assert "Review bounds and ownership." in context
 
 
+def test_agent_dependencies_resolve_required_and_optional_entries(tmp_path: Path) -> None:
+    root = _repository(tmp_path)
+    optional = root / "skills" / "systems" / "diagnostics"
+    optional.mkdir()
+    (optional / "SKILL.md").write_text(
+        "---\nname: diagnostics\ndescription: Diagnose failures.\n"
+        "metadata:\n  id: diagnostics\n---\nCollect evidence first.\n",
+        encoding="utf-8",
+    )
+    agent_path = root / "agents" / "systems" / "systems-engineer.md"
+    agent_path.write_text(
+        agent_path.read_text(encoding="utf-8").replace(
+            "optional: []", "optional: [diagnostics]"
+        ),
+        encoding="utf-8",
+    )
+
+    dependencies = SFAA(root).agent_dependencies("systems-engineer")
+
+    assert [entry.id for entry in dependencies["required"]] == ["memory-safety"]
+    assert [entry.id for entry in dependencies["optional"]] == ["diagnostics"]
+    assert all(entry.kind == "skill" for group in dependencies.values() for entry in group)
+
+
 def test_unknown_entry_and_invalid_search_are_rejected(tmp_path: Path) -> None:
     sdk = SFAA(_repository(tmp_path))
     with pytest.raises(ValueError):

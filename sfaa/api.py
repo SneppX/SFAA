@@ -220,6 +220,18 @@ class SFAA:
             )
         return result
 
+    def agent_dependencies(self, agent_id: str) -> dict[str, list[CatalogEntry]]:
+        """Resolve an agent's declared required and optional skill dependencies.
+
+        The returned groups preserve the order declared in the agent definition.
+        This method inspects metadata only; it does not execute any instructions.
+        """
+        references = self.agent_skills(agent_id)
+        return {
+            group: [self.skills.get(skill_id) for skill_id in references[group]]
+            for group in ("required", "optional")
+        }
+
     def compose_agent_context(self, agent_id: str, *, include_optional: bool = False) -> str:
         """Compose an agent definition and its referenced skills as plain text.
 

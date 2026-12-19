@@ -20,6 +20,7 @@ skill = sfaa.skills.get("c-memory-safety")
 agent = sfaa.agents.get("systems-engineer")
 
 required = sfaa.agent_skills(agent.id)
+dependencies = sfaa.agent_dependencies(agent.id)
 context = sfaa.compose_agent_context(agent.id)
 ```
 
