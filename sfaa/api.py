@@ -258,10 +258,13 @@ class SFAA:
             ).casefold())
         ) - {"the", "and", "for", "with", "from", "into", "that", "this", "your"}
 
-        target_dependencies: set[str] = set()
+        target_required: set[str] = set()
+        target_optional: set[str] = set()
         if kind == "agent":
             references = _agent_skill_references(target)
-            target_dependencies = set(references["required"]) | set(references["optional"])
+            target_required = set(references["required"])
+            target_optional = set(references["optional"])
+        target_dependencies = target_required | target_optional
 
         ranked: list[tuple[int, CatalogEntry]] = []
         for candidate in (*self.skills.list(), *self.agents.list()):
@@ -277,8 +280,11 @@ class SFAA:
                 score += 1
 
             if kind == "agent":
-                if candidate.kind == "skill" and candidate.id in target_dependencies:
-                    score += 100
+                if candidate.kind == "skill":
+                    if candidate.id in target_required:
+                        score += 100
+                    elif candidate.id in target_optional:
+                        score += 90
                 elif candidate.kind == "agent":
                     candidate_refs = _agent_skill_references(candidate)
                     candidate_dependencies = (
