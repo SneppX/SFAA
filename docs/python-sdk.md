@@ -33,6 +33,22 @@ Pass a repository root to work against a checked-out catalog: `SFAA(root="./Skil
 `related_entries(entry_id, kind=..., limit=...)` performs offline catalog discovery. Direct agent/skill dependency links rank first, followed by shared terms and same-kind category matches. Results are deterministic and do not use model inference or network access. The CLI exposes this as `sfaa related skill|agent <id>` with text or JSON output.
 `sfaa doctor --json` returns a stable JSON object containing the installed version, Python executable/runtime, installation path and manager (when available), and whether automatic self-update is supported. Diagnostics are local and do not contact PyPI.
 
+## Pinned catalog snapshots
+
+Create a self-contained copy of the catalog and reopen it later without depending on the original checkout:
+
+```python
+from sfaa import SFAA, export_snapshot, open_snapshot
+
+catalog = SFAA()
+snapshot_path = export_snapshot(catalog, "./vendor/sfaa-catalog")
+pinned_catalog = open_snapshot(snapshot_path)
+
+entry = pinned_catalog.skills.get("binary-static-analysis")
+```
+
+Snapshots contain the skills, agents, and category taxonomy plus a `sfaa-snapshot.json` manifest. The manifest records the producing SFAA version, schema version, entry counts, and SHA-256 hashes for every included catalog file. `open_snapshot` verifies the complete file set, hashes, and counts before exposing the catalog. Modified, missing, unexpected, malformed, or unsupported snapshot content is rejected with `CatalogSnapshotError`. Snapshot creation never overwrites an existing destination and installs the completed directory using an atomic same-filesystem rename. Snapshots are local directory trees; no network access or additional dependencies are required.
+
 ## Shell completion
 
 Generate a completion script with `sfaa completion bash`, `sfaa completion zsh`, or `sfaa completion powershell`. The command prints shell-native code to standard output and does not modify shell startup files.
@@ -82,7 +98,6 @@ For GitHub Copilot, `sfaa export copilot-skill <skill-id> --output <repository-r
 The legacy `skills-for-all` command remains available for repository validation and reporting: `validate`, `coverage`, `dependencies`, and `evaluation-pack`.
 
 Core package support starts at Python 3.10. Optional integrations may have higher minimum Python versions. Host compatibility is documented separately from the SDK's Python compatibility.
-
 
 ## Optional MCP server
 
